@@ -42,6 +42,10 @@ PROJECTS = [
          tags="Custom web application · database · reporting · role-based access"),
 ]
 
+# Empty slots shown on the Work page carousels until the next projects are written up.
+# Set to 0 (or delete) once real projects replace them.
+PLACEHOLDER_SLOTS = 3
+
 PROCESS = [
     ("Scope", "A short call to understand the problem, your current systems, and what success looks like, then a written scope with real estimates."),
     ("Build", "Short projects of one to three months, ongoing engagements, or extra capacity for agencies that need to extend their team."),

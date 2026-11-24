@@ -18,6 +18,7 @@ def w(path, text):
 w("assets/palettes.css", "/* Color palettes for the design options. Edit or add a block to try new colors.\n   Every text/background pair is checked for WCAG 2.2 AA contrast (4.5:1). */\n" + palettes_css())
 w("assets/base.css", BASE_CSS)
 w("assets/switcher.js", switcher_js())
+w("assets/rail.js", RAIL_JS)
 
 for folder, key, name, fn, blurb in OPTIONS:
     css, home, work = fn()

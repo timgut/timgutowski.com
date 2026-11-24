@@ -22,3 +22,24 @@ a,button{min-height:24px}
 .pal button:focus-visible{outline:3px solid #FFD95A;outline-offset:3px}
 .pal .hide{background:none;border:0;color:#bbb;width:auto;height:auto;font:inherit;text-decoration:underline;cursor:pointer}
 @media print{.pal{display:none}}
+
+/* Project rail: a native scroll-snap carousel. Swipe/trackpad/keyboard work without JS; rail.js adds buttons, count, progress and mouse drag. */
+.rail{--rail-w:min(86vw,560px);--rail-gap:24px;--rail-pad:20px}
+.rail-ctl{display:flex;align-items:center;gap:10px;margin:0 0 20px;padding-inline:var(--rail-pad)}
+.rail-ctl[hidden]{display:none}
+.rail .rail-ctl .rail-count{margin:0 auto 0 0;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.rail-btn{width:48px;height:48px;border-radius:50%;border:2px solid currentColor;background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer;transition:background .15s,color .15s}
+.rail-btn:hover:not(:disabled){background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rail-btn:disabled{opacity:.3;cursor:default}
+.rail-track{list-style:none;margin:0;padding:4px var(--rail-pad) 28px;display:grid;grid-auto-flow:column;grid-auto-columns:var(--rail-w);gap:var(--rail-gap);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--rail-pad);scrollbar-width:none}
+.rail-track::-webkit-scrollbar{display:none}
+.rail-track.dragging{scroll-snap-type:none;cursor:grabbing;user-select:none}
+.rail-track.dragging *{pointer-events:none}
+.rail.is-ready .rail-track{cursor:grab}
+.rail-item{scroll-snap-align:start;display:flex;min-width:0}
+.rail-item>*{flex:1;min-width:0}
+.rail-progress{margin:0 var(--rail-pad);height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+.rail-progress span{display:block;height:100%;width:0;background:var(--primary);transition:width .2s}
+@media (prefers-reduced-motion:no-preference){.rail-track{scroll-behavior:smooth}}
+.ph{border:2px dashed var(--line);background:var(--tint);color:var(--muted);aspect-ratio:4/3;display:grid;place-items:center;text-align:center;padding:24px;font-weight:600}
+.ph b{display:block;font-size:44px;line-height:1;color:var(--primary);margin-bottom:8px}

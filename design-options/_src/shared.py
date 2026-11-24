@@ -44,6 +44,27 @@ a,button{min-height:24px}
 .pal button:focus-visible{outline:3px solid #FFD95A;outline-offset:3px}
 .pal .hide{background:none;border:0;color:#bbb;width:auto;height:auto;font:inherit;text-decoration:underline;cursor:pointer}
 @media print{.pal{display:none}}
+
+/* Project rail: a native scroll-snap carousel. Swipe/trackpad/keyboard work without JS; rail.js adds buttons, count, progress and mouse drag. */
+.rail{--rail-w:min(86vw,560px);--rail-gap:24px;--rail-pad:20px}
+.rail-ctl{display:flex;align-items:center;gap:10px;margin:0 0 20px;padding-inline:var(--rail-pad)}
+.rail-ctl[hidden]{display:none}
+.rail .rail-ctl .rail-count{margin:0 auto 0 0;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.rail-btn{width:48px;height:48px;border-radius:50%;border:2px solid currentColor;background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer;transition:background .15s,color .15s}
+.rail-btn:hover:not(:disabled){background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rail-btn:disabled{opacity:.3;cursor:default}
+.rail-track{list-style:none;margin:0;padding:4px var(--rail-pad) 28px;display:grid;grid-auto-flow:column;grid-auto-columns:var(--rail-w);gap:var(--rail-gap);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--rail-pad);scrollbar-width:none}
+.rail-track::-webkit-scrollbar{display:none}
+.rail-track.dragging{scroll-snap-type:none;cursor:grabbing;user-select:none}
+.rail-track.dragging *{pointer-events:none}
+.rail.is-ready .rail-track{cursor:grab}
+.rail-item{scroll-snap-align:start;display:flex;min-width:0}
+.rail-item>*{flex:1;min-width:0}
+.rail-progress{margin:0 var(--rail-pad);height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+.rail-progress span{display:block;height:100%;width:0;background:var(--primary);transition:width .2s}
+@media (prefers-reduced-motion:no-preference){.rail-track{scroll-behavior:smooth}}
+.ph{border:2px dashed var(--line);background:var(--tint);color:var(--muted);aspect-ratio:4/3;display:grid;place-items:center;text-align:center;padding:24px;font-weight:600}
+.ph b{display:block;font-size:44px;line-height:1;color:var(--primary);margin-bottom:8px}
 """
 
 
@@ -88,6 +109,7 @@ def page(opt, title, body, css, depth="../", desc=""):
 <link rel="stylesheet" href="{depth}assets/base.css">
 <link rel="stylesheet" href="{css}">
 <script src="{depth}assets/switcher.js"></script>
+<script src="{depth}assets/rail.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -130,3 +152,30 @@ def wwk_panel(cls="wwk"):
 
 def clients_html(hcls="cg"):
     return "".join(f'<div class="{hcls}"><h3>{e(g)}</h3><ul>' + "".join(f"<li>{e(n)}</li>" for n in names) + "</ul></div>" for g, names in CLIENTS)
+
+
+RAIL_JS = "/* Project rail: progressive enhancement for .rail scroll-snap carousels. */\n(function(){\n  function init(r){\n    var t=r.querySelector('.rail-track'), items=[].slice.call(t.children);\n    if(items.length<2) return;\n    var ctl=r.querySelector('.rail-ctl'), prev=r.querySelector('.rail-prev'), next=r.querySelector('.rail-next'),\n        cur=r.querySelector('.rail-cur'), bar=r.querySelector('.rail-progress span');\n    ctl.hidden=false; r.classList.add('is-ready');\n    function motion(){return matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}\n    function step(){return items[0].getBoundingClientRect().width+(parseFloat(getComputedStyle(t).columnGap)||0)}\n    function update(){\n      var max=t.scrollWidth-t.clientWidth, x=t.scrollLeft;\n      var i=x>=max-2?items.length-1:Math.round(x/step());\n      cur.textContent=Math.min(items.length,i+1);\n      prev.disabled=x<=2; next.disabled=x>=max-2;\n      bar.style.width=(max>0?(t.clientWidth+x)/t.scrollWidth*100:100)+'%';\n    }\n    var raf; t.addEventListener('scroll',function(){cancelAnimationFrame(raf);raf=requestAnimationFrame(update)},{passive:true});\n    addEventListener('resize',update);\n    prev.addEventListener('click',function(){t.scrollBy({left:-step(),behavior:motion()})});\n    next.addEventListener('click',function(){t.scrollBy({left:step(),behavior:motion()})});\n    /* Mouse drag (touch and trackpads already scroll natively) */\n    var down=false,moved=false,sx=0,sl=0;\n    t.addEventListener('pointerdown',function(ev){if(ev.pointerType!=='mouse'||ev.button!==0)return;down=true;moved=false;sx=ev.clientX;sl=t.scrollLeft});\n    addEventListener('pointermove',function(ev){if(!down)return;var dx=ev.clientX-sx;if(!moved&&Math.abs(dx)>6){moved=true;t.classList.add('dragging')}if(moved)t.scrollLeft=sl-dx});\n    addEventListener('pointerup',function(){if(!down)return;down=false;if(!moved)return;\n      var i=Math.round(t.scrollLeft/step());t.classList.remove('dragging');t.scrollTo({left:i*step(),behavior:motion()});\n      t.addEventListener('click',function(c){c.preventDefault();c.stopPropagation()},{capture:true,once:true})});\n    update();\n  }\n  document.addEventListener('DOMContentLoaded',function(){[].forEach.call(document.querySelectorAll('.rail'),init)});\n})();\n"
+
+
+def placeholders():
+    """Stand-in project dicts for the empty carousel slots (see content.PLACEHOLDER_SLOTS)."""
+    n = len(PROJECTS)
+    return [dict(client="Coming soon", url="", title=f"Project {n + i + 1}", img="", alt="", placeholder=n + i + 1,
+                 short="Placeholder for one of the projects to add before launch.",
+                 long="Placeholder for one of the projects to add before launch: client, what was built, and the result.",
+                 tags="Stack and tools go here") for i in range(PLACEHOLDER_SLOTS)]
+
+
+def ph_panel(p):
+    return f'<div class="ph" aria-hidden="true"><div><b>{p["placeholder"]}</b>Next project</div></div>'
+
+
+def rail(label, slides, cls=""):
+    n = len(slides)
+    lis = "".join(f'<li class="rail-item" aria-roledescription="slide" aria-label="{i + 1} of {n}">{h}</li>' for i, h in enumerate(slides))
+    return (f'<div class="rail {cls}" role="region" aria-roledescription="carousel" aria-label="{e(label)}">'
+            f'<div class="rail-ctl" hidden><p class="rail-count" aria-hidden="true"><span class="rail-cur">1</span> / {n}</p>'
+            f'<button type="button" class="rail-btn rail-prev" aria-label="Previous project"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>'
+            f'<button type="button" class="rail-btn rail-next" aria-label="Next project"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div>'
+            f'<ul class="rail-track" tabindex="0" aria-label="{e(label)}, scroll horizontally">{lis}</ul>'
+            f'<div class="rail-progress" aria-hidden="true"><span></span></div></div>')

@@ -218,7 +218,7 @@ footer.st :focus-visible{outline-color:var(--accent)}
     brand = 'TG<span>.</span>'
     tiles = "".join(f'<li><div class="ic">{icon(k)}</div><h3>{e(t)}</h3><p>{e(d)}</p></li>' for t, d, k in SERVICES)
     def card(p, long=False):
-        fig = img(p) if p["img"] else wwk_panel()
+        fig = ph_panel(p) if p.get("placeholder") else (img(p) if p["img"] else wwk_panel())
         return f'<article class="card"><div class="fig">{fig}</div><div class="tx"><p class="cl">{e(p["client"])}</p><h3>{e(p["title"])}</h3><p>{e(p["long"] if long else p["short"])}</p><p class="tags">{e(p["tags"])}</p></div></article>'
     home = header("st on-primary", "Home", brand) + f'''
 <main id="main">
@@ -235,7 +235,7 @@ footer.st :focus-visible{outline-color:var(--accent)}
     work = header("st on-primary", "Work", brand) + f'''
 <main id="main">
 <section class="pagehead on-primary"><div class="bg"><img src="../../img/portfolio-hero.jpg" alt="" width="1788" height="775"></div><div class="wrap"><h1>Work.</h1><p>{e(WORK_INTRO)}</p></div></section>
-<section class="sec" aria-labelledby="fp"><h2 id="fp" class="sr-only">Featured projects</h2><div class="wrap"><div class="proj">{card(PROJECTS[0], True)}{card(PROJECTS[1], True)}</div><div class="proj" style="margin-top:24px;grid-template-columns:1fr">{card(PROJECTS[2], True)}</div></div></section>
+<section class="sec" aria-labelledby="fp"><div class="wrap"><div class="sec-h" style="margin-bottom:32px"><h2 id="fp">Featured projects</h2></div></div>{rail("Featured projects", [card(p, True) for p in PROJECTS + placeholders()], "st-rail")}</section>
 <section class="sec" style="padding-top:0" aria-labelledby="w2"><div class="wrap"><div class="sec-h"><h2 id="w2">More of what I build</h2></div>
 <div class="capg">{"".join(f"<div><h3>{e(t)}</h3><p>{e(d)}</p><p class='tags'>{e(s)}</p></div>" for t, d, s in CAPABILITIES)}</div></div></section>
 {union_band("on-deep","Who I build for","Built for people who do the work.","Labor unions, worker-safety researchers, advocacy groups, and public agencies: most of my clients exist to serve working people, and their websites have to work for them.")}
@@ -243,6 +243,7 @@ footer.st :focus-visible{outline-color:var(--accent)}
 <section class="cta" aria-labelledby="w4"><div class="wrap"><div class="cta-box"><h2 id="w4">Want something like this?</h2><div><a class="btn p" href="../../contact.html">Start the conversation</a></div></div></div></section>
 </main>''' + footer("st", credits(CREDIT_UNION))
     css += ".deep .cg li{border-color:rgba(255,255,255,.18)}.deep .cg h3{color:var(--accent)}"
+    css += ".st-rail{--rail-w:min(84vw,580px);--rail-pad:max(20px,calc((100vw - 1240px)/2 + 32px))}.st-rail .rail-btn{color:var(--primary)}.st-rail .card .ph{border-radius:12px 12px 0 0;aspect-ratio:auto;min-height:280px}"
     return css, home, work
 
 
@@ -563,17 +564,24 @@ footer.cs :focus-visible{outline-color:var(--accent)}
 <section class="final on-deep" aria-labelledby="s5"><div class="wrap"><h2 id="s5">Ready to build something<br>that fits?</h2><p>{e(CTA_P)}</p><a class="btn" href="../../contact.html">Get started</a></div></section>
 </main>''' + footer("cs on-deep", credits(CREDIT_CODE))
     def case(p):
-        fig = img(p) if p["img"] else wwk_panel()
-        return f'<article><div>{fig}</div><div><p class="eb">{e(p["client"])}</p><h2>{e(p["title"])}</h2><p>{e(p["long"])}</p><p class="tags">{e(p["tags"])}</p></div></article>'
+        fig = ph_panel(p) if p.get("placeholder") else (img(p) if p["img"] else wwk_panel())
+        return f'<article class="cs-slide"><div>{fig}</div><div><p class="eb">{e(p["client"])}</p><h3>{e(p["title"])}</h3><p>{e(p["long"])}</p><p class="tags">{e(p["tags"])}</p></div></article>'
     work = header("cs on-deep", "Work", brand) + f'''
 <main id="main">
 <section class="pagehead on-deep"><img src="../../img/portfolio-hero.jpg" alt="" width="1788" height="775"><div class="wrap"><p class="eb">Case studies</p><h1>Work</h1><p>{e(WORK_INTRO)}</p></div></section>
-<div class="wrap"><section class="cases" aria-labelledby="fp"><h2 id="fp" class="sr-only">Featured projects</h2>{"".join(case(p) for p in PROJECTS)}</section></div>
+<section class="cases" aria-labelledby="fp"><div class="wrap"><p class="eb">Featured projects</p><h2 id="fp">Recent case studies</h2></div>{rail("Featured projects", [case(p) for p in PROJECTS + placeholders()], "cs-rail")}</section>
 <section class="how" aria-labelledby="w2"><div class="wrap"><p class="eb">Capabilities</p><h2 id="w2">More of what I build</h2><div class="svc-g" style="margin-top:0">{"".join(f"<div><h3>{e(t)}</h3><p>{e(d)}</p></div>" for t, d, s in CAPABILITIES[:6])}</div></div></section>
 {union_band("on-deep","Who I build for","Built for the people who do the work.","Labor unions, worker-safety researchers, advocacy groups, and public agencies: most of my clients exist to serve working people, and their websites have to work for them.")}
 <section class="svc" aria-labelledby="w3"><div class="wrap"><p class="eb">Clients &amp; partners</p><h2 id="w3" style="font-size:clamp(34px,4vw,52px)">Organizations I&rsquo;ve built for</h2><div class="clients">{clients_html()}</div></div></section>
 <section class="final on-deep" aria-labelledby="w4"><div class="wrap"><h2 id="w4">Want something like this?</h2><a class="btn" href="../../contact.html">Get started</a></div></section>
 </main>''' + footer("cs on-deep", credits(CREDIT_UNION))
+    css += (".cases{padding:96px 0}.cases>.wrap h2{font-size:clamp(32px,3.6vw,46px);margin-bottom:32px}"
+            ".cs-rail{--rail-w:min(84vw,1040px);--rail-gap:28px;--rail-pad:max(20px,calc((100vw - 1180px)/2 + 32px))}"
+            ".cases .cs-slide{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;background:var(--surface);border:1px solid var(--line);padding:40px}"
+            ".cs-slide h3{font-size:clamp(28px,3vw,40px);margin-bottom:14px}.cs-slide p{color:var(--muted);margin:0 0 14px}"
+            ".cs-slide img{box-shadow:0 24px 48px -28px rgba(0,0,0,.35)}.cs-slide .wwk{aspect-ratio:4/3}"
+            ".cs-rail .rail-btn{border-radius:2px;color:var(--primary)}"
+            "@media (max-width:860px){.cases .cs-slide{grid-template-columns:1fr;gap:24px;padding:24px}.cases{padding:72px 0}}")
     return css, home, work
 
 
