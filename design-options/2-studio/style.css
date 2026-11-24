@@ -76,3 +76,13 @@ footer.st :focus-visible{outline-color:var(--accent)}
 .cg ul{list-style:none;margin:0;padding:0}.cg li{padding:6px 0;border-bottom:1px solid var(--line);font-weight:500}
 @media (max-width:860px){.wrap{padding:0 20px}.hd{flex-wrap:wrap;gap:10px;padding:14px 0}.nav{order:3;width:100%;overflow-x:auto}.hero-row,.proj,.cta-box{grid-template-columns:1fr}.hero{min-height:0}.bg::before{display:none}.ub-tx{margin:0 16px 24px}.btns{justify-content:flex-start}.tiles,.steps,.capg{grid-template-columns:1fr}.clients{columns:1}.sec{padding:72px 0}.cta-box{padding:40px 28px}.steps b{font-size:84px}.card .fig{padding:20px 20px 0}}
 .deep .cg li{border-color:rgba(255,255,255,.18)}.deep .cg h3{color:var(--accent)}.st-rail{--rail-w:min(84vw,580px);--rail-pad:max(20px,calc((100vw - 1240px)/2 + 32px))}.st-rail .rail-btn{color:var(--primary)}.st-rail .card .ph{border-radius:12px 12px 0 0;aspect-ratio:auto;min-height:280px}@media (min-width:861px){.st-rail{max-width:1240px;margin:0 auto;padding:0 32px;--rail-pad:0px;--rail-w:calc((100% - var(--rail-gap)) / 2)}}
+header.st{position:absolute;left:0;right:0;top:0;z-index:5;background:none;padding:20px 0}
+header.st .hd{max-width:1176px;width:calc(100% - 64px);margin-inline:auto;min-height:0;gap:24px;background:var(--surface);border-radius:999px;padding:10px 10px 10px 12px;box-shadow:0 1px 0 var(--line),0 14px 34px -20px rgba(0,0,0,.5)}
+header.st .brand{color:var(--ink);font:800 22px/1 Archivo,sans-serif;display:flex;align-items:center;gap:10px;letter-spacing:-.01em}
+header.st .brand i{width:40px;height:40px;border-radius:50%;background:var(--accent);color:var(--onaccent);display:grid;place-items:center;font:900 15px Archivo,sans-serif;font-style:normal}
+header.st .nav{gap:4px}
+header.st .nav a{color:var(--ink);font-size:16px;padding:10px 16px}
+header.st .nav a:hover{background:var(--tint)}
+header.st .nav a[aria-current]{box-shadow:none;background:var(--tint);color:var(--primary)}
+.hero{padding-top:196px}.pagehead{padding-top:204px}
+@media (max-width:860px){header.st{padding:12px 0}header.st .hd{flex-wrap:wrap;border-radius:24px;width:calc(100% - 24px);padding:10px 10px 6px 12px;gap:6px 10px}header.st .brand{font-size:19px;gap:8px}header.st .brand i{width:34px;height:34px;font-size:13px}header.st .hd-cta{padding:9px 14px;font-size:14px}header.st nav{order:3;width:100%}header.st .nav{width:100%;overflow-x:auto;justify-content:space-between}header.st .nav a{padding:8px 12px;font-size:15px}.hero{padding-top:150px}.pagehead{padding-top:150px}}

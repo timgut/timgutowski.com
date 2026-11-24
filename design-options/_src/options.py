@@ -215,12 +215,12 @@ footer.st :focus-visible{outline-color:var(--accent)}
 .cg ul{list-style:none;margin:0;padding:0}.cg li{padding:6px 0;border-bottom:1px solid var(--line);font-weight:500}
 @media (max-width:860px){.wrap{padding:0 20px}.hd{flex-wrap:wrap;gap:10px;padding:14px 0}.nav{order:3;width:100%;overflow-x:auto}.hero-row,.proj,.cta-box{grid-template-columns:1fr}.hero{min-height:0}.bg::before{display:none}.ub-tx{margin:0 16px 24px}.btns{justify-content:flex-start}.tiles,.steps,.capg{grid-template-columns:1fr}.clients{columns:1}.sec{padding:72px 0}.cta-box{padding:40px 28px}.steps b{font-size:84px}.card .fig{padding:20px 20px 0}}
 """
-    brand = 'TG<span>.</span>'
+    brand = '<i>TG</i>Tim Gutowski'
     tiles = "".join(f'<li><div class="ic">{icon(k)}</div><h3>{e(t)}</h3><p>{e(d)}</p></li>' for t, d, k in SERVICES)
     def card(p, long=False):
         fig = ph_panel(p) if p.get("placeholder") else (img(p) if p["img"] else wwk_panel())
         return f'<article class="card"><div class="fig">{fig}</div><div class="tx"><p class="cl">{e(p["client"])}</p><h3>{e(p["title"])}</h3><p>{e(p["long"] if long else p["short"])}</p><p class="tags">{e(p["tags"])}</p></div></article>'
-    home = header("st on-primary", "Home", brand) + f'''
+    home = header("st", "Home", brand) + f'''
 <main id="main">
 <section class="hero on-primary"><div class="bg"><img src="../../img/code-editor.jpg" alt="" width="2000" height="1333"></div><div class="wrap"><p class="eb">{e(EYEBROW)}</p>
 <h1><mark>Right-sized</mark> tech for orgs big &amp; small.</h1>
@@ -232,7 +232,7 @@ footer.st :focus-visible{outline-color:var(--accent)}
 <ol class="steps">{"".join(f"<li><b>0{i+1}</b><h3>{e(t)}</h3><p>{e(d)}</p></li>" for i, (t, d) in enumerate(PROCESS))}</ol></div></section>
 <section class="cta" aria-labelledby="s4"><div class="wrap"><div class="cta-box"><h2 id="s4">Let&rsquo;s build something that fits.</h2><div><p>{e(CTA_P)}</p><div class="btns" style="justify-content:flex-start"><a class="btn p" href="../../contact.html">Start a project</a><a class="btn o" href="mailto:{EMAIL}">Email me</a></div></div></div></div></section>
 </main>''' + footer("st", credits(CREDIT_CODE))
-    work = header("st on-primary", "Work", brand) + f'''
+    work = header("st", "Work", brand) + f'''
 <main id="main">
 <section class="pagehead on-primary"><div class="bg"><img src="../../img/portfolio-hero.jpg" alt="" width="1788" height="775"></div><div class="wrap"><h1>Work.</h1><p>{e(WORK_INTRO)}</p></div></section>
 <section class="sec" aria-labelledby="fp"><div class="wrap"><div class="sec-h" style="margin-bottom:32px"><h2 id="fp">Featured projects</h2></div></div>{rail("Featured projects", [card(p, True) for p in PROJECTS + placeholders()], "st-rail")}</section>
@@ -245,6 +245,19 @@ footer.st :focus-visible{outline-color:var(--accent)}
     css += ".deep .cg li{border-color:rgba(255,255,255,.18)}.deep .cg h3{color:var(--accent)}"
     css += ".st-rail{--rail-w:min(84vw,580px);--rail-pad:max(20px,calc((100vw - 1240px)/2 + 32px))}.st-rail .rail-btn{color:var(--primary)}.st-rail .card .ph{border-radius:12px 12px 0 0;aspect-ratio:auto;min-height:280px}"
     css += "@media (min-width:861px){.st-rail{max-width:1240px;margin:0 auto;padding:0 32px;--rail-pad:0px;--rail-w:calc((100% - var(--rail-gap)) / 2)}}"
+    # Rounded "pill" header, borrowed from the Warm option (11/24)
+    css += """
+header.st{position:absolute;left:0;right:0;top:0;z-index:5;background:none;padding:20px 0}
+header.st .hd{max-width:1176px;width:calc(100% - 64px);margin-inline:auto;min-height:0;gap:24px;background:var(--surface);border-radius:999px;padding:10px 10px 10px 12px;box-shadow:0 1px 0 var(--line),0 14px 34px -20px rgba(0,0,0,.5)}
+header.st .brand{color:var(--ink);font:800 22px/1 Archivo,sans-serif;display:flex;align-items:center;gap:10px;letter-spacing:-.01em}
+header.st .brand i{width:40px;height:40px;border-radius:50%;background:var(--accent);color:var(--onaccent);display:grid;place-items:center;font:900 15px Archivo,sans-serif;font-style:normal}
+header.st .nav{gap:4px}
+header.st .nav a{color:var(--ink);font-size:16px;padding:10px 16px}
+header.st .nav a:hover{background:var(--tint)}
+header.st .nav a[aria-current]{box-shadow:none;background:var(--tint);color:var(--primary)}
+.hero{padding-top:196px}.pagehead{padding-top:204px}
+@media (max-width:860px){header.st{padding:12px 0}header.st .hd{flex-wrap:wrap;border-radius:24px;width:calc(100% - 24px);padding:10px 10px 6px 12px;gap:6px 10px}header.st .brand{font-size:19px;gap:8px}header.st .brand i{width:34px;height:34px;font-size:13px}header.st .hd-cta{padding:9px 14px;font-size:14px}header.st nav{order:3;width:100%}header.st .nav{width:100%;overflow-x:auto;justify-content:space-between}header.st .nav a{padding:8px 12px;font-size:15px}.hero{padding-top:150px}.pagehead{padding-top:150px}}
+"""
     return css, home, work
 
 
@@ -546,10 +559,10 @@ footer.cs :focus-visible{outline-color:var(--accent)}
 .cg ul{list-style:none;margin:0;padding:0;font-size:16px;color:var(--muted)}.cg li{padding:3px 0}
 @media (max-width:860px){.wrap{padding:0 20px}.hd{flex-wrap:wrap;gap:10px 20px;padding:16px 0}.nav{order:3;width:100%;gap:20px}.hero{min-height:560px}.intro,.case-g,.second,.cases article{grid-template-columns:1fr;gap:32px}.cases article:nth-child(even) > :first-child{order:0}.how ol,.svc-g,.clients,.ub{grid-template-columns:1fr}.ub-img img{min-height:300px}.ub-tx{padding:40px 20px}.svc-g div{padding:24px 0!important;border-right:0!important}.intro{padding:72px 0}}
 """
-    brand = "Tim Gutowski"
+    brand = '<i>TG</i>Tim Gutowski'
     svc = "".join(f"<div><h3>{e(t)}</h3><p>{e(d)}</p></div>" for t, d, _ in SERVICES)
     p0, p1, p2 = PROJECTS
-    home = header("cs on-deep", "Home", brand) + f'''
+    home = header("cs", "Home", brand) + f'''
 <main id="main">
 <section class="hero on-deep"><img src="../../img/code-editor.jpg" alt="" width="2000" height="1333"><div class="wrap"><p class="eb">Software &amp; technology consulting · Chicago</p>
 <h1>Right-sized technology for organizations big and small.</h1><p>{e(LEDE)}</p><a class="btn" href="../../contact.html">Get started</a></div></section>
@@ -567,7 +580,7 @@ footer.cs :focus-visible{outline-color:var(--accent)}
     def case(p):
         fig = ph_panel(p) if p.get("placeholder") else (img(p) if p["img"] else wwk_panel())
         return f'<article class="cs-slide"><div>{fig}</div><div><p class="eb">{e(p["client"])}</p><h3>{e(p["title"])}</h3><p>{e(p["long"])}</p><p class="tags">{e(p["tags"])}</p></div></article>'
-    work = header("cs on-deep", "Work", brand) + f'''
+    work = header("cs", "Work", brand) + f'''
 <main id="main">
 <section class="pagehead on-deep"><img src="../../img/portfolio-hero.jpg" alt="" width="1788" height="775"><div class="wrap"><p class="eb">Case studies</p><h1>Work</h1><p>{e(WORK_INTRO)}</p></div></section>
 <section class="cases" aria-labelledby="fp"><div class="wrap"><p class="eb">Featured projects</p><h2 id="fp">Recent case studies</h2></div>{rail("Featured projects", [case(p) for p in PROJECTS + placeholders()], "cs-rail")}</section>
@@ -584,14 +597,28 @@ footer.cs :focus-visible{outline-color:var(--accent)}
             ".cs-rail .rail-btn{border-radius:2px;color:var(--primary)}"
             "@media (min-width:861px){.cs-rail{max-width:1180px;margin:0 auto;padding:0 32px;--rail-pad:0px;--rail-w:100%}}"
             "@media (max-width:860px){.cases .cs-slide{grid-template-columns:1fr;gap:24px;padding:24px}.cases{padding:72px 0}}")
+    # Rounded "pill" header and softer corners, borrowed from the Warm option (11/24)
+    css += """
+header.cs{padding:20px 0}
+header.cs .hd{max-width:1116px;width:calc(100% - 64px);margin-inline:auto;min-height:0;gap:28px;background:var(--surface);color:var(--ink);border-radius:999px;padding:10px 10px 10px 12px;box-shadow:0 14px 34px -20px rgba(0,0,0,.55)}
+header.cs .brand{color:var(--ink);display:flex;align-items:center;gap:12px;font-size:24px}
+header.cs .brand i{width:40px;height:40px;border-radius:50%;background:var(--primary);color:var(--onprimary);display:grid;place-items:center;font:700 14px 'Plus Jakarta Sans',sans-serif;font-style:normal;letter-spacing:.04em}
+header.cs .nav{gap:4px}
+header.cs .nav a{color:var(--ink);padding:10px 16px;border-radius:999px}
+header.cs .nav a:hover{background:var(--tint)}
+header.cs .nav a[aria-current]{box-shadow:none;background:var(--tint);color:var(--primary)}
+header.cs .hd-cta{background:var(--primary);color:var(--onprimary);border:0;border-radius:999px;padding:12px 22px}
+.btn,.cs-rail .rail-btn{border-radius:999px}
+.cases .cs-slide{border-radius:28px}.cs-slide img,.cs-slide .wwk,.cs-slide .ph,.case img{border-radius:16px}
+.ub-tx{border-radius:0}
+@media (max-width:860px){header.cs{padding:12px 0}header.cs .hd{flex-wrap:wrap;border-radius:24px;width:calc(100% - 24px);padding:10px 10px 6px 12px;gap:6px 10px}header.cs .brand{font-size:19px;gap:8px}header.cs .brand i{width:34px;height:34px;font-size:13px}header.cs .hd-cta{padding:9px 14px;font-size:14px}header.cs nav{order:3;width:100%}header.cs .nav{width:100%;overflow-x:auto;justify-content:space-between}header.cs .nav a{padding:8px 12px;font-size:15px}.hero .wrap{padding-top:160px}.pagehead{padding-top:160px}.cases .cs-slide{border-radius:20px}}
+"""
     return css, home, work
 
 
 OPTIONS = [
     ("2-studio", "studio", "Bold studio", studio,
      "Big type over a full-width, color-tinted photo, strong color blocks, and punchy project tiles. Reads like a design studio."),
-    ("4-warm", "warm", "Warm and human", warm,
-     "A full-width photo hero, rounded shapes, a soft serif, and a first-person welcome with a portrait. Approachable and personal."),
     ("5-consultancy", "consult", "Consultancy", consult,
      "A dark full-bleed hero, eyebrow labels, a numbered process, an outcomes statement, and case studies. Modeled on the overall direction of mlastrategies.com."),
 ]

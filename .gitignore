@@ -4,3 +4,4 @@ node_modules/
 
 # Scratch files from Claude sessions
 Claude outputs/
+__pycache__/

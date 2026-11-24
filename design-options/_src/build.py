@@ -61,7 +61,7 @@ h1{{font-size:clamp(34px,4vw,48px);line-height:1.1;margin:0 0 16px;letter-spacin
 @media (max-width:820px){{.how,.opt{{grid-template-columns:1fr}}.wrap{{padding:32px 16px 120px}}}}
 </style><script src="assets/switcher.js"></script></head><body>
 <main id="main" class="wrap">
-<h1>Three design directions for timgutowski.com</h1>
+<h1>Two design directions for timgutowski.com</h1>
 <div class="intro"><p>Each option uses the same real content (homepage and Work page) so you can compare the look and feel, not the words. Nothing here is final: type, layout, and color can be mixed across options.</p>
 <p>Pick a palette with the color control just above the options (it also sits in the lower-left corner of every option page). Your choice follows you from page to page.</p></div>
 <div class="how"><div><h2>What to look for</h2><ul><li>Which one feels most like a consultant you&rsquo;d hire?</li><li>Which homepage tells you fastest what Tim does?</li><li>Anything you&rsquo;d steal from one option for another?</li></ul></div>

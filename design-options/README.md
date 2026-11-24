@@ -1,6 +1,6 @@
 # Design options (review only)
 
-Three design directions (options 2, 4, and 5; 1 and 3 were dropped 11/12) for the timgutowski.com redesign, at /design-options/. These pages are
+Two design directions (options 2 and 5; 1 and 3 were dropped 11/12, 4 on 11/24, keeping its rounded pill navigation) for the timgutowski.com redesign, at /design-options/. These pages are
 `noindex`, blocked in robots.txt, and not linked from the site.
 
 - `index.html`: the review page; `preview.html`: phone-size view.
