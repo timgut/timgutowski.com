@@ -1,3 +1,6 @@
 .DS_Store
 business/
 node_modules/
+
+# Scratch files from Claude sessions
+Claude outputs/
