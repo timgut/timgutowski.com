@@ -244,6 +244,7 @@ footer.st :focus-visible{outline-color:var(--accent)}
 </main>''' + footer("st", credits(CREDIT_UNION))
     css += ".deep .cg li{border-color:rgba(255,255,255,.18)}.deep .cg h3{color:var(--accent)}"
     css += ".st-rail{--rail-w:min(84vw,580px);--rail-pad:max(20px,calc((100vw - 1240px)/2 + 32px))}.st-rail .rail-btn{color:var(--primary)}.st-rail .card .ph{border-radius:12px 12px 0 0;aspect-ratio:auto;min-height:280px}"
+    css += "@media (min-width:861px){.st-rail{max-width:1240px;margin:0 auto;padding:0 32px;--rail-pad:0px;--rail-w:calc((100% - var(--rail-gap)) / 2)}}"
     return css, home, work
 
 
@@ -581,6 +582,7 @@ footer.cs :focus-visible{outline-color:var(--accent)}
             ".cs-slide h3{font-size:clamp(28px,3vw,40px);margin-bottom:14px}.cs-slide p{color:var(--muted);margin:0 0 14px}"
             ".cs-slide img{box-shadow:0 24px 48px -28px rgba(0,0,0,.35)}.cs-slide .wwk{aspect-ratio:4/3}"
             ".cs-rail .rail-btn{border-radius:2px;color:var(--primary)}"
+            "@media (min-width:861px){.cs-rail{max-width:1180px;margin:0 auto;padding:0 32px;--rail-pad:0px;--rail-w:100%}}"
             "@media (max-width:860px){.cases .cs-slide{grid-template-columns:1fr;gap:24px;padding:24px}.cases{padding:72px 0}}")
     return css, home, work
 
