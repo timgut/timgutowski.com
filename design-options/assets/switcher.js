@@ -1,7 +1,7 @@
 /* Palette (and heading-font) switcher for the design review pages. Not for production. */
 (function(){
   var P=[["classic","Blue & yellow (current)","#3B5BA9","#FFD95A"],["navy","Navy & ivory","#1F3A68","#E9B949"],["forest","Forest & gold","#2F6B4F","#E7B53C"],["coral","Ink & coral","#B23E2B","#FF8A6B"],["teal","Slate & teal","#0F6E73","#7FD1C7"]];
-  var F=[["dmserif","DM Serif Display","'DM Serif Display',Georgia,serif",400],["newsreader","Newsreader","'Newsreader',Georgia,serif",600],["jakarta","Plus Jakarta Sans","'Plus Jakarta Sans',system-ui,sans-serif",700],["intertight","Inter Tight","'Inter Tight',system-ui,sans-serif",700],["manrope","Manrope","'Manrope',system-ui,sans-serif",700],["grotesk","Space Grotesk","'Space Grotesk',system-ui,sans-serif",600]];
+  var F=[["jakarta","Plus Jakarta Sans (chosen 11/25)","'Plus Jakarta Sans',system-ui,sans-serif",700],["dmserif","DM Serif Display","'DM Serif Display',Georgia,serif",400],["newsreader","Newsreader","'Newsreader',Georgia,serif",600],["intertight","Inter Tight","'Inter Tight',system-ui,sans-serif",700],["manrope","Manrope","'Manrope',system-ui,sans-serif",700],["grotesk","Space Grotesk","'Space Grotesk',system-ui,sans-serif",600]];
   var root=document.documentElement, q=new URLSearchParams(location.search);
   function stored(k){try{return localStorage.getItem(k)}catch(e){return null}}
   function keep(){var p=root.getAttribute('data-palette'),f=root.getAttribute('data-font');

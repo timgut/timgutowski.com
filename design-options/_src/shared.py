@@ -74,9 +74,9 @@ a,button{min-height:24px}
 
 # Heading-font choices for the Consultancy option (key, label, CSS family, weight, letter-spacing)
 HEAD_FONTS = [
+    ("jakarta", "Plus Jakarta Sans (chosen 11/25)", "'Plus Jakarta Sans',system-ui,sans-serif", 700, "-.025em"),
     ("dmserif", "DM Serif Display", "'DM Serif Display',Georgia,serif", 400, "-.005em"),
     ("newsreader", "Newsreader", "'Newsreader',Georgia,serif", 600, "-.015em"),
-    ("jakarta", "Plus Jakarta Sans", "'Plus Jakarta Sans',system-ui,sans-serif", 700, "-.025em"),
     ("intertight", "Inter Tight", "'Inter Tight',system-ui,sans-serif", 700, "-.025em"),
     ("manrope", "Manrope", "'Manrope',system-ui,sans-serif", 700, "-.025em"),
     ("grotesk", "Space Grotesk", "'Space Grotesk',system-ui,sans-serif", 600, "-.03em"),
