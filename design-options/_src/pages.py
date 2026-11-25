@@ -18,6 +18,15 @@ def tools_html():
                    "".join(f'<li{" class=on" if on else ""}>{e(t)}</li>' for t, on in items) + "</ul></div>" for g, items in TOOLS)
 
 
+def tools_rows():
+    """Plain spec-sheet rows: group name, then the tools as text, most-used first."""
+    rows = ""
+    for g, items in TOOLS:
+        ordered = [t for t, on in items if on] + [t for t, on in items if not on]
+        rows += f'<div class="spec-row"><dt>{e(g)}</dt><dd>{e(", ".join(ordered))}</dd></div>'
+    return f'<dl class="spec">{rows}</dl>'
+
+
 def chip_key():
     return '<p class="key"><span class="chip-demo on">Filled</span> tools I work with most often; <span class="chip-demo">outlined</span> ones I know well enough to ship with.</p>'
 
@@ -143,6 +152,10 @@ CONSULT_CSS = """
 .svc-item{display:grid;grid-template-columns:1fr 1.25fr;gap:56px;padding:40px 0;border-bottom:1px solid var(--line)}
 .svc-item h3{font-size:30px;margin-bottom:10px}.svc-item p{color:var(--muted);margin:0}
 .svc-item ul{margin:0;padding-left:20px}.svc-item li{margin:6px 0}
+.spec{margin:40px 0 0;border-top:1px solid var(--line)}
+.spec-row{display:grid;grid-template-columns:240px 1fr;gap:40px;padding:22px 0;border-bottom:1px solid var(--line)}
+.spec dt{font:var(--head-weight) 19px/1.4 var(--font-head);letter-spacing:var(--head-tracking);color:var(--ink)}
+.spec dd{margin:0;color:var(--muted);font-size:18px}
 .tools{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 56px;margin-top:8px}
 .tool-g h3{font-size:22px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
@@ -178,7 +191,7 @@ CONSULT_CSS = """
 .nf .wrap{position:relative;z-index:2;padding-top:140px;padding-bottom:80px}
 .nf .eb{color:var(--accent)}.nf h1{color:var(--ondeep);font-size:clamp(44px,6vw,80px);margin-bottom:20px}.nf p{color:var(--deepmuted);max-width:34em}
 .nf-links{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;margin-top:28px}.nf-links .tl{color:var(--ondeep)}
-@media (max-width:860px){.svc-item,.tools,.about-g,.contact-g,.f-row,.f-3,.job,.edu{grid-template-columns:1fr}.svc-item,.job{gap:12px}.about-g,.contact-g{gap:40px;padding:72px 0}.sec2{padding:72px 0}.form-card{padding:24px}}
+@media (max-width:860px){.svc-item,.tools,.spec-row,.about-g,.contact-g,.f-row,.f-3,.job,.edu{grid-template-columns:1fr}.svc-item,.job{gap:12px}.spec-row{gap:4px;padding:18px 0}.about-g,.contact-g{gap:40px;padding:72px 0}.sec2{padding:72px 0}.form-card{padding:24px}}
 """
 
 
@@ -192,7 +205,7 @@ def consult_pages():
     services = H("Services") + f'''
 <main id="main">{head(e(SVC_PAGE_EYEBROW), e(SVC_PAGE_H1), e(SVC_INTRO))}
 <section class="sec2" aria-labelledby="sv1"><div class="wrap"><p class="eb">{e(SVC_LIST_EYEBROW)}</p><h2 id="sv1">{e(SVC_LIST_H2)}</h2><div class="svc-items">{svc_items()}</div></div></section>
-<section class="how" aria-labelledby="sv2"><div class="wrap"><p class="eb">{e(TOOLS_EYEBROW)}</p><h2 id="sv2" style="margin-bottom:0">{e(TOOLS_H2)}</h2>{chip_key()}<div class="tools">{tools_html()}</div></div></section>
+<section class="how" aria-labelledby="sv2"><div class="wrap"><p class="eb">{e(TOOLS_EYEBROW)}</p><h2 id="sv2" style="margin-bottom:0">{e(TOOLS_H2)}</h2>{tools_rows()}</div></section>
 <section class="sec2" aria-labelledby="sv3"><div class="wrap"><p class="eb">{e(ENGAGE_EYEBROW)}</p><h2 id="sv3" style="margin-bottom:48px">{e(ENGAGE_H2)}</h2>
 <div class="how" style="background:none;border:0;padding:0"><ol>{"".join(f"<li><span class='n'>0{i+1}</span><h3>{e(t)}</h3><p>{e(d)}</p></li>" for i, (t, d) in enumerate(ENGAGE))}</ol></div><p class="fit">{e(FIT)}</p></div></section>
 {final(e(SVC_FINAL_H2), "sv4")}</main>''' + F

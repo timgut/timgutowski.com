@@ -201,8 +201,8 @@ SVC = [
 
 TOOLS_EYEBROW = "The toolbox"
 TOOLS_H2 = "Tools I work with"
-TOOLS_KEY = ("Filled", "tools I work with most often;", "outlined", "ones I know well enough to ship with.")
-# (group, [(tool, 1 = filled / most often, 0 = outlined)])
+TOOLS_KEY = ("Filled", "tools I work with most often;", "outlined", "ones I know well enough to ship with.")  # Bold Studio only
+# (group, [(tool, 1 = use most often, 0 = know well)]). The Services page lists each group as plain text, most-used first.
 TOOLS = [  # (group, [(tool, used_most_often)])
     ("Front end", [("JavaScript", 1), ("React", 1), ("HTML/CSS/SASS", 1), ("Tailwind", 1), ("TypeScript", 0), ("Bootstrap", 0), ("Shopify", 0)]),
     ("Back end", [("Ruby on Rails", 1), ("PHP", 1), ("REST APIs", 1), ("MySQL/SQL", 1), ("Node.js", 0), ("Firebase/NoSQL", 0)]),
