@@ -20,6 +20,7 @@ w("assets/palettes.css", "/* Color palettes for the design options. Edit or add 
 w("assets/base.css", BASE_CSS)
 w("assets/switcher.js", switcher_js())
 w("assets/rail.js", RAIL_JS)
+w("assets/fonts.css", fonts_css())
 
 for folder, key, name, fn, blurb in OPTIONS:
     css, home, work = fn()

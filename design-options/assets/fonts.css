@@ -1,0 +1,7 @@
+/* Heading-font choices for the design review (Consultancy). */
+:root, :root[data-font="dmserif"]{--font-head:'DM Serif Display',Georgia,serif;--head-weight:400;--head-tracking:-.005em}
+:root[data-font="newsreader"]{--font-head:'Newsreader',Georgia,serif;--head-weight:600;--head-tracking:-.015em}
+:root[data-font="jakarta"]{--font-head:'Plus Jakarta Sans',system-ui,sans-serif;--head-weight:700;--head-tracking:-.025em}
+:root[data-font="intertight"]{--font-head:'Inter Tight',system-ui,sans-serif;--head-weight:700;--head-tracking:-.025em}
+:root[data-font="manrope"]{--font-head:'Manrope',system-ui,sans-serif;--head-weight:700;--head-tracking:-.025em}
+:root[data-font="grotesk"]{--font-head:'Space Grotesk',system-ui,sans-serif;--head-weight:600;--head-tracking:-.03em}

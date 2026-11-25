@@ -57,7 +57,7 @@ def footer_cs(extra=""):
 CS_FOOTER_CSS = """
 .cs-ft{background:var(--deep);background:color-mix(in srgb,var(--deep) 60%,#000);color:var(--deepmuted);font-size:15px}
 .ft3{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;padding-top:64px;padding-bottom:56px}
-.cs-ft .ft-name{font:400 23px 'DM Serif Display',serif;color:var(--ondeep);margin:0 0 10px}
+.cs-ft .ft-name{font:var(--head-weight) 23px var(--font-head);letter-spacing:var(--head-tracking);color:var(--ondeep);margin:0 0 10px}
 .cs-ft p{margin:0;line-height:1.7;max-width:30em}
 .cs-ft .ft-h{font:700 12px/1.4 'Plus Jakarta Sans',sans-serif;text-transform:uppercase;letter-spacing:.16em;color:var(--deepmuted);margin:0 0 14px}
 .cs-ft ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -522,11 +522,11 @@ def consult():
     css = """
 body{font:400 18px/1.7 'Plus Jakarta Sans',system-ui,sans-serif}
 .wrap{max-width:1180px;margin:0 auto;padding:0 32px}
-h1,h2,h3{font-family:'DM Serif Display',Georgia,serif;font-weight:400;letter-spacing:-.005em;color:var(--ink);margin:0;line-height:1.1}
+h1,h2,h3{font-family:var(--font-head);font-weight:var(--head-weight);letter-spacing:var(--head-tracking);color:var(--ink);margin:0;line-height:1.1}
 .eb{font:700 13px/1.4 'Plus Jakarta Sans',sans-serif;text-transform:uppercase;letter-spacing:.16em;color:var(--primary);margin:0 0 16px}
 header.cs{position:absolute;left:0;right:0;top:0;z-index:5}
 .hd{display:flex;align-items:center;gap:32px;min-height:96px;color:var(--ondeep)}
-.brand{font:400 26px 'DM Serif Display',serif;color:var(--ondeep);text-decoration:none;margin-right:auto}
+.brand{font:var(--head-weight) 26px var(--font-head);letter-spacing:var(--head-tracking);color:var(--ondeep);text-decoration:none;margin-right:auto}
 .nav{display:flex;gap:28px;list-style:none;margin:0;padding:0}
 .nav a{color:var(--ondeep);text-decoration:none;font-weight:500;font-size:16px;padding:6px 0}
 .nav a[aria-current]{box-shadow:inset 0 -2px var(--accent)}
@@ -557,7 +557,7 @@ header.cs{position:absolute;left:0;right:0;top:0;z-index:5}
 .svc-g div:not(:nth-child(3n)){border-right:1px solid var(--line)}.svc-g div:not(:nth-child(3n+1)){padding-left:32px}
 .svc-g h3{font-size:26px;margin-bottom:10px}.svc-g p{color:var(--muted);margin:0;font-size:17px}
 .outcome{background:var(--tint);padding:96px 0}
-.outcome blockquote{margin:0;font:400 clamp(28px,3.4vw,44px)/1.25 'DM Serif Display',serif;color:var(--ink);max-width:24em}
+.outcome blockquote{margin:0;font:var(--head-weight) clamp(28px,3.4vw,44px)/1.25 var(--font-head);letter-spacing:var(--head-tracking);color:var(--ink);max-width:24em}
 .outcome strong{font-weight:400;background:linear-gradient(transparent 70%,var(--accent) 70%)}
 .case{padding:112px 0}
 .case-g{display:grid;grid-template-columns:1.15fr 1fr;gap:72px;align-items:center}
@@ -570,11 +570,11 @@ header.cs{position:absolute;left:0;right:0;top:0;z-index:5}
 footer.cs{background:var(--deep);color:var(--deepmuted);border-top:1px solid rgba(255,255,255,.15);padding:48px 0 120px;font-size:15px}
 footer.cs a{color:var(--ondeep)}
 .ft{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:baseline}
-.ft-name{margin:0 auto 0 0;color:var(--ondeep);font:400 24px 'DM Serif Display',serif}.ft-name span{display:block;font:400 14px 'Plus Jakarta Sans',sans-serif;color:var(--deepmuted)}
+.ft-name{margin:0 auto 0 0;color:var(--ondeep);font:var(--head-weight) 24px var(--font-head);letter-spacing:var(--head-tracking)}.ft-name span{display:block;font:400 14px 'Plus Jakarta Sans',sans-serif;color:var(--deepmuted)}
 .ft-links{display:flex;gap:24px;list-style:none;margin:0;padding:0}.ft-small{width:100%;margin:6px 0 0}
 footer.cs :focus-visible{outline-color:var(--accent)}
 .wwk{background:var(--deep);color:var(--ondeep);aspect-ratio:4/3;padding:40px;display:flex;flex-direction:column;justify-content:flex-end}
-.wwk p{font:400 32px/1.15 'DM Serif Display',serif;margin:16px 0 0}
+.wwk p{font:var(--head-weight) 32px/1.15 var(--font-head);letter-spacing:var(--head-tracking);margin:16px 0 0}
 .ub{display:grid;grid-template-columns:1.25fr 1fr;background:var(--deep);color:var(--ondeep)}
 .ub-img img{width:100%;height:100%;min-height:520px;object-fit:cover;object-position:center 30%;filter:grayscale(1)}
 .ub-tx{padding:72px 56px;align-self:center;max-width:560px}

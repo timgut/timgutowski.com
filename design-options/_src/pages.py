@@ -151,7 +151,7 @@ CONSULT_CSS = """
 .key{color:var(--muted);margin:12px 0 40px;line-height:2.2}
 .fit{margin:48px 0 0;color:var(--muted);max-width:48em}
 .about-g{display:grid;grid-template-columns:1.45fr 1fr;gap:80px;align-items:start;padding:104px 0}
-.about-g .tx p{margin:0 0 20px;color:var(--muted)}.about-g .tx p:first-child{font:400 30px/1.3 'DM Serif Display',serif;color:var(--ink)}
+.about-g .tx p{margin:0 0 20px;color:var(--muted)}.about-g .tx p:first-child{font:var(--head-weight) 30px/1.3 var(--font-head);letter-spacing:var(--head-tracking);color:var(--ink)}
 .side{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:36px;display:grid;gap:28px}
 .side h2{font-size:24px;margin:0 0 10px}.side ul{list-style:none;margin:0;padding:0}.side li{padding:10px 0;border-bottom:1px solid var(--line);color:var(--muted)}
 .side li b{display:block;color:var(--ink)}.side p{margin:0;color:var(--muted)}
@@ -172,7 +172,7 @@ CONSULT_CSS = """
 .job .when{margin:6px 0 0;font:700 13px/1.4 'Plus Jakarta Sans',sans-serif;text-transform:uppercase;letter-spacing:.14em;color:var(--primary)}
 .job h3{font-size:30px}.job .where{color:var(--muted);margin:6px 0 14px}.job ul{margin:0;padding-left:20px}.job li{margin:6px 0}
 .edu{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.edu li{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:28px}.edu b{display:block;font:400 26px 'DM Serif Display',serif;margin-bottom:6px}.edu span{color:var(--muted)}
+.edu li{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:28px}.edu b{display:block;font:var(--head-weight) 26px var(--font-head);letter-spacing:var(--head-tracking);margin-bottom:6px}.edu span{color:var(--muted)}
 .nf{min-height:100vh;display:flex;align-items:center;background:var(--deep);color:var(--ondeep);position:relative;overflow:hidden}
 .nf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.18;filter:grayscale(1)}
 .nf .wrap{position:relative;z-index:2;padding-top:140px;padding-bottom:80px}

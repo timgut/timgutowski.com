@@ -42,6 +42,10 @@ a,button{min-height:24px}
 .pal button{width:32px;height:32px;border-radius:50%;border:2px solid #fff;cursor:pointer;padding:0;background:linear-gradient(135deg,var(--a) 0 50%,var(--b) 50% 100%)}
 .pal button[aria-pressed=true]{box-shadow:0 0 0 3px #111,0 0 0 5px #fff}
 .pal button:focus-visible{outline:3px solid #FFD95A;outline-offset:3px}
+.pal .fh{margin:12px 0 6px!important}.pal .fname{color:#bbb}
+.pal .fsw{display:flex;gap:6px;flex-wrap:wrap}
+.pal .fsw button{width:auto;height:34px;border-radius:8px;padding:0 9px;background:#2a2a2a;border:2px solid #666;color:#fff;font-size:17px;line-height:1}
+.pal .fsw button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 2px #111,0 0 0 4px #FFD95A}
 .pal .hide{background:none;border:0;color:#bbb;width:auto;height:auto;font:inherit;text-decoration:underline;cursor:pointer}
 @media print{.pal{display:none}}
 
@@ -68,33 +72,66 @@ a,button{min-height:24px}
 """
 
 
+# Heading-font choices for the Consultancy option (key, label, CSS family, weight, letter-spacing)
+HEAD_FONTS = [
+    ("dmserif", "DM Serif Display", "'DM Serif Display',Georgia,serif", 400, "-.005em"),
+    ("newsreader", "Newsreader", "'Newsreader',Georgia,serif", 600, "-.015em"),
+    ("jakarta", "Plus Jakarta Sans", "'Plus Jakarta Sans',system-ui,sans-serif", 700, "-.025em"),
+    ("intertight", "Inter Tight", "'Inter Tight',system-ui,sans-serif", 700, "-.025em"),
+    ("manrope", "Manrope", "'Manrope',system-ui,sans-serif", 700, "-.025em"),
+    ("grotesk", "Space Grotesk", "'Space Grotesk',system-ui,sans-serif", 600, "-.03em"),
+]
+HEAD_FONTS_GOOGLE = ("family=DM+Serif+Display&family=Newsreader:opsz,wght@6..72,600&family=Inter+Tight:wght@700"
+                     "&family=Manrope:wght@700&family=Space+Grotesk:wght@600")
+
+
+def fonts_css():
+    out = []
+    for n, (k, label, fam, wt, tr) in enumerate(HEAD_FONTS):
+        sel = f':root, :root[data-font="{k}"]' if n == 0 else f':root[data-font="{k}"]'
+        out.append(f"{sel}{{--font-head:{fam};--head-weight:{wt};--head-tracking:{tr}}}")
+    return "/* Heading-font choices for the design review (Consultancy). */\n" + "\n".join(out) + "\n"
+
+
 def switcher_js():
     items = ",".join(f'["{k}","{p["label"]}","{p["primary"]}","{p["accent"]}"]' for k, p in PALETTES.items())
-    return """/* Palette switcher for the design review pages. Not for production. */
+    fonts = ",".join(f'["{k}","{label}",{fam!r},{wt}]'.replace("'\\''", "") for k, label, fam, wt, tr in HEAD_FONTS)
+    return """/* Palette (and heading-font) switcher for the design review pages. Not for production. */
 (function(){
   var P=[%s];
-  var root=document.documentElement;
-  function get(){var q=new URLSearchParams(location.search).get('palette');if(q)return q;try{return localStorage.getItem('tg-palette')}catch(e){return null}}
+  var F=[%s];
+  var root=document.documentElement, q=new URLSearchParams(location.search);
+  function stored(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function keep(){var p=root.getAttribute('data-palette'),f=root.getAttribute('data-font');
+    document.querySelectorAll('a[data-keep]').forEach(function(a){var u=new URL(a.href,location.href);u.searchParams.set('palette',p);if(f)u.searchParams.set('font',f);a.href=u.pathname+u.search+u.hash})}
   function set(k){root.setAttribute('data-palette',k);try{localStorage.setItem('tg-palette',k)}catch(e){}
-    document.querySelectorAll('.pal button[data-k]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===k)});
-    document.querySelectorAll('a[data-keep]').forEach(function(a){var u=new URL(a.href,location.href);u.searchParams.set('palette',k);a.href=u.pathname+u.search+u.hash})}
-  var cur=get()||'classic';root.setAttribute('data-palette',cur);
+    document.querySelectorAll('.pal .sw button[data-k]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===k)});keep()}
+  function setFont(k){root.setAttribute('data-font',k);try{localStorage.setItem('tg-font',k)}catch(e){}
+    document.querySelectorAll('.pal .fsw button[data-f]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.f===k)});
+    var n=document.querySelector('.pal .fname');if(n)n.textContent=(F.filter(function(x){return x[0]===k})[0]||F[0])[1];keep()}
+  var cur=q.get('palette')||stored('tg-palette')||'classic';root.setAttribute('data-palette',cur);
+  var fonts=root.hasAttribute('data-fonts'), curF=q.get('font')||stored('tg-font')||F[0][0];
+  if(fonts)root.setAttribute('data-font',curF);
   document.addEventListener('DOMContentLoaded',function(){
-    if(window.self!==window.top && !/[?&]panel=1/.test(location.search)){set(cur);return}
+    if(window.self!==window.top && !/[?&]panel=1/.test(location.search)){set(cur);if(fonts)setFont(curF);return}
     var d=document.createElement('div');d.className='pal';d.setAttribute('role','region');d.setAttribute('aria-label','Design review controls');
-    var home=root.getAttribute('data-home')||'../index.html';d.innerHTML='<p><span>Color palette</span><a href="'+home+'" data-keep>All options</a></p><div class="sw" role="group" aria-label="Color palette"></div><p style="margin:8px 0 0"><button type="button" class="hide">Hide controls</button></p>';
+    var home=root.getAttribute('data-home')||'../index.html';
+    d.innerHTML='<p><span>Color palette</span><a href="'+home+'" data-keep>All options</a></p><div class="sw" role="group" aria-label="Color palette"></div>'+
+      (fonts?'<p class="fh"><span>Heading font</span><span class="fname"></span></p><div class="fsw" role="group" aria-label="Heading font"></div>':'')+
+      '<p style="margin:8px 0 0"><button type="button" class="hide">Hide controls</button></p>';
     var g=d.querySelector('.sw');
     P.forEach(function(p){var b=document.createElement('button');b.type='button';b.dataset.k=p[0];b.title=p[1];b.setAttribute('aria-label',p[1]);b.style.setProperty('--a',p[2]);b.style.setProperty('--b',p[3]);b.addEventListener('click',function(){set(p[0])});g.appendChild(b)});
+    if(fonts){var fg=d.querySelector('.fsw');F.forEach(function(f){var b=document.createElement('button');b.type='button';b.dataset.f=f[0];b.textContent='Aa';b.title=f[1];b.setAttribute('aria-label',f[1]);b.style.fontFamily=f[2];b.style.fontWeight=f[3];b.addEventListener('click',function(){setFont(f[0])});fg.appendChild(b)})}
     d.querySelector('.hide').addEventListener('click',function(){d.remove()});
-    var slot=document.getElementById('pal-slot');(slot||document.body).appendChild(d);if(slot)d.querySelector('.hide').parentNode.remove();set(cur);
+    var slot=document.getElementById('pal-slot');(slot||document.body).appendChild(d);if(slot)d.querySelector('.hide').parentNode.remove();set(cur);if(fonts)setFont(curF);
   });
 })();
-""" % items
+""" % (items, fonts)
 
 
 def page(opt, title, body, css, depth="../", desc=""):
     return f"""<!doctype html>
-<html lang="en" data-palette="classic">
+<html lang="en" data-palette="classic"{' data-fonts' if opt == "consult" else ""}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -105,6 +142,7 @@ def page(opt, title, body, css, depth="../", desc=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?{FONTS[opt]}&display=swap">
+{f'<link rel="stylesheet" href="https://fonts.googleapis.com/css2?{HEAD_FONTS_GOOGLE}&display=swap"><link rel="stylesheet" href="{depth}assets/fonts.css">' if opt == "consult" else ""}
 {'<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">' if opt == "consult" else ""}
 <link rel="stylesheet" href="{depth}assets/palettes.css">
 <link rel="stylesheet" href="{depth}assets/base.css">
