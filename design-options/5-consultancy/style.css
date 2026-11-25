@@ -30,14 +30,15 @@ header.cs{position:absolute;left:0;right:0;top:0;z-index:5}
 .how li{border-top:1px solid var(--ink);padding-top:22px}
 .how .n{font:700 14px 'Plus Jakarta Sans',sans-serif;letter-spacing:.12em;color:var(--primary)}
 .how h3{font-size:30px;margin:12px 0 12px}.how p{color:var(--muted);margin:0}
-.svc{padding:104px 0;border-top:1px solid var(--line)}
+.svc{padding:104px 0;background:var(--tint)}
 .svc-g{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);margin-top:40px}
 .svc-g div{padding:32px 32px 32px 0;border-bottom:1px solid var(--line)}
 .svc-g div:not(:nth-child(3n)){border-right:1px solid var(--line)}.svc-g div:not(:nth-child(3n+1)){padding-left:32px}
 .svc-g h3{font-size:26px;margin-bottom:10px}.svc-g p{color:var(--muted);margin:0;font-size:17px}
-.outcome{background:var(--tint);padding:96px 0}
-.outcome .bq{margin:0;font:var(--head-weight) clamp(28px,3.4vw,44px)/1.25 var(--font-head);letter-spacing:var(--head-tracking);color:var(--ink);max-width:24em}
-.outcome strong{font-weight:400;background:linear-gradient(transparent 70%,var(--accent) 70%)}
+.outcome{background:var(--deep);padding:96px 0}
+.outcome .eb{color:var(--accent)}
+.outcome .bq{margin:0;font:var(--head-weight) clamp(28px,3.4vw,44px)/1.25 var(--font-head);letter-spacing:var(--head-tracking);color:var(--ondeep);max-width:24em}
+.outcome strong{font-weight:inherit;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:.12em;text-underline-offset:.16em;text-decoration-skip-ink:none}
 .case{padding:112px 0}
 .case-g{display:grid;grid-template-columns:1.15fr 1fr;gap:72px;align-items:center}
 .case img{box-shadow:0 30px 60px -30px rgba(0,0,0,.35)}

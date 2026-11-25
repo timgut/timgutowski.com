@@ -551,14 +551,15 @@ header.cs{position:absolute;left:0;right:0;top:0;z-index:5}
 .how li{border-top:1px solid var(--ink);padding-top:22px}
 .how .n{font:700 14px 'Plus Jakarta Sans',sans-serif;letter-spacing:.12em;color:var(--primary)}
 .how h3{font-size:30px;margin:12px 0 12px}.how p{color:var(--muted);margin:0}
-.svc{padding:104px 0;border-top:1px solid var(--line)}
+.svc{padding:104px 0;background:var(--tint)}
 .svc-g{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);margin-top:40px}
 .svc-g div{padding:32px 32px 32px 0;border-bottom:1px solid var(--line)}
 .svc-g div:not(:nth-child(3n)){border-right:1px solid var(--line)}.svc-g div:not(:nth-child(3n+1)){padding-left:32px}
 .svc-g h3{font-size:26px;margin-bottom:10px}.svc-g p{color:var(--muted);margin:0;font-size:17px}
-.outcome{background:var(--tint);padding:96px 0}
-.outcome blockquote{margin:0;font:var(--head-weight) clamp(28px,3.4vw,44px)/1.25 var(--font-head);letter-spacing:var(--head-tracking);color:var(--ink);max-width:24em}
-.outcome strong{font-weight:400;background:linear-gradient(transparent 70%,var(--accent) 70%)}
+.outcome{background:var(--deep);padding:96px 0}
+.outcome .eb{color:var(--accent)}
+.outcome blockquote{margin:0;font:var(--head-weight) clamp(28px,3.4vw,44px)/1.25 var(--font-head);letter-spacing:var(--head-tracking);color:var(--ondeep);max-width:24em}
+.outcome strong{font-weight:inherit;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:.12em;text-underline-offset:.16em;text-decoration-skip-ink:none}
 .case{padding:112px 0}
 .case-g{display:grid;grid-template-columns:1.15fr 1fr;gap:72px;align-items:center}
 .case img{box-shadow:0 30px 60px -30px rgba(0,0,0,.35)}
@@ -612,7 +613,7 @@ footer.cs :focus-visible{outline-color:var(--accent)}
 <div><p>{e(LEDE2)}</p><p>{e(HOME_INTRO_P2)}</p>
 <div class="links"><a class="tl" href="contact.html">{e(HOME_INTRO_LINKS[0])}</a><a class="tl" href="work.html" data-keep>{e(HOME_INTRO_LINKS[1])}</a></div></div></section></div>
 <section class="svc" aria-labelledby="s3"><div class="wrap"><p class="eb">{e(SERVICES_EYEBROW)}</p><h2 id="s3" style="font-size:clamp(34px,4vw,52px)">{e(SERVICES_H2)}</h2><div class="svc-g">{svc}</div></div></section>
-<section class="outcome" aria-label="Outcomes"><div class="wrap"><p class="eb">{e(RESULT_EYEBROW)}</p><blockquote>{strong(RESULT)}</blockquote></div></section>
+<section class="outcome on-deep" aria-label="Outcomes"><div class="wrap"><p class="eb">{e(RESULT_EYEBROW)}</p><blockquote>{strong(RESULT)}</blockquote></div></section>
 <section class="case" aria-labelledby="s4"><div class="wrap"><div class="case-g"><div>{img(p0)}</div><div><p class="eb">{e(CASE_EYEBROW)}</p><h2 id="s4">{e(p0["title"])} for {e(p0["client"])}</h2><p>{e(p0["long"])}</p><a class="tl" href="work.html" data-keep>{e(CASE_LINK)}</a></div></div>
 <div class="second"><div><p class="eb">{e(CASE_EYEBROW)}</p><h2>{e(p1["title"])} for {e(p1["client"])}</h2><p>{e(p1["short"])}</p></div><div>{img(p1)}</div></div></div></section>
 <section class="final on-deep" aria-labelledby="s5"><div class="wrap"><h2 id="s5">{e(HOME_FINAL_H2)}</h2><p>{e(CTA_P)}</p><a class="btn" href="contact.html">{e(BUTTON)}</a></div></section>
