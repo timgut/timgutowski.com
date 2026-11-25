@@ -43,7 +43,7 @@ header.cs{position:absolute;left:0;right:0;top:0;z-index:5}
 .case img{box-shadow:0 30px 60px -30px rgba(0,0,0,.35)}
 .case h2{font-size:clamp(34px,4vw,50px);margin-bottom:20px}.case p{color:var(--muted);margin:0 0 18px}
 .second{display:grid;grid-template-columns:1fr 1.15fr;gap:72px;align-items:center;margin-top:96px}
-.final{background:var(--deep);color:var(--ondeep);padding:112px 0;text-align:center}
+.final{background:var(--deep);background:color-mix(in srgb,var(--deep) 62%,var(--primary));color:var(--ondeep);padding:112px 0;text-align:center}
 .final h2{color:var(--ondeep);font-size:clamp(38px,5vw,64px);margin-bottom:22px}
 .final p{color:var(--deepmuted);max-width:32em;margin:0 auto 32px}
 footer.cs{background:var(--deep);color:var(--deepmuted);border-top:1px solid rgba(255,255,255,.15);padding:48px 0 120px;font-size:15px}
