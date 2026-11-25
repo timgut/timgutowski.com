@@ -35,7 +35,7 @@ FOOTER_CONTACT_HEADING = "Contact"
 HOME_EYEBROW = "Software & technology consulting · Chicago"
 HOME_H1 = "Right-sized technology for organizations big and small."
 LEDE = ("I start by understanding the challenge you're facing, the systems you already have, and what success "
-        "looks like. Then I plan, build, and implement a solution that fits, and grows with you.")
+        "looks like. Then I plan, build, and implement a solution that fits and grows with you.")
 
 HOME_INTRO_H2 = "Built for the people who rely on it, and the staff who keep it running."
 LEDE2 = ("I've done this for unions and nonprofits, pro sports leagues, presidential campaigns, and federal agencies, "
