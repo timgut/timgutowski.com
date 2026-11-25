@@ -105,6 +105,7 @@ def page(opt, title, body, css, depth="../", desc=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?{FONTS[opt]}&display=swap">
+{'<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">' if opt == "consult" else ""}
 <link rel="stylesheet" href="{depth}assets/palettes.css">
 <link rel="stylesheet" href="{depth}assets/base.css">
 <link rel="stylesheet" href="{css}">

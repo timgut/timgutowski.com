@@ -1,6 +1,6 @@
 """Inner pages (Services, About, Contact, Resume, 404) for the two remaining design options.
 Content comes from the live site's consulting/about/contact/resume/404 pages (11/25)."""
-from options import header, footer, credits, CREDIT_CODE
+from options import header, footer, footer_cs, credits, CREDIT_CODE
 from shared import e, EMAIL, LINKEDIN
 
 BRAND = '<i>TG</i>Tim Gutowski'
@@ -289,7 +289,7 @@ CONSULT_CSS = """
 
 def consult_pages():
     H = lambda active: header("cs", active, BRAND)
-    F = footer("cs on-deep", credits(CREDIT_CODE))
+    F = footer_cs(credits(CREDIT_CODE))
     def head(eb, h1, p, img="code-editor.jpg", w=2000, h=1333):
         return f'<section class="pagehead on-deep"><img src="../../img/{img}" alt="" width="{w}" height="{h}"><div class="wrap"><p class="eb">{eb}</p><h1>{h1}</h1><p>{p}</p></div></section>'
     def final(h2, id_):

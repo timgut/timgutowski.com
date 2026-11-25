@@ -35,6 +35,37 @@ def header(cls, active, brand):
 </div></header>'''
 
 
+def footer_cs(extra=""):
+    """Consultancy footer, in the live site's three-column format (brand blurb · Site · Contact) plus a bottom bar."""
+    return f'''<footer class="cs-ft on-deep"><div class="wrap ft3">
+<div><p class="ft-name">Tim Gutowski</p><p>Right-sized technology solutions for organizations big and small &mdash; with deep roots in unions, nonprofits, government, and campaigns. Based in Chicago, working everywhere.</p></div>
+<nav aria-label="Footer"><p class="ft-h">Site</p><ul><li><a href="services.html">Services</a></li><li><a href="work.html" data-keep>Work</a></li><li><a href="about.html">About</a></li><li><a href="resume.html">Resume</a></li></ul></nav>
+<div><p class="ft-h">Contact</p><ul>
+<li><a href="mailto:{EMAIL}"><i class="fas fa-envelope" aria-hidden="true"></i>{EMAIL}</a></li>
+<li><a href="{LINKEDIN}"><i class="fab fa-linkedin" aria-hidden="true"></i>linkedin.com/in/timgutowski</a></li>
+<li><a href="https://github.com/timgut"><i class="fab fa-github" aria-hidden="true"></i>github.com/timgut</a></li>
+<li><span><i class="fas fa-location-dot" aria-hidden="true"></i>Chicago, IL</span></li></ul></div>
+</div><div class="ft-bar"><div class="wrap"><p>&copy; {YEAR} Tim Gutowski. All rights reserved.</p>{extra}</div></div></footer>'''
+
+
+CS_FOOTER_CSS = """
+.cs-ft{background:var(--deep);color:var(--deepmuted);font-size:15px;border-top:1px solid rgba(255,255,255,.12)}
+.ft3{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;padding-top:64px;padding-bottom:56px}
+.cs-ft .ft-name{font:400 23px 'DM Serif Display',serif;color:var(--ondeep);margin:0 0 10px}
+.cs-ft p{margin:0;line-height:1.7;max-width:30em}
+.cs-ft .ft-h{font:700 12px/1.4 'Plus Jakarta Sans',sans-serif;text-transform:uppercase;letter-spacing:.16em;color:var(--deepmuted);margin:0 0 14px}
+.cs-ft ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.cs-ft a{color:var(--ondeep);text-decoration:none}.cs-ft a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+.cs-ft i{color:var(--accent);width:1.3em;margin-right:8px;text-align:center}
+.cs-ft span{color:var(--ondeep)}
+.ft-bar{border-top:1px solid rgba(255,255,255,.12)}
+.ft-bar .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;padding-top:20px;padding-bottom:104px;font-size:13px}
+.ft-bar p{max-width:none}.ft-bar .ft-credit{margin:0}.ft-bar a{color:var(--deepmuted);text-decoration:underline}
+.cs-ft :focus-visible{outline-color:var(--accent)}
+@media (max-width:860px){.ft3{grid-template-columns:1fr;gap:32px;padding-top:48px}}
+"""
+
+
 # ---------------------------------------------------------------- 1. Refined editorial
 def editorial():
     css = """
@@ -576,7 +607,7 @@ footer.cs :focus-visible{outline-color:var(--accent)}
 <section class="case" aria-labelledby="s4"><div class="wrap"><div class="case-g"><div>{img(p0)}</div><div><p class="eb">Case study</p><h2 id="s4">{e(p0["title"])} for {e(p0["client"])}</h2><p>{e(p0["long"])}</p><a class="tl" href="work.html" data-keep>See more work</a></div></div>
 <div class="second"><div><p class="eb">Case study</p><h2>{e(p1["title"])} for {e(p1["client"])}</h2><p>{e(p1["short"])}</p></div><div>{img(p1)}</div></div></div></section>
 <section class="final on-deep" aria-labelledby="s5"><div class="wrap"><h2 id="s5">Ready to build something that fits?</h2><p>{e(CTA_P)}</p><a class="btn" href="contact.html">Get started</a></div></section>
-</main>''' + footer("cs on-deep", credits(CREDIT_CODE))
+</main>''' + footer_cs(credits(CREDIT_CODE))
     def case(p):
         fig = ph_panel(p) if p.get("placeholder") else (img(p) if p["img"] else wwk_panel())
         return f'<article class="cs-slide"><div>{fig}</div><div><p class="eb">{e(p["client"])}</p><h3>{e(p["title"])}</h3><p>{e(p["long"])}</p><p class="tags">{e(p["tags"])}</p></div></article>'
@@ -588,7 +619,7 @@ footer.cs :focus-visible{outline-color:var(--accent)}
 {union_band("on-deep","Who I build for","Built for the people who do the work.","Labor unions, worker-safety researchers, advocacy groups, and public agencies: most of my clients exist to serve working people, and their websites have to work for them.")}
 <section class="svc" aria-labelledby="w3"><div class="wrap"><p class="eb">Clients &amp; partners</p><h2 id="w3" style="font-size:clamp(34px,4vw,52px)">Organizations I&rsquo;ve built for</h2><div class="clients">{clients_html()}</div></div></section>
 <section class="final on-deep" aria-labelledby="w4"><div class="wrap"><h2 id="w4">Want something like this?</h2><a class="btn" href="contact.html">Get started</a></div></section>
-</main>''' + footer("cs on-deep", credits(CREDIT_UNION))
+</main>''' + footer_cs(credits(CREDIT_UNION))
     css += (".cases{padding:96px 0}.cases>.wrap h2{font-size:clamp(32px,3.6vw,46px);margin-bottom:32px}"
             ".cs-rail{--rail-w:min(84vw,1040px);--rail-gap:28px;--rail-pad:max(20px,calc((100vw - 1180px)/2 + 32px))}"
             ".cases .cs-slide{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;background:var(--surface);border:1px solid var(--line);padding:40px}"
@@ -613,6 +644,7 @@ header.cs .hd-cta{background:var(--primary);color:var(--onprimary);border:0;bord
 .ub-tx{border-radius:0}
 @media (max-width:860px){header.cs{padding:12px 0}header.cs .hd{flex-wrap:wrap;border-radius:24px;width:calc(100% - 24px);padding:10px 10px 6px 12px;gap:6px 10px}header.cs .brand{font-size:19px;gap:8px}header.cs .brand i{width:34px;height:34px;font-size:13px}header.cs .hd-cta{padding:9px 14px;font-size:14px}header.cs nav{order:3;width:100%}header.cs .nav{width:100%;overflow-x:auto;justify-content:space-between}header.cs .nav a{padding:8px 12px;font-size:15px}.hero .wrap{padding-top:160px}.pagehead{padding-top:160px}.cases .cs-slide{border-radius:20px}}
 """
+    css += CS_FOOTER_CSS
     return css, home, work
 
 

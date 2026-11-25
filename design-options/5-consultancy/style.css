@@ -88,6 +88,21 @@ header.cs .hd-cta{background:var(--primary);color:var(--onprimary);border:0;bord
 .cases .cs-slide{border-radius:28px}.cs-slide img,.cs-slide .wwk,.cs-slide .ph,.case img{border-radius:16px}
 .ub-tx{border-radius:0}
 @media (max-width:860px){header.cs{padding:12px 0}header.cs .hd{flex-wrap:wrap;border-radius:24px;width:calc(100% - 24px);padding:10px 10px 6px 12px;gap:6px 10px}header.cs .brand{font-size:19px;gap:8px}header.cs .brand i{width:34px;height:34px;font-size:13px}header.cs .hd-cta{padding:9px 14px;font-size:14px}header.cs nav{order:3;width:100%}header.cs .nav{width:100%;overflow-x:auto;justify-content:space-between}header.cs .nav a{padding:8px 12px;font-size:15px}.hero .wrap{padding-top:160px}.pagehead{padding-top:160px}.cases .cs-slide{border-radius:20px}}
+
+.cs-ft{background:var(--deep);color:var(--deepmuted);font-size:15px;border-top:1px solid rgba(255,255,255,.12)}
+.ft3{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;padding-top:64px;padding-bottom:56px}
+.cs-ft .ft-name{font:400 23px 'DM Serif Display',serif;color:var(--ondeep);margin:0 0 10px}
+.cs-ft p{margin:0;line-height:1.7;max-width:30em}
+.cs-ft .ft-h{font:700 12px/1.4 'Plus Jakarta Sans',sans-serif;text-transform:uppercase;letter-spacing:.16em;color:var(--deepmuted);margin:0 0 14px}
+.cs-ft ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.cs-ft a{color:var(--ondeep);text-decoration:none}.cs-ft a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+.cs-ft i{color:var(--accent);width:1.3em;margin-right:8px;text-align:center}
+.cs-ft span{color:var(--ondeep)}
+.ft-bar{border-top:1px solid rgba(255,255,255,.12)}
+.ft-bar .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;padding-top:20px;padding-bottom:104px;font-size:13px}
+.ft-bar p{max-width:none}.ft-bar .ft-credit{margin:0}.ft-bar a{color:var(--deepmuted);text-decoration:underline}
+.cs-ft :focus-visible{outline-color:var(--accent)}
+@media (max-width:860px){.ft3{grid-template-columns:1fr;gap:32px;padding-top:48px}}
 /* Inner pages */
 .lede{font-size:20px;color:var(--muted);max-width:42em;margin:0}
 .sec2{padding:104px 0}.sec2 h2{font-size:clamp(34px,4vw,52px)}
