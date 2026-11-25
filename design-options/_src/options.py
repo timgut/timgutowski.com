@@ -1,5 +1,11 @@
 """Five design directions. Each returns (css, home_body, work_body)."""
 from shared import *
+import re as _re
+
+
+def strong(text):
+    """Escape copy and turn **phrase** into <strong>phrase</strong>."""
+    return _re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", e(text))
 
 YEAR = "2026"
 
@@ -31,20 +37,20 @@ def header(cls, active, brand):
     return f'''<header class="{cls}"><div class="wrap hd">
 <a class="brand" href="index.html" data-keep>{brand}</a>
 <nav aria-label="Main"><ul class="nav">{nav_links(active)}</ul></nav>
-<a class="hd-cta" href="contact.html">Start a project</a>
+<a class="hd-cta" href="contact.html">{e(HEADER_BUTTON)}</a>
 </div></header>'''
 
 
 def footer_cs(extra=""):
     """Consultancy footer, in the live site's three-column format (brand blurb · Site · Contact) plus a bottom bar."""
     return f'''<footer class="cs-ft on-deep"><div class="wrap ft3">
-<div><p class="ft-name">Tim Gutowski</p><p>Right-sized technology solutions for organizations big and small &mdash; with deep roots in unions, nonprofits, government, and campaigns. Based in Chicago, working everywhere.</p></div>
-<nav aria-label="Footer"><p class="ft-h">Site</p><ul><li><a href="services.html">Services</a></li><li><a href="work.html" data-keep>Work</a></li><li><a href="about.html">About</a></li><li><a href="resume.html">Resume</a></li></ul></nav>
-<div><p class="ft-h">Contact</p><ul>
+<div><p class="ft-name">Tim Gutowski</p><p>{e(FOOTER_BLURB)}</p></div>
+<nav aria-label="Footer"><p class="ft-h">{e(FOOTER_SITE_HEADING)}</p><ul><li><a href="services.html">Services</a></li><li><a href="work.html" data-keep>Work</a></li><li><a href="about.html">About</a></li><li><a href="resume.html">Resume</a></li></ul></nav>
+<div><p class="ft-h">{e(FOOTER_CONTACT_HEADING)}</p><ul>
 <li><a href="mailto:{EMAIL}"><i class="fas fa-envelope" aria-hidden="true"></i>{EMAIL}</a></li>
-<li><a href="{LINKEDIN}"><i class="fab fa-linkedin" aria-hidden="true"></i>linkedin.com/in/timgutowski</a></li>
-<li><a href="https://github.com/timgut"><i class="fab fa-github" aria-hidden="true"></i>github.com/timgut</a></li>
-<li><span><i class="fas fa-location-dot" aria-hidden="true"></i>Chicago, IL</span></li></ul></div>
+<li><a href="{LINKEDIN}"><i class="fab fa-linkedin" aria-hidden="true"></i>{e(LINKEDIN_LABEL)}</a></li>
+<li><a href="{GITHUB}"><i class="fab fa-github" aria-hidden="true"></i>{e(GITHUB_LABEL)}</a></li>
+<li><span><i class="fas fa-location-dot" aria-hidden="true"></i>{e(LOCATION)}</span></li></ul></div>
 </div><div class="ft-bar"><div class="wrap"><p>&copy; {YEAR} Tim Gutowski. All rights reserved.</p>{extra}</div></div></footer>'''
 
 
@@ -595,30 +601,30 @@ footer.cs :focus-visible{outline-color:var(--accent)}
     p0, p1, p2 = PROJECTS
     home = header("cs", "Home", brand) + f'''
 <main id="main">
-<section class="hero on-deep"><img src="../../img/code-editor.jpg" alt="" width="2000" height="1333"><div class="wrap"><p class="eb">Software &amp; technology consulting · Chicago</p>
-<h1>Right-sized technology for organizations big and small.</h1><p>{e(LEDE)}</p><a class="btn" href="contact.html">Get started</a></div></section>
-<div class="wrap"><section class="intro" aria-labelledby="s1"><h2 id="s1">Built for the people who rely on it, and the staff who keep it running.</h2>
-<div><p>{e(LEDE2)}</p><p>Clients work with me directly, from the first call through launch and support. When a project needs a designer or writer, I bring in partners I&rsquo;ve worked with for years.</p>
-<div class="links"><a class="tl" href="contact.html">Contact me</a><a class="tl" href="work.html" data-keep>See the work</a></div></div></section></div>
-<section class="how" aria-labelledby="s2"><div class="wrap"><p class="eb">How it works</p><h2 id="s2">A clear path from first call to handoff.</h2>
+<section class="hero on-deep"><img src="../../img/code-editor.jpg" alt="" width="2000" height="1333"><div class="wrap"><p class="eb">{e(HOME_EYEBROW)}</p>
+<h1>{e(HOME_H1)}</h1><p>{e(LEDE)}</p><a class="btn" href="contact.html">{e(BUTTON)}</a></div></section>
+<div class="wrap"><section class="intro" aria-labelledby="s1"><h2 id="s1">{e(HOME_INTRO_H2)}</h2>
+<div><p>{e(LEDE2)}</p><p>{e(HOME_INTRO_P2)}</p>
+<div class="links"><a class="tl" href="contact.html">{e(HOME_INTRO_LINKS[0])}</a><a class="tl" href="work.html" data-keep>{e(HOME_INTRO_LINKS[1])}</a></div></div></section></div>
+<section class="how" aria-labelledby="s2"><div class="wrap"><p class="eb">{e(HOW_EYEBROW)}</p><h2 id="s2">{e(HOW_H2)}</h2>
 <ol>{"".join(f"<li><span class='n'>0{i+1}</span><h3>{e(t)}</h3><p>{e(d)}</p></li>" for i, (t, d) in enumerate(PROCESS))}</ol></div></section>
-<section class="svc" aria-labelledby="s3"><div class="wrap"><p class="eb">What I do</p><h2 id="s3" style="font-size:clamp(34px,4vw,52px)">Services</h2><div class="svc-g">{svc}</div></div></section>
-<section class="outcome" aria-label="Outcomes"><div class="wrap"><p class="eb">The result</p><blockquote>Technology that helps you <strong>reach the people you serve</strong>, <strong>save staff time</strong>, and <strong>make better decisions</strong>, without paying for more than you need.</blockquote></div></section>
-<section class="case" aria-labelledby="s4"><div class="wrap"><div class="case-g"><div>{img(p0)}</div><div><p class="eb">Case study</p><h2 id="s4">{e(p0["title"])} for {e(p0["client"])}</h2><p>{e(p0["long"])}</p><a class="tl" href="work.html" data-keep>See more work</a></div></div>
-<div class="second"><div><p class="eb">Case study</p><h2>{e(p1["title"])} for {e(p1["client"])}</h2><p>{e(p1["short"])}</p></div><div>{img(p1)}</div></div></div></section>
-<section class="final on-deep" aria-labelledby="s5"><div class="wrap"><h2 id="s5">Ready to build something that fits?</h2><p>{e(CTA_P)}</p><a class="btn" href="contact.html">Get started</a></div></section>
+<section class="svc" aria-labelledby="s3"><div class="wrap"><p class="eb">{e(SERVICES_EYEBROW)}</p><h2 id="s3" style="font-size:clamp(34px,4vw,52px)">{e(SERVICES_H2)}</h2><div class="svc-g">{svc}</div></div></section>
+<section class="outcome" aria-label="Outcomes"><div class="wrap"><p class="eb">{e(RESULT_EYEBROW)}</p><blockquote>{strong(RESULT)}</blockquote></div></section>
+<section class="case" aria-labelledby="s4"><div class="wrap"><div class="case-g"><div>{img(p0)}</div><div><p class="eb">{e(CASE_EYEBROW)}</p><h2 id="s4">{e(p0["title"])} for {e(p0["client"])}</h2><p>{e(p0["long"])}</p><a class="tl" href="work.html" data-keep>{e(CASE_LINK)}</a></div></div>
+<div class="second"><div><p class="eb">{e(CASE_EYEBROW)}</p><h2>{e(p1["title"])} for {e(p1["client"])}</h2><p>{e(p1["short"])}</p></div><div>{img(p1)}</div></div></div></section>
+<section class="final on-deep" aria-labelledby="s5"><div class="wrap"><h2 id="s5">{e(HOME_FINAL_H2)}</h2><p>{e(CTA_P)}</p><a class="btn" href="contact.html">{e(BUTTON)}</a></div></section>
 </main>''' + footer_cs(credits(CREDIT_CODE))
     def case(p):
         fig = ph_panel(p) if p.get("placeholder") else (img(p) if p["img"] else wwk_panel())
         return f'<article class="cs-slide"><div>{fig}</div><div><p class="eb">{e(p["client"])}</p><h3>{e(p["title"])}</h3><p>{e(p["long"])}</p><p class="tags">{e(p["tags"])}</p></div></article>'
     work = header("cs", "Work", brand) + f'''
 <main id="main">
-<section class="pagehead on-deep"><img src="../../img/portfolio-hero.jpg" alt="" width="1788" height="775"><div class="wrap"><p class="eb">Case studies</p><h1>Work</h1><p>{e(WORK_INTRO)}</p></div></section>
-<section class="cases" aria-labelledby="fp"><div class="wrap"><p class="eb">Featured projects</p><h2 id="fp">Recent case studies</h2></div>{rail("Featured projects", [case(p) for p in PROJECTS + placeholders()], "cs-rail")}</section>
-<section class="how" aria-labelledby="w2"><div class="wrap"><p class="eb">Capabilities</p><h2 id="w2">More of what I build</h2><div class="svc-g" style="margin-top:0">{"".join(f"<div><h3>{e(t)}</h3><p>{e(d)}</p></div>" for t, d, s in CAPABILITIES[:6])}</div></div></section>
-{union_band("on-deep","Who I build for","Built for the people who do the work.","Labor unions, worker-safety researchers, advocacy groups, and public agencies: most of my clients exist to serve working people, and their websites have to work for them.")}
-<section class="svc" aria-labelledby="w3"><div class="wrap"><p class="eb">Clients &amp; partners</p><h2 id="w3" style="font-size:clamp(34px,4vw,52px)">Organizations I&rsquo;ve built for</h2><div class="clients">{clients_html()}</div></div></section>
-<section class="final on-deep" aria-labelledby="w4"><div class="wrap"><h2 id="w4">Want something like this?</h2><a class="btn" href="contact.html">Get started</a></div></section>
+<section class="pagehead on-deep"><img src="../../img/portfolio-hero.jpg" alt="" width="1788" height="775"><div class="wrap"><p class="eb">{e(WORK_EYEBROW)}</p><h1>{e(WORK_H1)}</h1><p>{e(WORK_INTRO)}</p></div></section>
+<section class="cases" aria-labelledby="fp"><div class="wrap"><p class="eb">{e(FEATURED_EYEBROW)}</p><h2 id="fp">{e(FEATURED_H2)}</h2></div>{rail("Featured projects", [case(p) for p in PROJECTS + placeholders()], "cs-rail")}</section>
+<section class="how" aria-labelledby="w2"><div class="wrap"><p class="eb">{e(CAPABILITIES_EYEBROW)}</p><h2 id="w2">{e(CAPABILITIES_H2)}</h2><div class="svc-g" style="margin-top:0">{"".join(f"<div><h3>{e(t)}</h3><p>{e(d)}</p></div>" for t, d, s in CAPABILITIES[:6])}</div></div></section>
+{union_band("on-deep", e(UNION_EYEBROW), e(UNION_H2), e(UNION_P))}
+<section class="svc" aria-labelledby="w3"><div class="wrap"><p class="eb">{e(CLIENTS_EYEBROW)}</p><h2 id="w3" style="font-size:clamp(34px,4vw,52px)">{e(CLIENTS_H2)}</h2><div class="clients">{clients_html()}</div></div></section>
+<section class="final on-deep" aria-labelledby="w4"><div class="wrap"><h2 id="w4">{e(WORK_FINAL_H2)}</h2><a class="btn" href="contact.html">{e(BUTTON)}</a></div></section>
 </main>''' + footer_cs(credits(CREDIT_UNION))
     css += (".cases{padding:96px 0}.cases>.wrap h2{font-size:clamp(32px,3.6vw,46px);margin-bottom:32px}"
             ".cs-rail{--rail-w:min(84vw,1040px);--rail-gap:28px;--rail-pad:max(20px,calc((100vw - 1180px)/2 + 32px))}"

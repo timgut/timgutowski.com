@@ -17,3 +17,5 @@ Screenshots in `shots/` were rendered with Playwright.
 
 
 11/25: both options now include every page (index, work, services, about, contact, resume, 404). Inner pages are built by `_src/pages.py`; content mirrors the live consulting/about/contact/resume/404 pages. The contact forms are preview-only (they don't post).
+
+11/25: all Consultancy copy now lives in `_src/consultancy_copy.py`, page by page (home, work, services, about, contact, resume, 404, footer). Edit there, then rebuild. `content.py` just re-exports it.
