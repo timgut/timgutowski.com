@@ -14,3 +14,6 @@ Regenerate from the repo root:
     python3 design-options/_src/build.py .
 
 Screenshots in `shots/` were rendered with Playwright.
+
+
+11/25: both options now include every page (index, work, services, about, contact, resume, 404). Inner pages are built by `_src/pages.py`; content mirrors the live consulting/about/contact/resume/404 pages. The contact forms are preview-only (they don't post).

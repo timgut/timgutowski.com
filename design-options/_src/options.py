@@ -7,7 +7,7 @@ YEAR = "2026"
 def footer(cls, extra=""):
     return f'''<footer class="{cls}"><div class="wrap ft">
 <p class="ft-name">Tim Gutowski <span>Software &amp; Technology Consulting · Chicago, IL</span></p>
-<ul class="ft-links"><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="{LINKEDIN}">LinkedIn</a></li><li><a href="../../resume.html">Résumé</a></li></ul>
+<ul class="ft-links"><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="{LINKEDIN}">LinkedIn</a></li><li><a href="resume.html">Résumé</a></li></ul>
 {extra}<p class="ft-small">© {YEAR} Tim Gutowski</p></div></footer>'''
 
 
@@ -31,7 +31,7 @@ def header(cls, active, brand):
     return f'''<header class="{cls}"><div class="wrap hd">
 <a class="brand" href="index.html" data-keep>{brand}</a>
 <nav aria-label="Main"><ul class="nav">{nav_links(active)}</ul></nav>
-<a class="hd-cta" href="../../contact.html">Start a project</a>
+<a class="hd-cta" href="contact.html">Start a project</a>
 </div></header>'''
 
 
@@ -112,15 +112,15 @@ footer.ed{border-top:1px solid var(--line);padding:40px 0 120px;font-size:15px;c
 <section class="hero"><div><p class="mono">{e(EYEBROW)}</p>
 <h1><em>Right-sized</em> technology solutions for organizations big and small.</h1>
 <p class="lede">{e(LEDE)}</p><p>{e(LEDE2)}</p>
-<div class="ctas"><a class="btn" href="../../contact.html">Start a project</a><a class="link" href="work.html" data-keep>See recent work</a></div></div>
+<div class="ctas"><a class="btn" href="contact.html">Start a project</a><a class="link" href="work.html" data-keep>See recent work</a></div></div>
 <div class="aside"><h2>Built for</h2><ul>{"".join(f"<li>{e(b)}</li>" for b in BUILT_FOR)}</ul></div></section>
 <div class="stats">{"".join(f"<div><b>{n}</b><span>{e(t)}</span></div>" for n, t in STATS)}</div>
-<section class="sec" aria-labelledby="s1"><div class="sec-h"><h2 id="s1">What I do</h2><a class="link" href="../../consulting.html">Services &amp; engagements</a></div><ol class="svc">{svc}</ol></section>
+<section class="sec" aria-labelledby="s1"><div class="sec-h"><h2 id="s1">What I do</h2><a class="link" href="services.html">Services &amp; engagements</a></div><ol class="svc">{svc}</ol></section>
 <section class="sec" aria-labelledby="s2"><div class="sec-h"><h2 id="s2">Recent projects</h2><a class="link" href="work.html" data-keep>All work</a></div>{spread(PROJECTS[0])}{spread(PROJECTS[1])}</section>
 <section class="sec" aria-labelledby="s3"><div class="sec-h"><h2 id="s3">How we work together</h2></div>
 <ol class="proc">{"".join(f"<li><b>0{i+1}</b><h3>{e(t)}</h3><p>{e(d)}</p></li>" for i, (t, d) in enumerate(PROCESS))}</ol></section>
 </div>
-<section class="cta" aria-labelledby="s4"><div class="wrap"><h2 id="s4">{e(CTA_H)}</h2><p>{e(CTA_P)}</p><div class="ctas" style="justify-content:center"><a class="btn" href="../../contact.html">Start a project</a><a class="link" href="mailto:{EMAIL}">Email me</a></div></div></section>
+<section class="cta" aria-labelledby="s4"><div class="wrap"><h2 id="s4">{e(CTA_H)}</h2><p>{e(CTA_P)}</p><div class="ctas" style="justify-content:center"><a class="btn" href="contact.html">Start a project</a><a class="link" href="mailto:{EMAIL}">Email me</a></div></div></section>
 </main>''' + footer("ed")
     work = header("ed", "Work", brand) + f'''
 <main id="main"><div class="wrap">
@@ -130,7 +130,7 @@ footer.ed{border-top:1px solid var(--line);padding:40px 0 120px;font-size:15px;c
 <div class="caps">{"".join(f"<div><h3>{e(t)}</h3><p>{e(d)}</p><p class='tags'>{e(s)}</p></div>" for t, d, s in CAPABILITIES)}</div></section>
 <section class="sec" aria-labelledby="w3"><div class="sec-h"><h2 id="w3">Organizations I've built for</h2></div><div class="clients">{clients_html()}</div></section>
 </div>
-<section class="cta" aria-labelledby="w4"><div class="wrap"><h2 id="w4">Want something like this?</h2><div class="ctas" style="justify-content:center"><a class="btn" href="../../contact.html">Start the conversation</a></div></div></section>
+<section class="cta" aria-labelledby="w4"><div class="wrap"><h2 id="w4">Want something like this?</h2><div class="ctas" style="justify-content:center"><a class="btn" href="contact.html">Start the conversation</a></div></div></section>
 </main>''' + footer("ed")
     return css, home, work
 
@@ -224,13 +224,13 @@ footer.st :focus-visible{outline-color:var(--accent)}
 <main id="main">
 <section class="hero on-primary"><div class="bg"><img src="../../img/code-editor.jpg" alt="" width="2000" height="1333"></div><div class="wrap"><p class="eb">{e(EYEBROW)}</p>
 <h1><mark>Right-sized</mark> tech for orgs big &amp; small.</h1>
-<div class="hero-row"><p>{e(LEDE)} {e(LEDE2)}</p><div class="btns"><a class="btn y" href="../../contact.html">Start a project</a><a class="btn o" href="work.html" data-keep>See the work</a></div></div></div></section>
+<div class="hero-row"><p>{e(LEDE)} {e(LEDE2)}</p><div class="btns"><a class="btn y" href="contact.html">Start a project</a><a class="btn o" href="work.html" data-keep>See the work</a></div></div></div></section>
 <div class="band" aria-label="Built for"><div class="wrap"><ul>{"".join(f"<li>{e(b)}</li>" for b in BUILT_FOR)}</ul></div></div>
-<section class="sec" aria-labelledby="s1"><div class="wrap"><div class="sec-h"><h2 id="s1">What I do</h2><a class="more" href="../../consulting.html">Services &amp; engagements</a></div><ul class="tiles">{tiles}</ul></div></section>
+<section class="sec" aria-labelledby="s1"><div class="wrap"><div class="sec-h"><h2 id="s1">What I do</h2><a class="more" href="services.html">Services &amp; engagements</a></div><ul class="tiles">{tiles}</ul></div></section>
 <section class="sec" style="padding-top:0" aria-labelledby="s2"><div class="wrap"><div class="sec-h"><h2 id="s2">Recent work</h2><a class="more" href="work.html" data-keep>All work</a></div><div class="proj">{card(PROJECTS[0])}{card(PROJECTS[1])}</div></div></section>
 <section class="sec deep on-deep" aria-labelledby="s3"><div class="wrap"><div class="sec-h"><h2 id="s3">How we work</h2></div>
 <ol class="steps">{"".join(f"<li><b>0{i+1}</b><h3>{e(t)}</h3><p>{e(d)}</p></li>" for i, (t, d) in enumerate(PROCESS))}</ol></div></section>
-<section class="cta" aria-labelledby="s4"><div class="wrap"><div class="cta-box"><h2 id="s4">Let&rsquo;s build something that fits.</h2><div><p>{e(CTA_P)}</p><div class="btns" style="justify-content:flex-start"><a class="btn p" href="../../contact.html">Start a project</a><a class="btn o" href="mailto:{EMAIL}">Email me</a></div></div></div></div></section>
+<section class="cta" aria-labelledby="s4"><div class="wrap"><div class="cta-box"><h2 id="s4">Let&rsquo;s build something that fits.</h2><div><p>{e(CTA_P)}</p><div class="btns" style="justify-content:flex-start"><a class="btn p" href="contact.html">Start a project</a><a class="btn o" href="mailto:{EMAIL}">Email me</a></div></div></div></div></section>
 </main>''' + footer("st", credits(CREDIT_CODE))
     work = header("st", "Work", brand) + f'''
 <main id="main">
@@ -240,7 +240,7 @@ footer.st :focus-visible{outline-color:var(--accent)}
 <div class="capg">{"".join(f"<div><h3>{e(t)}</h3><p>{e(d)}</p><p class='tags'>{e(s)}</p></div>" for t, d, s in CAPABILITIES)}</div></div></section>
 {union_band("on-deep","Who I build for","Built for people who do the work.","Labor unions, worker-safety researchers, advocacy groups, and public agencies: most of my clients exist to serve working people, and their websites have to work for them.")}
 <section class="sec deep on-deep" aria-labelledby="w3"><div class="wrap"><div class="sec-h"><h2 id="w3">Who I&rsquo;ve built for</h2></div><div class="clients">{clients_html()}</div></div></section>
-<section class="cta" aria-labelledby="w4"><div class="wrap"><div class="cta-box"><h2 id="w4">Want something like this?</h2><div><a class="btn p" href="../../contact.html">Start the conversation</a></div></div></div></section>
+<section class="cta" aria-labelledby="w4"><div class="wrap"><div class="cta-box"><h2 id="w4">Want something like this?</h2><div><a class="btn p" href="contact.html">Start the conversation</a></div></div></div></section>
 </main>''' + footer("st", credits(CREDIT_UNION))
     css += ".deep .cg li{border-color:rgba(255,255,255,.18)}.deep .cg h3{color:var(--accent)}"
     css += ".st-rail{--rail-w:min(84vw,580px);--rail-pad:max(20px,calc((100vw - 1240px)/2 + 32px))}.st-rail .rail-btn{color:var(--primary)}.st-rail .card .ph{border-radius:12px 12px 0 0;aspect-ratio:auto;min-height:280px}"
@@ -342,16 +342,16 @@ footer.sw{padding:40px 0 120px;font:400 14px/1.6 'IBM Plex Mono',monospace;color
     home = header("sw", "Home", brand) + f'''
 <main id="main"><div class="wrap">
 <section class="hero grid"><div class="a"><p class="lbl">{e(EYEBROW)}</p><h1>Right-sized technology <span>for organizations big and small.</span></h1><p class="big">{e(LEDE)}</p><p>{e(LEDE2)}</p>
-<div class="btns"><a class="btn p" href="../../contact.html">Start a project →</a><a class="btn" href="work.html" data-keep>Recent work</a></div></div>
+<div class="btns"><a class="btn p" href="contact.html">Start a project →</a><a class="btn" href="work.html" data-keep>Recent work</a></div></div>
 <div class="b"><dl class="meta"><div><dt>Based</dt><dd>Chicago, IL</dd></div><div><dt>Focus</dt><dd>Software, web &amp; data</dd></div><div><dt>Clients</dt><dd>Unions, nonprofits, campaigns, agencies</dd></div><div><dt>Standard</dt><dd>WCAG 2.2 AA</dd></div><div><dt>Engage</dt><dd>Projects, ongoing, team extension</dd></div></dl></div></section>
 <div class="stats grid">{"".join(f"<div><b>{n}</b><span>{e(t)}</span></div>" for n, t in STATS)}</div>
-<section class="sec" aria-labelledby="s1"><div class="sec-h"><h2 id="s1">Services</h2><a href="../../consulting.html">Engagement details →</a></div><ol class="rows">{rows}</ol></section>
+<section class="sec" aria-labelledby="s1"><div class="sec-h"><h2 id="s1">Services</h2><a href="services.html">Engagement details →</a></div><ol class="rows">{rows}</ol></section>
 <section class="sec" aria-labelledby="s2"><div class="sec-h"><h2 id="s2">Selected work</h2><a href="work.html" data-keep>All work →</a></div><div class="specs">{spec(PROJECTS[0])}{spec(PROJECTS[1])}</div></section>
 <section class="sec" aria-labelledby="s3"><div class="sec-h" style="margin-bottom:32px"><h2 id="s3">Process</h2></div>
 <ol class="tl">{"".join(f"<li><span class='lbl'>Step 0{i+1}</span><h3>{e(t)}</h3><p>{e(d)}</p></li>" for i, (t, d) in enumerate(PROCESS))}</ol>
 <p class="a11y"><b>WCAG 2.2 AA</b> This site is built to the same accessibility standard I deliver for clients: keyboard and screen reader tested, with sufficient contrast in every color palette.</p></section>
 </div>
-<section class="cta on-deep" aria-labelledby="s4"><div class="wrap"><p class="lbl" style="color:var(--accent)">Next step</p><h2 id="s4">{e(CTA_H)}</h2><p>{e(CTA_P)}</p><div class="btns"><a class="btn p" href="../../contact.html">Start a project →</a><a class="btn" href="mailto:{EMAIL}">{EMAIL}</a></div></div></section>
+<section class="cta on-deep" aria-labelledby="s4"><div class="wrap"><p class="lbl" style="color:var(--accent)">Next step</p><h2 id="s4">{e(CTA_H)}</h2><p>{e(CTA_P)}</p><div class="btns"><a class="btn p" href="contact.html">Start a project →</a><a class="btn" href="mailto:{EMAIL}">{EMAIL}</a></div></div></section>
 </main>''' + footer("sw")
     work = header("sw", "Work", brand) + f'''
 <main id="main"><div class="wrap">
@@ -361,7 +361,7 @@ footer.sw{padding:40px 0 120px;font:400 14px/1.6 'IBM Plex Mono',monospace;color
 <table class="capt"><caption class="sr-only">Capabilities, with description and typical stack</caption><tbody>{"".join(f"<tr><th scope='row'>{e(t)}</th><td>{e(d)}</td><td class='m'>{e(s)}</td></tr>" for t, d, s in CAPABILITIES)}</tbody></table></section>
 <section class="sec" aria-labelledby="w3"><div class="sec-h" style="margin-bottom:0"><h2 id="w3">Clients &amp; partners</h2></div><div class="clients">{clients_html()}</div></section>
 </div>
-<section class="cta on-deep" aria-labelledby="w4"><div class="wrap"><h2 id="w4">Want something like this?</h2><div class="btns"><a class="btn p" href="../../contact.html">Start the conversation →</a></div></div></section>
+<section class="cta on-deep" aria-labelledby="w4"><div class="wrap"><h2 id="w4">Want something like this?</h2><div class="btns"><a class="btn p" href="contact.html">Start the conversation →</a></div></div></section>
 </main>''' + footer("sw")
     return css, home, work
 
@@ -458,7 +458,7 @@ header.wm{position:relative;z-index:10}
     home = header("wm", "Home", brand) + f'''
 <main id="main">
 <section class="hero-full"><img src="../../img/portfolio-hero.jpg" alt="" width="1788" height="775"><div class="wrap"><div class="hcard"><p class="hi">Hi, I&rsquo;m Tim.</p><h1>I build right-sized technology for organizations big and small.</h1><p>{e(LEDE)}</p>
-<div class="btns"><a class="btn" href="../../contact.html">Tell me about your project</a><a class="btn s" href="work.html" data-keep>See my work</a></div></div></div></section>
+<div class="btns"><a class="btn" href="contact.html">Tell me about your project</a><a class="btn s" href="work.html" data-keep>See my work</a></div></div></div></section>
 <div class="wrap">
 <section class="meet" aria-labelledby="meet-h"><div class="portrait"><div class="ph"><div><b>TG</b>Portrait of Tim goes here<br>(a warm, natural-light photo)</div></div><p class="sticker">Chicago-based. Working with clients across the country.</p></div>
 <div><h2 id="meet-h">A developer who listens first.</h2><p>{e(LEDE2)}</p><p class="m">I came to technology as a writer, so I explain the why, not just the how, to your board as clearly as to your developers.</p></div></section>
@@ -466,7 +466,7 @@ header.wm{position:relative;z-index:10}
 <section class="sec" aria-labelledby="s1"><div class="sec-h"><h2 id="s1">How I can help</h2><p>Most projects start with one of these. If yours doesn&rsquo;t fit neatly, that&rsquo;s fine too.</p></div><ul class="cards">{cards}</ul></section>
 <section class="sec" aria-labelledby="s2"><div class="sec-h"><h2 id="s2">A couple of recent projects</h2></div><div class="stories">{story(PROJECTS[0])}{story(PROJECTS[1])}</div></section>
 <section class="sec" aria-labelledby="s3"><div class="together on-deep"><h2 id="s3">What working together looks like</h2><ol>{"".join(f"<li><b>{i+1}</b><h3>{e(t)}</h3><p>{e(d)}</p></li>" for i, (t, d) in enumerate(PROCESS))}</ol></div></section>
-<section class="cta" aria-labelledby="s4"><h2 id="s4">Let&rsquo;s talk it through.</h2><p>{e(CTA_P)}</p><div class="btns"><a class="btn" href="../../contact.html">Start a project</a><a class="btn s" href="mailto:{EMAIL}">Or just email me</a></div></section>
+<section class="cta" aria-labelledby="s4"><h2 id="s4">Let&rsquo;s talk it through.</h2><p>{e(CTA_P)}</p><div class="btns"><a class="btn" href="contact.html">Start a project</a><a class="btn s" href="mailto:{EMAIL}">Or just email me</a></div></section>
 </div></main>''' + footer("wm")
     work = header("wm", "Work", brand) + f'''
 <main id="main"><div class="wrap">
@@ -475,7 +475,7 @@ header.wm{position:relative;z-index:10}
 <section class="sec" aria-labelledby="w2"><div class="sec-h"><h2 id="w2">More of what I build</h2></div><div class="capw">{"".join(f"<div><h3>{e(t)}</h3><p>{e(d)}</p><p class='tags'>{e(s)}</p></div>" for t, d, s in CAPABILITIES)}</div></section>
 </div>{union_band("","Who I build for","Built for the people who do the work.","Labor unions, worker-safety researchers, advocacy groups, and public agencies: most of my clients exist to serve working people, and their websites have to work for them.")}<div class="wrap">
 <section class="sec" aria-labelledby="w3"><div class="sec-h"><h2 id="w3">Organizations I&rsquo;ve built for</h2><p>Directly and through agency partners.</p></div><div class="clients">{clients_html()}</div></section>
-<section class="cta" aria-labelledby="w4"><h2 id="w4">Want something like this?</h2><div class="btns"><a class="btn" href="../../contact.html">Start the conversation</a></div></section>
+<section class="cta" aria-labelledby="w4"><h2 id="w4">Want something like this?</h2><div class="btns"><a class="btn" href="contact.html">Start the conversation</a></div></section>
 </div></main>''' + footer("wm", credits(CREDIT_CODE, CREDIT_UNION))
     return css, home, work
 
@@ -565,17 +565,17 @@ footer.cs :focus-visible{outline-color:var(--accent)}
     home = header("cs", "Home", brand) + f'''
 <main id="main">
 <section class="hero on-deep"><img src="../../img/code-editor.jpg" alt="" width="2000" height="1333"><div class="wrap"><p class="eb">Software &amp; technology consulting · Chicago</p>
-<h1>Right-sized technology for organizations big and small.</h1><p>{e(LEDE)}</p><a class="btn" href="../../contact.html">Get started</a></div></section>
+<h1>Right-sized technology for organizations big and small.</h1><p>{e(LEDE)}</p><a class="btn" href="contact.html">Get started</a></div></section>
 <div class="wrap"><section class="intro" aria-labelledby="s1"><h2 id="s1">Built for the people who rely on it, and the staff who keep it running.</h2>
 <div><p>{e(LEDE2)}</p><p>Clients work with me directly, from the first call through launch and support. When a project needs a designer or writer, I bring in partners I&rsquo;ve worked with for years.</p>
-<div class="links"><a class="tl" href="../../contact.html">Contact me</a><a class="tl" href="work.html" data-keep>See the work</a></div></div></section></div>
+<div class="links"><a class="tl" href="contact.html">Contact me</a><a class="tl" href="work.html" data-keep>See the work</a></div></div></section></div>
 <section class="how" aria-labelledby="s2"><div class="wrap"><p class="eb">How it works</p><h2 id="s2">A clear path from first call to handoff.</h2>
 <ol>{"".join(f"<li><span class='n'>0{i+1}</span><h3>{e(t)}</h3><p>{e(d)}</p></li>" for i, (t, d) in enumerate(PROCESS))}</ol></div></section>
 <section class="svc" aria-labelledby="s3"><div class="wrap"><p class="eb">What I do</p><h2 id="s3" style="font-size:clamp(34px,4vw,52px)">Services</h2><div class="svc-g">{svc}</div></div></section>
 <section class="outcome" aria-label="Outcomes"><div class="wrap"><p class="eb">The result</p><blockquote>Technology that helps you <strong>reach the people you serve</strong>, <strong>save staff time</strong>, and <strong>make better decisions</strong>, without paying for more than you need.</blockquote></div></section>
 <section class="case" aria-labelledby="s4"><div class="wrap"><div class="case-g"><div>{img(p0)}</div><div><p class="eb">Case study</p><h2 id="s4">{e(p0["title"])} for {e(p0["client"])}</h2><p>{e(p0["long"])}</p><a class="tl" href="work.html" data-keep>See more work</a></div></div>
 <div class="second"><div><p class="eb">Case study</p><h2>{e(p1["title"])} for {e(p1["client"])}</h2><p>{e(p1["short"])}</p></div><div>{img(p1)}</div></div></div></section>
-<section class="final on-deep" aria-labelledby="s5"><div class="wrap"><h2 id="s5">Ready to build something<br>that fits?</h2><p>{e(CTA_P)}</p><a class="btn" href="../../contact.html">Get started</a></div></section>
+<section class="final on-deep" aria-labelledby="s5"><div class="wrap"><h2 id="s5">Ready to build something<br>that fits?</h2><p>{e(CTA_P)}</p><a class="btn" href="contact.html">Get started</a></div></section>
 </main>''' + footer("cs on-deep", credits(CREDIT_CODE))
     def case(p):
         fig = ph_panel(p) if p.get("placeholder") else (img(p) if p["img"] else wwk_panel())
@@ -587,7 +587,7 @@ footer.cs :focus-visible{outline-color:var(--accent)}
 <section class="how" aria-labelledby="w2"><div class="wrap"><p class="eb">Capabilities</p><h2 id="w2">More of what I build</h2><div class="svc-g" style="margin-top:0">{"".join(f"<div><h3>{e(t)}</h3><p>{e(d)}</p></div>" for t, d, s in CAPABILITIES[:6])}</div></div></section>
 {union_band("on-deep","Who I build for","Built for the people who do the work.","Labor unions, worker-safety researchers, advocacy groups, and public agencies: most of my clients exist to serve working people, and their websites have to work for them.")}
 <section class="svc" aria-labelledby="w3"><div class="wrap"><p class="eb">Clients &amp; partners</p><h2 id="w3" style="font-size:clamp(34px,4vw,52px)">Organizations I&rsquo;ve built for</h2><div class="clients">{clients_html()}</div></div></section>
-<section class="final on-deep" aria-labelledby="w4"><div class="wrap"><h2 id="w4">Want something like this?</h2><a class="btn" href="../../contact.html">Get started</a></div></section>
+<section class="final on-deep" aria-labelledby="w4"><div class="wrap"><h2 id="w4">Want something like this?</h2><a class="btn" href="contact.html">Get started</a></div></section>
 </main>''' + footer("cs on-deep", credits(CREDIT_UNION))
     css += (".cases{padding:96px 0}.cases>.wrap h2{font-size:clamp(32px,3.6vw,46px);margin-bottom:32px}"
             ".cs-rail{--rail-w:min(84vw,1040px);--rail-gap:28px;--rail-pad:max(20px,calc((100vw - 1180px)/2 + 32px))}"

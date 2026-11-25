@@ -3,6 +3,7 @@ Run: python3 build.py <output dir>   (writes <out>/design-options/...)"""
 import os, sys
 from shared import *
 from options import OPTIONS
+from pages import PAGES
 from palettes import PALETTES
 
 out = os.path.join(sys.argv[1] if len(sys.argv) > 1 else "out", "design-options")
@@ -27,6 +28,12 @@ for folder, key, name, fn, blurb in OPTIONS:
     w(f"{folder}/style.css", f"/* Design option: {name} */\n" + css.strip() + "\n")
     w(f"{folder}/index.html", page(key, f"{name} · Design option · Tim Gutowski", home, "style.css"))
     w(f"{folder}/work.html", page(key, f"Work · {name} · Design option · Tim Gutowski", work, "style.css"))
+    if key in PAGES:
+        extra_css, pages = PAGES[key]()
+        with open(os.path.join(out, folder, "style.css"), "a") as fh:
+            fh.write("/* Inner pages */\n" + extra_css.strip() + "\n")
+        for fname, (title, body) in pages.items():
+            w(f"{folder}/{fname}.html", page(key, f"{title} · {name} · Design option · Tim Gutowski", body, "style.css"))
 
 # Review index
 cards = ""
@@ -62,7 +69,7 @@ h1{{font-size:clamp(34px,4vw,48px);line-height:1.1;margin:0 0 16px;letter-spacin
 </style><script src="assets/switcher.js"></script></head><body>
 <main id="main" class="wrap">
 <h1>Two design directions for timgutowski.com</h1>
-<div class="intro"><p>Each option uses the same real content (homepage and Work page) so you can compare the look and feel, not the words. Nothing here is final: type, layout, and color can be mixed across options.</p>
+<div class="intro"><p>Each option has every page of the site (Home, Work, Services, About, Contact, Resume and the 404 page) with the same real content, so you can compare the look and feel, not the words. The contact forms here are previews and don&rsquo;t send anything. Nothing here is final: type, layout, and color can be mixed across options.</p>
 <p>Pick a palette with the color control just above the options (it also sits in the lower-left corner of every option page). Your choice follows you from page to page.</p></div>
 <div class="how"><div><h2>What to look for</h2><ul><li>Which one feels most like a consultant you&rsquo;d hire?</li><li>Which homepage tells you fastest what Tim does?</li><li>Anything you&rsquo;d steal from one option for another?</li></ul></div>
 <div><h2>Palettes to try</h2><ul class="pl">{pal_list}</ul><p style="margin:12px 0 0;font-size:15px;color:#3f4450">Every palette passes WCAG 2.2 AA contrast for text.</p></div></div>

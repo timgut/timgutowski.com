@@ -124,7 +124,7 @@ def e(s):
 
 
 def nav_links(active):
-    items = [("Home", "index.html"), ("Work", "work.html"), ("Services", "../../consulting.html"), ("About", "../../about.html")]
+    items = [("Home", "index.html"), ("Work", "work.html"), ("Services", "services.html"), ("About", "about.html")]
     return "".join(f'<li><a href="{h}"{" aria-current=page" if n == active else ""}{" data-keep" if not h.startswith("..") else ""}>{n}</a></li>' for n, h in items)
 
 
