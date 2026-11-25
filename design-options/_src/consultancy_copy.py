@@ -28,7 +28,6 @@ FOOTER_BLURB = ("Right-sized technology solutions for organizations big and smal
                 "nonprofits, government, and campaigns. Based in Chicago, working everywhere.")
 FOOTER_SITE_HEADING = "Site"
 FOOTER_CONTACT_HEADING = "Contact"
-FOOTER_TAGLINE = "Software & Technology Consulting · Chicago, IL"  # used by Bold Studio's footer
 
 # =====================================================================
 # HOME (index.html), top to bottom
