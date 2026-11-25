@@ -499,7 +499,7 @@ header.cs{position:absolute;left:0;right:0;top:0;z-index:5}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,var(--deep) 100%);opacity:.9}
 .hero .wrap{position:relative;z-index:2;padding-top:180px;padding-bottom:88px;width:100%}
 .hero .eb{color:var(--accent)}
-.hero h1{color:var(--ondeep);font-size:clamp(44px,6vw,80px);max-width:15ch;margin-bottom:28px}
+.hero h1{color:var(--ondeep);font-size:clamp(44px,6vw,80px);margin-bottom:28px}
 .hero p{color:var(--deepmuted);max-width:34em;margin:0 0 32px;font-size:20px}
 .btn{display:inline-block;background:var(--accent);color:var(--onaccent);padding:15px 26px;text-decoration:none;font-weight:700;border-radius:2px;font-size:16px}
 .btn.d{background:var(--primary);color:var(--onprimary)}
@@ -509,7 +509,7 @@ header.cs{position:absolute;left:0;right:0;top:0;z-index:5}
 .intro p{margin:0 0 18px;color:var(--muted)}
 .intro .links{display:flex;gap:28px;margin-top:8px}
 .how{background:var(--surface);padding:104px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.how h2{font-size:clamp(34px,4vw,52px);max-width:16ch;margin-bottom:56px}
+.how h2{font-size:clamp(34px,4vw,52px);margin-bottom:56px}
 .how ol{display:grid;grid-template-columns:repeat(3,1fr);gap:56px;list-style:none;margin:0;padding:0}
 .how li{border-top:1px solid var(--ink);padding-top:22px}
 .how .n{font:700 14px 'Plus Jakarta Sans',sans-serif;letter-spacing:.12em;color:var(--primary)}
@@ -575,7 +575,7 @@ footer.cs :focus-visible{outline-color:var(--accent)}
 <section class="outcome" aria-label="Outcomes"><div class="wrap"><p class="eb">The result</p><blockquote>Technology that helps you <strong>reach the people you serve</strong>, <strong>save staff time</strong>, and <strong>make better decisions</strong>, without paying for more than you need.</blockquote></div></section>
 <section class="case" aria-labelledby="s4"><div class="wrap"><div class="case-g"><div>{img(p0)}</div><div><p class="eb">Case study</p><h2 id="s4">{e(p0["title"])} for {e(p0["client"])}</h2><p>{e(p0["long"])}</p><a class="tl" href="work.html" data-keep>See more work</a></div></div>
 <div class="second"><div><p class="eb">Case study</p><h2>{e(p1["title"])} for {e(p1["client"])}</h2><p>{e(p1["short"])}</p></div><div>{img(p1)}</div></div></div></section>
-<section class="final on-deep" aria-labelledby="s5"><div class="wrap"><h2 id="s5">Ready to build something<br>that fits?</h2><p>{e(CTA_P)}</p><a class="btn" href="contact.html">Get started</a></div></section>
+<section class="final on-deep" aria-labelledby="s5"><div class="wrap"><h2 id="s5">Ready to build something that fits?</h2><p>{e(CTA_P)}</p><a class="btn" href="contact.html">Get started</a></div></section>
 </main>''' + footer("cs on-deep", credits(CREDIT_CODE))
     def case(p):
         fig = ph_panel(p) if p.get("placeholder") else (img(p) if p["img"] else wwk_panel())
