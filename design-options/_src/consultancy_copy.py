@@ -44,6 +44,7 @@ HOME_INTRO_P2 = ("Clients work with me directly, from the first call through lau
                  "When a project needs a designer or writer, I bring in partners I've worked with for years.")
 HOME_INTRO_LINKS = ("Contact me", "See the work")
 
+# Home "How it works" section: commented out of the page 11/25 (see consult() in options.py).
 HOW_EYEBROW = "How it works"
 HOW_H2 = "A clear path from first call to handoff."
 PROCESS = [

@@ -551,7 +551,7 @@ header.cs{position:absolute;left:0;right:0;top:0;z-index:5}
 .how li{border-top:1px solid var(--ink);padding-top:22px}
 .how .n{font:700 14px 'Plus Jakarta Sans',sans-serif;letter-spacing:.12em;color:var(--primary)}
 .how h3{font-size:30px;margin:12px 0 12px}.how p{color:var(--muted);margin:0}
-.svc{padding:104px 0}
+.svc{padding:104px 0;border-top:1px solid var(--line)}
 .svc-g{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);margin-top:40px}
 .svc-g div{padding:32px 32px 32px 0;border-bottom:1px solid var(--line)}
 .svc-g div:not(:nth-child(3n)){border-right:1px solid var(--line)}.svc-g div:not(:nth-child(3n+1)){padding-left:32px}
@@ -599,6 +599,11 @@ footer.cs :focus-visible{outline-color:var(--accent)}
     brand = '<i>TG</i>Tim Gutowski'
     svc = "".join(f"<div><h3>{e(t)}</h3><p>{e(d)}</p></div>" for t, d, _ in SERVICES)
     p0, p1, p2 = PROJECTS
+    # "How it works" is commented out of the home page (11/25). To restore it, put {how} back
+    # in the home markup between the intro and the services section.
+    how = f'''<section class="how" aria-labelledby="s2"><div class="wrap"><p class="eb">{e(HOW_EYEBROW)}</p><h2 id="s2">{e(HOW_H2)}</h2>
+<ol>{"".join(f"<li><span class='n'>0{i+1}</span><h3>{e(t)}</h3><p>{e(d)}</p></li>" for i, (t, d) in enumerate(PROCESS))}</ol></div></section>
+'''
     home = header("cs", "Home", brand) + f'''
 <main id="main">
 <section class="hero on-deep"><img src="../../img/code-editor.jpg" alt="" width="2000" height="1333"><div class="wrap"><p class="eb">{e(HOME_EYEBROW)}</p>
@@ -606,8 +611,6 @@ footer.cs :focus-visible{outline-color:var(--accent)}
 <div class="wrap"><section class="intro" aria-labelledby="s1"><h2 id="s1">{e(HOME_INTRO_H2)}</h2>
 <div><p>{e(LEDE2)}</p><p>{e(HOME_INTRO_P2)}</p>
 <div class="links"><a class="tl" href="contact.html">{e(HOME_INTRO_LINKS[0])}</a><a class="tl" href="work.html" data-keep>{e(HOME_INTRO_LINKS[1])}</a></div></div></section></div>
-<section class="how" aria-labelledby="s2"><div class="wrap"><p class="eb">{e(HOW_EYEBROW)}</p><h2 id="s2">{e(HOW_H2)}</h2>
-<ol>{"".join(f"<li><span class='n'>0{i+1}</span><h3>{e(t)}</h3><p>{e(d)}</p></li>" for i, (t, d) in enumerate(PROCESS))}</ol></div></section>
 <section class="svc" aria-labelledby="s3"><div class="wrap"><p class="eb">{e(SERVICES_EYEBROW)}</p><h2 id="s3" style="font-size:clamp(34px,4vw,52px)">{e(SERVICES_H2)}</h2><div class="svc-g">{svc}</div></div></section>
 <section class="outcome" aria-label="Outcomes"><div class="wrap"><p class="eb">{e(RESULT_EYEBROW)}</p><blockquote>{strong(RESULT)}</blockquote></div></section>
 <section class="case" aria-labelledby="s4"><div class="wrap"><div class="case-g"><div>{img(p0)}</div><div><p class="eb">{e(CASE_EYEBROW)}</p><h2 id="s4">{e(p0["title"])} for {e(p0["client"])}</h2><p>{e(p0["long"])}</p><a class="tl" href="work.html" data-keep>{e(CASE_LINK)}</a></div></div>
