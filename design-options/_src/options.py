@@ -49,7 +49,7 @@ def footer_cs(extra=""):
 
 
 CS_FOOTER_CSS = """
-.cs-ft{background:var(--deep);color:var(--deepmuted);font-size:15px;border-top:1px solid rgba(255,255,255,.12)}
+.cs-ft{background:var(--deep);background:color-mix(in srgb,var(--deep) 60%,#000);color:var(--deepmuted);font-size:15px}
 .ft3{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;padding-top:64px;padding-bottom:56px}
 .cs-ft .ft-name{font:400 23px 'DM Serif Display',serif;color:var(--ondeep);margin:0 0 10px}
 .cs-ft p{margin:0;line-height:1.7;max-width:30em}
@@ -60,7 +60,7 @@ CS_FOOTER_CSS = """
 .cs-ft span{color:var(--ondeep)}
 .ft-bar{border-top:1px solid rgba(255,255,255,.12)}
 .ft-bar .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;padding-top:20px;padding-bottom:104px;font-size:13px}
-.ft-bar p{max-width:none}.ft-bar .ft-credit{margin:0}.ft-bar a{color:var(--deepmuted);text-decoration:underline}
+.ft-bar p{max-width:none}.ft-bar .ft-credit{margin:0;width:auto}.ft-bar a{color:var(--deepmuted);text-decoration:underline}
 .cs-ft :focus-visible{outline-color:var(--accent)}
 @media (max-width:860px){.ft3{grid-template-columns:1fr;gap:32px;padding-top:48px}}
 """
