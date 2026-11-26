@@ -247,15 +247,15 @@ ABOUT_FINAL_H2 = "Get in touch."
 # =====================================================================
 # CONTACT (contact.html)
 # =====================================================================
-CONTACT_EYEBROW = "Contact"
+CONTACT_EYEBROW = ""  # none: the H1 says it
 CONTACT_H1 = "Get in touch"
-CONTACT_INTRO = "Tell me a little about what you're working on, and I'll get back to you promptly, usually within one business day."
-CONTACT_DIRECT_H2 = "Or reach me directly"
+CONTACT_INTRO = "Tell me what you're working on. I'll get back to you within a business day."
+CONTACT_DIRECT_H2 = "Contact details"  # screen readers only
+CONTACT_WHO = "Independent consultant, " + LOCATION
 # (label, text shown, link or None)
 CONTACT_DIRECT = [
     ("Email", EMAIL, "mailto:" + EMAIL),
     ("LinkedIn", LINKEDIN_LABEL, LINKEDIN),
-    ("Based in", LOCATION, None),
 ]
 # Bold Studio only (its contact page still has the numbered steps)
 NEXT = ["I reply within a business day or two, usually with a few questions.",

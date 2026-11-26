@@ -178,9 +178,8 @@ CONSULT_CSS = """
 .side li b{display:block;color:var(--ink)}.side p{margin:0;color:var(--muted)}
 .avatar{display:flex;align-items:center;gap:16px}.avatar img{width:76px;height:76px;border-radius:50%;object-fit:cover}.avatar b{color:var(--ink)}
 .contact-g{display:grid;grid-template-columns:1fr 1.25fr;gap:80px;align-items:start;padding:104px 0}
-.cs-contact{grid-template-columns:1.5fr 1fr}
-.cs-contact aside{padding-top:8px}.cs-contact aside h2{font-size:24px;margin-bottom:8px}
-.direct{margin:0}.direct div{padding:18px 0;border-bottom:1px solid var(--line)}
+.who{margin:8px 0 28px}.who b{font:var(--head-weight) 22px var(--font-head);letter-spacing:var(--head-tracking)}.who p{margin:2px 0 0;color:var(--muted)}
+.direct{margin:0;border-top:1px solid var(--line)}.direct div{padding:22px 0;border-bottom:1px solid var(--line)}
 .direct dt{font:700 13px/1.4 'Plus Jakarta Sans',sans-serif;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin-bottom:4px}
 .direct dd{margin:0;font-size:19px;color:var(--ink);overflow-wrap:anywhere}.direct a{color:var(--primary)}
 .form-card{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:40px;display:grid;gap:20px;box-shadow:0 30px 60px -40px rgba(0,0,0,.35)}
@@ -209,7 +208,8 @@ def consult_pages():
     H = lambda active: header("cs", active, BRAND)
     F = footer_cs(credits(CREDIT_CODE))
     def head(eb, h1, p, img="code-editor.jpg", w=2000, h=1333):
-        return f'<section class="pagehead on-deep"><img src="../../img/{img}" alt="" width="{w}" height="{h}"><div class="wrap"><p class="eb">{eb}</p><h1>{h1}</h1><p>{p}</p></div></section>'
+        ebh = f'<p class="eb">{eb}</p>' if eb else ""
+        return f'<section class="pagehead on-deep"><img src="../../img/{img}" alt="" width="{w}" height="{h}"><div class="wrap">{ebh}<h1>{h1}</h1><p>{p}</p></div></section>'
     def final(h2, id_):
         return f'<section class="final on-deep" aria-labelledby="{id_}"><div class="wrap"><h2 id="{id_}">{h2}</h2><p>{e(CTA_P)}</p><a class="btn" href="contact.html">{e(BUTTON)}</a></div></section>'
     services = H("Services") + f'''
@@ -228,8 +228,8 @@ def consult_pages():
 {final(e(ABOUT_FINAL_H2), "ab2")}</main>''' + F
     contact = H("") + f'''
 <main id="main">{head(e(CONTACT_EYEBROW), e(CONTACT_H1), e(CONTACT_INTRO))}
-<div class="wrap"><section class="contact-g cs-contact" aria-label="Contact"><div><h2 class="sr-only">Contact form</h2>{form_html()}</div>
-<aside aria-labelledby="ct2"><h2 id="ct2">{e(CONTACT_DIRECT_H2)}</h2><dl class="direct">{direct_html()}</dl></aside></section></div></main>''' + F
+<div class="wrap"><section class="contact-g" aria-label="Contact"><div><h2 class="sr-only">{e(CONTACT_DIRECT_H2)}</h2><div class="avatar who"><img src="../../img/headshot.jpeg" alt="" width="76" height="82"><div><b>Tim Gutowski</b><p>{e(CONTACT_WHO)}</p></div></div><dl class="direct">{direct_html()}</dl></div>
+<div><h2 class="sr-only">Contact form</h2>{form_html()}</div></section></div></main>''' + F
     resume = H("") + f'''
 <main id="main">{head(e(RESUME_EYEBROW), e(RESUME_H1), e(RESUME_SUMMARY), "portfolio-hero.jpg", 1788, 775)}
 <section class="sec2" aria-labelledby="rs1"><div class="wrap"><p class="eb">{e(RESUME_JOBS_EYEBROW)}</p><h2 id="rs1">{e(RESUME_JOBS_H2)}</h2><div class="jobs">{jobs_html()}</div></div></section>
