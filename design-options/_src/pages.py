@@ -49,6 +49,14 @@ def form_html():
 <script>document.getElementById('preview-form').addEventListener('submit',function(ev){{ev.preventDefault();document.getElementById('f-status').innerHTML='Design preview only: nothing was sent. Use the <a href="../../contact.html">live contact form</a> or email <a href="mailto:{EMAIL}">{EMAIL}</a>.'}});</script>'''
 
 
+def direct_html():
+    out = ""
+    for label, text, href in CONTACT_DIRECT:
+        val = f'<a href="{e(href)}">{e(text)}</a>' if href else e(text)
+        out += f"<div><dt>{e(label)}</dt><dd>{val}</dd></div>"
+    return out
+
+
 def jobs_html():
     return "".join(f'<article class="job"><p class="when">{e(w)}</p><div><h3>{e(t)}</h3><p class="where">{e(where)}</p><ul>{"".join(f"<li>{e(b)}</li>" for b in bl)}</ul></div></article>'
                    for t, w, where, bl in JOBS)
@@ -127,7 +135,7 @@ def studio_pages():
 <div><h2>The formal version</h2><p>Full work history, skills, and qualifications, in resume form.</p><p style="margin-top:14px"><a class="more" href="resume.html">View resume</a></p></div></aside></div></section>
 {cta("Get in touch.", "ab2")}</main>''' + F
     contact = H("") + f'''
-<main id="main">{head("Start a project.", e(CONTACT_INTRO))}
+<main id="main">{head("Start a project.", e(STUDIO_CONTACT_INTRO))}
 <section class="sec"><div class="wrap contact-g"><div><h2 style="font-size:40px;margin-bottom:12px">What happens next</h2><ol class="next">{"".join(f"<li><span>{e(s)}</span></li>" for s in NEXT)}</ol>
 <p>Prefer email? <a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="{LINKEDIN}">LinkedIn</a></p></div>
 <div><h2 class="sr-only">Project form</h2>{form_html()}</div></div></section></main>''' + F
@@ -170,9 +178,11 @@ CONSULT_CSS = """
 .side li b{display:block;color:var(--ink)}.side p{margin:0;color:var(--muted)}
 .avatar{display:flex;align-items:center;gap:16px}.avatar img{width:76px;height:76px;border-radius:50%;object-fit:cover}.avatar b{color:var(--ink)}
 .contact-g{display:grid;grid-template-columns:1fr 1.25fr;gap:80px;align-items:start;padding:104px 0}
-.next{list-style:none;margin:0 0 32px;padding:0;counter-reset:n}
-.next li{counter-increment:n;padding:20px 0;border-top:1px solid var(--ink);color:var(--muted)}
-.next li::before{content:"0" counter(n);display:block;font:700 14px 'Plus Jakarta Sans',sans-serif;letter-spacing:.12em;color:var(--primary);margin-bottom:6px}
+.cs-contact{grid-template-columns:1.5fr 1fr}
+.cs-contact aside{padding-top:8px}.cs-contact aside h2{font-size:24px;margin-bottom:8px}
+.direct{margin:0}.direct div{padding:18px 0;border-bottom:1px solid var(--line)}
+.direct dt{font:700 13px/1.4 'Plus Jakarta Sans',sans-serif;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin-bottom:4px}
+.direct dd{margin:0;font-size:19px;color:var(--ink);overflow-wrap:anywhere}.direct a{color:var(--primary)}
 .form-card{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:40px;display:grid;gap:20px;box-shadow:0 30px 60px -40px rgba(0,0,0,.35)}
 .f-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}.f-3{grid-template-columns:repeat(3,1fr)}
 .form-card label{display:block;font-weight:600;font-size:15px;margin-bottom:6px;color:var(--ink)}.form-card label span{color:var(--primary)}
@@ -218,9 +228,8 @@ def consult_pages():
 {final(e(ABOUT_FINAL_H2), "ab2")}</main>''' + F
     contact = H("") + f'''
 <main id="main">{head(e(CONTACT_EYEBROW), e(CONTACT_H1), e(CONTACT_INTRO))}
-<div class="wrap"><section class="contact-g" aria-label="Contact"><div><p class="eb">{e(NEXT_EYEBROW)}</p><h2 style="font-size:clamp(30px,3.4vw,42px);margin-bottom:24px">{e(NEXT_H2)}</h2><ol class="next">{"".join(f"<li>{e(s)}</li>" for s in NEXT)}</ol>
-<p style="color:var(--muted)">{e(CONTACT_EMAIL_LEAD)} <a class="tl" href="mailto:{EMAIL}">{EMAIL}</a> · <a class="tl" href="{LINKEDIN}">LinkedIn</a></p></div>
-<div><h2 class="sr-only">Project form</h2>{form_html()}</div></section></div></main>''' + F
+<div class="wrap"><section class="contact-g cs-contact" aria-label="Contact"><div><h2 class="sr-only">Contact form</h2>{form_html()}</div>
+<aside aria-labelledby="ct2"><h2 id="ct2">{e(CONTACT_DIRECT_H2)}</h2><dl class="direct">{direct_html()}</dl></aside></section></div></main>''' + F
     resume = H("") + f'''
 <main id="main">{head(e(RESUME_EYEBROW), e(RESUME_H1), e(RESUME_SUMMARY), "portfolio-hero.jpg", 1788, 775)}
 <section class="sec2" aria-labelledby="rs1"><div class="wrap"><p class="eb">{e(RESUME_JOBS_EYEBROW)}</p><h2 id="rs1">{e(RESUME_JOBS_H2)}</h2><div class="jobs">{jobs_html()}</div></div></section>
@@ -229,7 +238,7 @@ def consult_pages():
 <main id="main"><section class="nf on-deep"><img src="../../img/code-editor.jpg" alt="" width="2000" height="1333"><div class="wrap"><p class="eb">{e(NOT_FOUND_EYEBROW)}</p>
 <h1>{e(NOT_FOUND_H1)}</h1><p>{e(NOT_FOUND_P)}</p>
 <div class="nf-links"><a class="btn" href="index.html">Home</a><a class="tl" href="services.html">Services</a><a class="tl" href="work.html">Work</a><a class="tl" href="mailto:{EMAIL}">Email Tim</a></div></div></section></main>'''
-    return CONSULT_CSS, {"services": ("Services", services), "about": ("About", about), "contact": ("Start a project", contact),
+    return CONSULT_CSS, {"services": ("Services", services), "about": ("About", about), "contact": ("Contact", contact),
                          "resume": ("Resume", resume), "404": ("Page not found", notfound)}
 
 

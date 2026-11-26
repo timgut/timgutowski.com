@@ -248,15 +248,22 @@ ABOUT_FINAL_H2 = "Get in touch."
 # CONTACT (contact.html)
 # =====================================================================
 CONTACT_EYEBROW = "Contact"
-CONTACT_H1 = "Start a project"
-CONTACT_INTRO = ("Tell me what you're trying to build, fix, or replace. I'll tell you honestly whether I'm the right person for it, "
-                 "and if I'm not, I'll point you to someone in my network who is.")
-NEXT_EYEBROW = "What happens next"
-NEXT_H2 = "From first note to a written scope"
+CONTACT_H1 = "Get in touch"
+CONTACT_INTRO = "Tell me a little about what you're working on, and I'll get back to you promptly, usually within one business day."
+CONTACT_DIRECT_H2 = "Or reach me directly"
+# (label, text shown, link or None)
+CONTACT_DIRECT = [
+    ("Email", EMAIL, "mailto:" + EMAIL),
+    ("LinkedIn", LINKEDIN_LABEL, LINKEDIN),
+    ("Based in", LOCATION, None),
+]
+# Bold Studio only (its contact page still has the numbered steps)
 NEXT = ["I reply within a business day or two, usually with a few questions.",
         "A short call to understand the problem, your current systems, and what success looks like.",
         "A written scope with real estimates."]
 CONTACT_EMAIL_LEAD = "Prefer email?"
+STUDIO_CONTACT_INTRO = ("Tell me what you're trying to build, fix, or replace. I'll tell you honestly whether I'm the right person for it, "
+                        "and if I'm not, I'll point you to someone in my network who is.")
 # Form dropdowns
 HELP = ["New website or redesign", "WordPress rescue or migration", "Custom application or data tool", "Integrations & automation",
         "AWS & infrastructure", "Ongoing support", "Extra capacity for my agency", "Something else"]

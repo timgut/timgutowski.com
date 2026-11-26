@@ -129,9 +129,11 @@ header.cs .hd-cta{background:var(--primary);color:var(--onprimary);border:0;bord
 .side li b{display:block;color:var(--ink)}.side p{margin:0;color:var(--muted)}
 .avatar{display:flex;align-items:center;gap:16px}.avatar img{width:76px;height:76px;border-radius:50%;object-fit:cover}.avatar b{color:var(--ink)}
 .contact-g{display:grid;grid-template-columns:1fr 1.25fr;gap:80px;align-items:start;padding:104px 0}
-.next{list-style:none;margin:0 0 32px;padding:0;counter-reset:n}
-.next li{counter-increment:n;padding:20px 0;border-top:1px solid var(--ink);color:var(--muted)}
-.next li::before{content:"0" counter(n);display:block;font:700 14px 'Plus Jakarta Sans',sans-serif;letter-spacing:.12em;color:var(--primary);margin-bottom:6px}
+.cs-contact{grid-template-columns:1.5fr 1fr}
+.cs-contact aside{padding-top:8px}.cs-contact aside h2{font-size:24px;margin-bottom:8px}
+.direct{margin:0}.direct div{padding:18px 0;border-bottom:1px solid var(--line)}
+.direct dt{font:700 13px/1.4 'Plus Jakarta Sans',sans-serif;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin-bottom:4px}
+.direct dd{margin:0;font-size:19px;color:var(--ink);overflow-wrap:anywhere}.direct a{color:var(--primary)}
 .form-card{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:40px;display:grid;gap:20px;box-shadow:0 30px 60px -40px rgba(0,0,0,.35)}
 .f-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}.f-3{grid-template-columns:repeat(3,1fr)}
 .form-card label{display:block;font-weight:600;font-size:15px;margin-bottom:6px;color:var(--ink)}.form-card label span{color:var(--primary)}
