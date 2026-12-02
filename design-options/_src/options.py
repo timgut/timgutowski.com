@@ -21,6 +21,8 @@ UNION_ALT = "Workers on a picket line in 1941, holding signs that read Unionism 
 CREDIT_CODE = 'Code photo: <a href="https://unsplash.com/@juanjodev02">Juanjo Jaramillo</a> on Unsplash.'
 CREDIT_UNION = 'Picket line photo: <a href="https://unsplash.com/@nypl">The New York Public Library</a> on Unsplash.'
 CREDIT_DESK = ''
+CREDIT_TYPE = ('Type photo: <a href="https://unsplash.com/@sepiatone?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Bret Lama</a> '
+               'on <a href="https://unsplash.com/photos/a-close-up-of-a-number-of-different-type-of-letters-OfR7Ht1mTOc?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Unsplash</a>.')
 CREDIT_MKE = ('Milwaukee photo: <a href="https://unsplash.com/@william_hadley_us?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">William Hadley</a> '
               'on <a href="https://unsplash.com/photos/milwaukee-skyline-along-lake-michigan-wOHFne9H7TM?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Unsplash</a>.')
 
@@ -625,13 +627,13 @@ footer.cs :focus-visible{outline-color:var(--accent)}
         return f'<article class="cs-slide"><div>{fig}</div><div><p class="eb">{e(p["client"])}</p><h3>{e(p["title"])}</h3><p>{e(p["long"])}</p><p class="tags">{e(p["tags"])}</p></div></article>'
     work = header("cs", "Work", brand) + f'''
 <main id="main">
-<section class="pagehead on-deep"><img src="../../img/portfolio-hero.jpg" alt="" width="1788" height="775"><div class="wrap"><p class="eb">{e(WORK_EYEBROW)}</p><h1>{e(WORK_H1)}</h1><p>{e(WORK_INTRO)}</p></div></section>
+<section class="pagehead on-deep ph-light"><img src="../../img/letterpress-type.jpg" alt="" width="2000" height="1333"><div class="wrap"><p class="eb">{e(WORK_EYEBROW)}</p><h1>{e(WORK_H1)}</h1><p>{e(WORK_INTRO)}</p></div></section>
 <section class="cases" aria-labelledby="fp"><div class="wrap"><p class="eb">{e(FEATURED_EYEBROW)}</p><h2 id="fp">{e(FEATURED_H2)}</h2></div>{rail("Featured projects", [case(p) for p in PROJECTS + placeholders()], "cs-rail")}</section>
 <section class="how" aria-labelledby="w2"><div class="wrap"><p class="eb">{e(CAPABILITIES_EYEBROW)}</p><h2 id="w2">{e(CAPABILITIES_H2)}</h2><div class="svc-g" style="margin-top:0">{"".join(f"<div><h3>{e(t)}</h3><p>{e(d)}</p></div>" for t, d, s in CAPABILITIES[:6])}</div></div></section>
 {union_band("on-deep", e(UNION_EYEBROW), e(UNION_H2), e(UNION_P))}
 <section class="svc" aria-labelledby="w3"><div class="wrap"><p class="eb">{e(CLIENTS_EYEBROW)}</p><h2 id="w3" style="font-size:clamp(34px,4vw,52px)">{e(CLIENTS_H2)}</h2><div class="clients">{clients_html()}</div></div></section>
 <section class="final on-deep" aria-labelledby="w4"><div class="wrap"><h2 id="w4">{e(WORK_FINAL_H2)}</h2><a class="btn" href="contact.html">{e(BUTTON)}</a></div></section>
-</main>''' + footer_cs(credits(CREDIT_UNION))
+</main>''' + footer_cs(credits(CREDIT_TYPE, CREDIT_UNION))
     css += (".cases{padding:96px 0}.cases>.wrap h2{font-size:clamp(32px,3.6vw,46px);margin-bottom:32px}"
             ".cs-rail{--rail-w:min(84vw,1040px);--rail-gap:28px;--rail-pad:max(20px,calc((100vw - 1180px)/2 + 32px))}"
             ".cases .cs-slide{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;background:var(--surface);border:1px solid var(--line);padding:40px}"
