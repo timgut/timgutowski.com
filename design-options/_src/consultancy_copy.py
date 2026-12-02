@@ -24,7 +24,7 @@ BUTTON = "Get started"
 CTA_H = "Have a project in mind?"
 CTA_P = ("Tell me what you're trying to build, fix, or replace. I'll tell you honestly whether I'm the right person "
          "for it, and if I'm not, I'll point you to someone in my network who is.")
-FOOTER_BLURB = ("Right-sized technology solutions for organizations big and small — with deep roots in unions, "
+FOOTER_BLURB = ("Technology solutions for organizations big and small — with deep roots in unions, "
                 "nonprofits, government, and campaigns. Based in Chicago, working everywhere.")
 FOOTER_SITE_HEADING = "Site"
 FOOTER_CONTACT_HEADING = "Contact"
@@ -62,7 +62,7 @@ SERVICES = [
     ("Custom applications", "Ruby on Rails and React applications, from internal tools to public products, built to be maintained by your team.", "app"),
     ("Accessibility", "WCAG 2.2 AA audits and remediation, and accessible design and code from the start, tested by hand.", "a11y"),
     ("Integrations & automation", "Action Network, EveryAction, Mailchimp, Asana, and custom REST integrations that remove manual work.", "api"),
-    ("AWS & AI", "Infrastructure setup, review, and cost savings, plus practical, well-scoped AI features inside the tools you use.", "cloud"),
+    ("Hosting solutions", "Infrastructure setup, review, and cost savings, plus practical, well-scoped features inside the tools you use.", "cloud"),
 ]
 
 RESULT_EYEBROW = "The result"
