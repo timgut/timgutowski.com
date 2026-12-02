@@ -267,9 +267,14 @@ ABOUT = [
 ]
 ABOUT_EDUCATION_H2 = "Education"
 EDUCATION = [("M.S., Computer Science", "University of Chicago"), ("B.S., Journalism", "University of Illinois, Urbana-Champaign")]
-ABOUT_RESUME_H2 = "The formal version"
-ABOUT_RESUME_P = "Full work history, skills, and qualifications, in resume form."
-ABOUT_RESUME_LINK = "View resume"
+ABOUT_RESUME_H2 = "The formal version"  # Bold Studio only
+ABOUT_RESUME_P = "Full work history, skills, and qualifications, in resume form."  # Bold Studio only
+ABOUT_RESUME_LINK = "View Resume"
+ABOUT_PERSONAL_H2 = "Personal"
+# [text](url) makes an offsite link (opens in a new tab, with an icon).
+ABOUT_PERSONAL = ("Born and (partially) raised in Wisconsin; long-time resident of Chicago and now Evanston, IL. "
+                  "Father and husband. Sports and (exultant) [Brewers](https://www.brewers.com) fan. "
+                  "Avid history reader. Follow me on [Goodreads](https://www.goodreads.com/timgut).")
 ABOUT_FINAL_H2 = "Get in touch."
 
 # =====================================================================

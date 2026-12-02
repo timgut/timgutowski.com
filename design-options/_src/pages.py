@@ -49,6 +49,14 @@ def form_html():
 <script>document.getElementById('preview-form').addEventListener('submit',function(ev){{ev.preventDefault();document.getElementById('f-status').innerHTML='Design preview only: nothing was sent. Use the <a href="../../contact.html">live contact form</a> or email <a href="mailto:{EMAIL}">{EMAIL}</a>.'}});</script>'''
 
 
+def offsite(text):
+    """Escape text, then turn [label](https://...) into offsite links that open in a new tab."""
+    import re as _r
+    return _r.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)",
+                  lambda m: f'<a href="{m.group(2)}" target="_blank" rel="noopener">{m.group(1)}<i class="fas fa-external-link-alt ext" aria-hidden="true"></i><span class="sr-only"> (opens in a new tab)</span></a>',
+                  e(text))
+
+
 def direct_html():
     out = ""
     for label, text, href in CONTACT_DIRECT:
@@ -175,7 +183,7 @@ CONSULT_CSS = """
 .about-g .tx p{margin:0 0 20px;color:var(--muted)}.about-g .tx p:first-child{font:var(--head-weight) 30px/1.3 var(--font-head);letter-spacing:var(--head-tracking);color:var(--ink)}
 .side{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:36px;display:grid;gap:28px}
 .side h2{font-size:24px;margin:0 0 10px}.side ul{list-style:none;margin:0;padding:0}.side li{padding:10px 0;border-bottom:1px solid var(--line);color:var(--muted)}
-.side li b{display:block;color:var(--ink)}.side p{margin:0;color:var(--muted)}
+.side li b{display:block;color:var(--ink)}.side p{margin:0;color:var(--muted)}.side p a{color:var(--primary);white-space:nowrap}.side .ext{font-size:.7em;margin-left:4px;vertical-align:1px}
 .avatar{display:flex;align-items:center;gap:16px}.avatar img{width:76px;height:76px;border-radius:50%;object-fit:cover}.avatar b{color:var(--ink)}
 .contact-g{display:grid;grid-template-columns:1fr 1.25fr;gap:80px;align-items:start;padding:104px 0}
 .who{margin:8px 0 28px}.who b{font:var(--head-weight) 22px var(--font-head);letter-spacing:var(--head-tracking)}.who p{margin:2px 0 0;color:var(--muted)}
@@ -224,7 +232,8 @@ def consult_pages():
 <div class="wrap"><section class="about-g" aria-label="About Tim"><div class="tx">{"".join(f"<p>{e(p)}</p>" for p in ABOUT)}</div>
 <aside class="side" aria-label="Quick facts"><div class="avatar"><img src="../../img/headshot.jpeg" alt="Tim Gutowski" width="76" height="82"><div><b>Tim Gutowski</b><p>{e(LOCATION)}</p></div></div>
 <div><h2>{e(ABOUT_EDUCATION_H2)}</h2><ul>{"".join(f"<li><b>{e(d)}</b>{e(s)}</li>" for d, s in EDUCATION)}</ul></div>
-<div><h2>{e(ABOUT_RESUME_H2)}</h2><p>{e(ABOUT_RESUME_P)}</p><p style="margin-top:14px"><a class="tl" href="resume.html">{e(ABOUT_RESUME_LINK)}</a></p></div></aside></section></div>
+<div><h2>{e(ABOUT_PERSONAL_H2)}</h2><p>{offsite(ABOUT_PERSONAL)}</p></div>
+<p class="resume-link"><a class="tl" href="resume.html">{e(ABOUT_RESUME_LINK)}</a></p></aside></section></div>
 {final(e(ABOUT_FINAL_H2), "ab2")}</main>''' + footer_cs(credits(CREDIT_MKE))
     contact = H("") + f'''
 <main id="main">{head(e(CONTACT_EYEBROW), e(CONTACT_H1), e(CONTACT_INTRO))}
