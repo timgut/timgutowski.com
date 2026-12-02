@@ -126,11 +126,17 @@ PROJECTS = [
          short="The content management system I designed at Trilogy Interactive, which ran more than 300 websites for campaigns, unions, and nonprofits.",
          long="As Director of Development at Trilogy Interactive, I designed and led development of AMPS, the Ruby on Rails content management system behind more than 300 websites for campaigns, unions, and nonprofits. It gave 1,500+ editors one place to publish pages, news, and calls to action, held roughly 250,000 pieces of content, and ran on AWS for more than a decade.",
          tags="Ruby on Rails · MySQL · AWS · multi-site CMS"),
+    dict(client="AFSCME", url="", title="Organizing toolkit",
+         img="afscme-organizing-toolkit.png", w=1631, h=1162,
+         alt="AFSCME organizing toolkit editor: a flyer preview with numbered sections beside fields for choosing branding, a headline, and member testimonials",
+         short="A members' organizing toolkit where approved union users customize more than three dozen print and digital templates.",
+         long="Built and maintain a labor union members' organizing toolkit for AFSCME. Approved union users have the ability to customize more than three dozen templates to create print materials (flyers, posters, newsletters, share graphics, surveys, etc.) using personalized imagery and text (or selecting from default options).",
+         tags="Rails · Docker · AWS · JavaScript · PDF generation (Grover)"),
 ]
 
 # Empty "Project 4, 5, 6" slots in the carousel until more projects are added above.
 # Lower this by one for each project you add; 0 hides them.
-PLACEHOLDER_SLOTS = 1
+PLACEHOLDER_SLOTS = 0
 
 CAPABILITIES_EYEBROW = "Capabilities"
 CAPABILITIES_H2 = "More of what I build"
