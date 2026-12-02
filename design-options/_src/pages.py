@@ -203,6 +203,8 @@ CONSULT_CSS = """
 .job h3{font-size:30px}.job .where{color:var(--muted);margin:6px 0 14px}.job ul{margin:0;padding-left:20px}.job li{margin:6px 0}
 .edu{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .edu li{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:28px}.edu b{display:block;font:var(--head-weight) 26px var(--font-head);letter-spacing:var(--head-tracking);margin-bottom:6px}.edu span{color:var(--muted)}
+.ph-light img{opacity:.55}.ph-light::after{opacity:1;background:linear-gradient(90deg,rgba(30,46,87,.94) 0%,rgba(30,46,87,.86) 50%,rgba(30,46,87,.2) 85%),linear-gradient(180deg,transparent 55%,var(--deep) 100%)}
+@media (max-width:860px){.ph-light::after{background:rgba(30,46,87,.86)}}
 .nf{min-height:100vh;display:flex;align-items:center;background:var(--deep);color:var(--ondeep);position:relative;overflow:hidden}
 .nf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.18;filter:grayscale(1)}
 .nf .wrap{position:relative;z-index:2;padding-top:140px;padding-bottom:80px}
@@ -221,7 +223,7 @@ def consult_pages():
     def final(h2, id_):
         return f'<section class="final on-deep" aria-labelledby="{id_}"><div class="wrap"><h2 id="{id_}">{h2}</h2><p>{e(CTA_P)}</p><a class="btn" href="contact.html">{e(BUTTON)}</a></div></section>'
     services = H("Services") + f'''
-<main id="main">{head(e(SVC_PAGE_EYEBROW), e(SVC_PAGE_H1), e(SVC_INTRO))}
+<main id="main">{head(e(SVC_PAGE_EYEBROW), e(SVC_PAGE_H1), e(SVC_INTRO)).replace('class="pagehead on-deep"', 'class="pagehead on-deep ph-light"', 1)}
 <section class="sec2" aria-labelledby="sv1"><div class="wrap"><p class="eb">{e(SVC_LIST_EYEBROW)}</p><h2 id="sv1">{e(SVC_LIST_H2)}</h2><div class="svc-items">{svc_items()}</div></div></section>
 <section class="how" aria-labelledby="sv2"><div class="wrap"><p class="eb">{e(TOOLS_EYEBROW)}</p><h2 id="sv2" style="margin-bottom:0">{e(TOOLS_H2)}</h2>{tools_rows()}</div></section>
 <section class="sec2" aria-labelledby="sv3"><div class="wrap"><p class="eb">{e(ENGAGE_EYEBROW)}</p><h2 id="sv3" style="margin-bottom:48px">{e(ENGAGE_H2)}</h2>
