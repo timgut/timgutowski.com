@@ -1,148 +1,55 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <!-- Google Analytics 4 (G-ZQFS0NEVZD). Only reports from the live domain, so local previews don't count. -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZQFS0NEVZD"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        if (/(^|\.)timgutowski\.com$/.test(location.hostname)) gtag('config', 'G-ZQFS0NEVZD');
-    </script>
-    <script src="js/analytics.js" defer></script>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About — Tim Gutowski</title>
-    <meta name="description" content="Tim Gutowski is a Chicago-based software and technology consultant with 25+ years in online technology, a Masters in Computer Science from the University of Chicago, and a writer's sensibility for explaining why software works — not just how.">
-    <meta name="keywords" content="Tim Gutowski, software consultant, technology consultant, web development consultant, WordPress developer, WordPress rescue, Ruby on Rails, React, JavaScript, TypeScript, PHP, MySQL, AWS, REST APIs, Action Network, EveryAction, Mailchimp, Asana API, AI integration, Claude, union websites, nonprofit websites, advocacy technology, legislative scorecard, Chicago consultant, freelance developer">
-    <link rel="canonical" href="https://timgutowski.com/about.html">
-    <meta name="theme-color" content="#3B5BA9">
-    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-    <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
-    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Tim Gutowski">
-    <meta property="og:title" content="About — Tim Gutowski">
-    <meta property="og:description" content="Tim Gutowski is a Chicago-based software and technology consultant with 25+ years in online technology, a Masters in Computer Science from the University of Chicago, and a writer's sensibility for explaining why software works — not just how.">
-    <meta property="og:url" content="https://timgutowski.com/about.html">
-    <meta property="og:image" content="https://timgutowski.com/img/og-image.png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Tim Gutowski — software and technology consulting for organizations big and small">
-    <meta name="twitter:card" content="summary_large_image">
-    <!-- Compiled Tailwind (rebuild with: npm run build:css) -->
-    <link rel="stylesheet" href="css/tailwind.css">
-    <link rel="stylesheet" href="css/styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Lora:wght@400;600;700&display=swap" rel="stylesheet">
-    <style>
-      .font-sans { font-family: 'Inter', sans-serif; }
-      .font-serif { font-family: 'Lora', Georgia, serif; }
-      .font-mono { font-family: 'Fira Code', monospace; }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZQFS0NEVZD"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());if(/(^|\.)timgutowski\.com$/.test(location.hostname))gtag('config','G-ZQFS0NEVZD');</script>
+<script src="js/analytics.js" defer></script>
+<title>About — Tim Gutowski</title>
+<meta name="description" content="Tim Gutowski is a Chicago-based software and technology consultant with a Masters in Computer Science from the University of Chicago and a writer’s sensibility for explaining why software works — not just how.">
+<link rel="canonical" href="https://timgutowski.com/about.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tim Gutowski">
+<meta property="og:title" content="About — Tim Gutowski">
+<meta property="og:description" content="Tim Gutowski is a Chicago-based software and technology consultant with a Masters in Computer Science from the University of Chicago and a writer’s sensibility for explaining why software works — not just how.">
+<meta property="og:url" content="https://timgutowski.com/about.html">
+<meta property="og:image" content="https://timgutowski.com/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tim Gutowski — software and technology consulting for organizations big and small">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#3B5BA9">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<link rel="stylesheet" href="css/site.css">
+<script src="js/rail.js" defer></script>
 </head>
-<body class="bg-tg-blue-light font-sans text-gray-900">
-    <header id="main-header" class="fixed w-full top-0 bg-white/90 backdrop-blur-sm border-b border-gray-200 z-50">
-        <nav class="container mx-auto max-w-6xl px-4 py-3 flex items-center justify-between">
-            <a href="index.html" class="flex items-center gap-3 group">
-                <img src="img/headshot.jpeg" alt="Tim Gutowski" class="w-10 h-10 rounded-full border-2 border-tg-blue object-cover group-hover:border-tg-yellow-dark transition-colors duration-200">
-                <span class="flex flex-col leading-tight">
-                    <span class="font-serif font-bold text-lg text-gray-900">Tim Gutowski</span>
-                    <span class="text-[11px] uppercase tracking-widest text-tg-blue">Software &amp; Technology Consulting</span>
-                </span>
-            </a>
-            <div class="hidden md:flex items-center gap-7">
-                    <a href="index.html" class="text-gray-700 hover:text-tg-blue text-sm font-medium transition-colors duration-200">Home</a>
-                    <a href="consulting.html" class="text-gray-700 hover:text-tg-blue text-sm font-medium transition-colors duration-200">Services</a>
-                    <a href="portfolio.html" class="text-gray-700 hover:text-tg-blue text-sm font-medium transition-colors duration-200">Work</a>
-                    <a href="about.html" class="text-tg-blue font-semibold text-sm font-medium transition-colors duration-200">About</a>
-                    <a href="contact.html" class="bg-tg-yellow hover:bg-tg-yellow-dark text-gray-900 text-sm font-semibold px-4 py-2 rounded-lg transition-colors duration-200">Start a project</a>
-            </div>
-            <button class="md:hidden text-2xl" id="mobile-menu-button" aria-label="Open menu"><i class="fas fa-bars"></i></button>
-        </nav>
-        <div class="hidden md:hidden border-t border-gray-100 bg-white" id="mobile-menu">
-            <div class="px-2 pt-2 pb-3">
-                <a href="index.html" class="block px-3 py-2 text-gray-700 font-medium hover:bg-gray-50">Home</a>
-                <a href="consulting.html" class="block px-3 py-2 text-gray-700 font-medium hover:bg-gray-50">Services</a>
-                <a href="portfolio.html" class="block px-3 py-2 text-gray-700 font-medium hover:bg-gray-50">Work</a>
-                <a href="about.html" class="block px-3 py-2 text-tg-blue font-semibold font-medium hover:bg-gray-50">About</a>
-                <a href="contact.html" class="block px-3 py-2 text-tg-blue font-semibold">Start a project &rarr;</a>
-            </div>
-        </div>
-    </header>
-
-    <main class="pt-24">
-        <section class="container mx-auto max-w-4xl px-4 pt-12 pb-10 md:flex md:items-start md:gap-10">
-            <img src="img/headshot.jpeg" alt="Tim Gutowski" class="w-36 h-36 rounded-2xl border-4 border-tg-blue object-cover mb-6 md:mb-0 shrink-0">
-            <div>
-                <h1 class="font-serif text-4xl font-bold mb-4">About Tim</h1>
-                <p class="text-lg text-gray-700 leading-relaxed mb-4">Hey &mdash; I&rsquo;m Tim. I&rsquo;m solutions-oriented and don&rsquo;t dwell in process just for the sake of it. That keeps me nimble, focused on delivering your goals, and (I&rsquo;m told) a generally good guy to work with.</p>
-                <p class="text-gray-700 leading-relaxed mb-4">I&rsquo;ve been working in online technology for more than 25 years, and I came to it as a writer. As a journalism major at the University of Illinois, I started on the editorial side, running online coverage for sports properties &mdash; and kept gravitating toward the technical staff, helping figure out solutions alongside the developers. Eventually I made it official: while working full-time I earned a Masters in Computer Science at the University of Chicago and switched careers for good.</p>
-                <p class="text-gray-700 leading-relaxed mb-4">Since then I&rsquo;ve built site features for cars.com, managed the University of Chicago&rsquo;s central web presence, and spent nearly two decades at a Chicago design and development agency, where I rose from web developer to Director of Development &mdash; overseeing planning, budgets, and production of websites and custom applications for political campaigns, unions, and nonprofits.</p>
-                <p class="text-gray-700 leading-relaxed mb-4">Today I work independently &mdash; consulting for organizations directly, and extending the teams of agencies I&rsquo;ve partnered with for years. I still bring a writer&rsquo;s sensibility to technical work: I want to know <em>why</em> something works, not just how &mdash; and I can explain it to your board as clearly as to your developers.</p>
-            </div>
-        </section>
-
-        <section class="container mx-auto max-w-4xl px-4 mt-6">
-            <div class="grid gap-6 md:grid-cols-2">
-                <div class="bg-white rounded-xl border border-gray-200 p-6">
-                    <p class="text-xs uppercase tracking-widest text-gray-400 mb-3">Education</p>
-                    <p class="text-sm text-gray-700 mb-2"><span class="font-semibold">M.S., Computer Science</span> &mdash; University of Chicago</p>
-                    <p class="text-sm text-gray-700"><span class="font-semibold">B.S., Journalism</span> &mdash; University of Illinois, Urbana-Champaign</p>
-                </div>
-                <div class="bg-white rounded-xl border border-gray-200 p-6">
-                    <p class="text-xs uppercase tracking-widest text-gray-400 mb-3">The formal version</p>
-                    <p class="text-sm text-gray-700 mb-3">Full work history, skills, and qualifications, in resume form.</p>
-                    <a href="resume.html" class="text-tg-blue text-sm font-semibold hover:underline">View resume &rarr;</a>
-                </div>
-            </div>
-        </section>
-
-        <section class="container mx-auto max-w-4xl px-4 mt-14">
-            <div class="bg-tg-blue rounded-2xl px-8 py-10 text-center">
-                <h2 class="font-serif text-2xl font-bold text-white mb-3">Get in touch</h2>
-                <p class="text-blue-100 mb-6">The fastest way to reach me is email; LinkedIn works too.</p>
-                <div class="flex flex-wrap justify-center gap-4">
-                    <a href="mailto:timgut@gmail.com" class="bg-tg-yellow hover:bg-tg-yellow-dark text-gray-900 font-semibold px-6 py-3 rounded-lg transition-colors duration-200"><i class="fas fa-envelope mr-2"></i>timgut@gmail.com</a>
-                    <a href="https://www.linkedin.com/in/timgutowski/" class="border border-white/40 text-white hover:bg-white hover:text-tg-blue font-semibold px-6 py-3 rounded-lg transition-colors duration-200"><i class="fab fa-linkedin mr-2"></i>LinkedIn</a>
-                </div>
-            </div>
-        </section>
-    </main>
-    <footer class="bg-gray-900 text-gray-300 mt-20">
-        <div class="container mx-auto max-w-6xl px-4 py-12 grid gap-10 md:grid-cols-3">
-            <div>
-                <p class="font-serif font-bold text-white text-lg mb-2">Tim Gutowski</p>
-                <p class="text-sm leading-relaxed">Right-sized technology solutions for organizations big and small &mdash; with deep roots in unions, nonprofits, government, and campaigns. Based in Chicago, working everywhere.</p>
-            </div>
-            <div>
-                <p class="text-xs uppercase tracking-widest text-gray-500 mb-3">Site</p>
-                <ul class="space-y-2 text-sm">
-                    <li><a href="consulting.html" class="hover:text-tg-yellow">Services</a></li>
-                    <li><a href="portfolio.html" class="hover:text-tg-yellow">Work</a></li>
-                    <li><a href="about.html" class="hover:text-tg-yellow">About</a></li>
-                    <li><a href="resume.html" class="hover:text-tg-yellow">Resume</a></li>
-                </ul>
-            </div>
-            <div>
-                <p class="text-xs uppercase tracking-widest text-gray-500 mb-3">Contact</p>
-                <ul class="space-y-2 text-sm">
-                    <li><a href="mailto:timgut@gmail.com" class="hover:text-tg-yellow"><i class="fas fa-envelope mr-2 text-tg-yellow"></i>timgut@gmail.com</a></li>
-                    <li><a href="https://www.linkedin.com/in/timgutowski/" class="hover:text-tg-yellow"><i class="fab fa-linkedin mr-2 text-tg-yellow"></i>linkedin.com/in/timgutowski</a></li>
-                    <li><a href="https://github.com/timgut" class="hover:text-tg-yellow"><i class="fab fa-github mr-2 text-tg-yellow"></i>github.com/timgut</a></li>
-                    <li><span><i class="fas fa-location-dot mr-2 text-tg-yellow"></i>Chicago, IL</span></li>
-                </ul>
-            </div>
-        </div>
-        <div class="border-t border-gray-800">
-            <div class="container mx-auto max-w-6xl px-4 py-5 text-xs text-gray-500">
-                <p>&copy; 2026 Tim Gutowski. All rights reserved.</p>
-                
-            </div>
-        </div>
-    </footer>
-    <script src="js/main.js"></script>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="cs"><div class="wrap hd">
+<a class="brand" href="index.html"><i>TG</i>Tim Gutowski</a>
+<nav aria-label="Main"><ul class="nav"><li><a href="index.html">Home</a></li><li><a href="portfolio.html">Work</a></li><li><a href="consulting.html">Services</a></li><li><a href="about.html" aria-current=page>About</a></li></ul></nav>
+<a class="hd-cta" href="contact.html">Start a project</a>
+</div></header>
+<main id="main"><section class="pagehead on-deep"><img src="img/portfolio-hero.jpg" alt="" width="1788" height="775"><div class="wrap"><p class="eb">About</p><h1>About Tim</h1><p>Developer, former editor, and the person you&rsquo;ll actually work with.</p></div></section>
+<div class="wrap"><section class="about-g" aria-label="About Tim"><div class="tx"><p>Hey, I&rsquo;m Tim. I&rsquo;m solutions-oriented and don&rsquo;t dwell in process just for the sake of it. That keeps me nimble, focused on delivering your goals, and (I&rsquo;m told) a generally good guy to work with.</p><p>I came to online technology as a writer. As a journalism major at the University of Illinois, I started on the editorial side, running online coverage for sports properties, and kept gravitating toward the technical staff, helping figure out solutions alongside the developers. Eventually I made it official: while working full-time I earned a master&rsquo;s in computer science at the University of Chicago and switched careers for good.</p><p>Since then I&rsquo;ve built site features for cars.com, managed the University of Chicago&rsquo;s central web presence, and spent nearly two decades at a Chicago design and development agency, where I rose from web developer to Director of Development, overseeing planning, budgets, and production of websites and custom applications for political campaigns, unions, and nonprofits.</p><p>Today I work independently, consulting for organizations directly and extending the teams of agencies I&rsquo;ve partnered with for years. I still bring a writer&rsquo;s sensibility to technical work: I want to know why something works, not just how, and I can explain it to your board as clearly as to your developers.</p></div>
+<aside class="side" aria-label="Quick facts"><div class="avatar"><img src="img/headshot.jpeg" alt="Tim Gutowski" width="76" height="82"><div><b>Tim Gutowski</b><p>Chicago, IL</p></div></div>
+<div><h2>Education</h2><ul><li><b>M.S., Computer Science</b>University of Chicago</li><li><b>B.S., Journalism</b>University of Illinois, Urbana-Champaign</li></ul></div>
+<div><h2>The formal version</h2><p>Full work history, skills, and qualifications, in resume form.</p><p style="margin-top:14px"><a class="tl" href="resume.html">View resume</a></p></div></aside></section></div>
+<section class="final on-deep" aria-labelledby="ab2"><div class="wrap"><h2 id="ab2">Get in touch.</h2><p>Tell me what you&rsquo;re trying to build, fix, or replace. I&rsquo;ll tell you honestly whether I&rsquo;m the right person for it, and if I&rsquo;m not, I&rsquo;ll point you to someone in my network who is.</p><a class="btn" href="contact.html">Get started</a></div></section></main><footer class="cs-ft on-deep"><div class="wrap ft3">
+<div><p class="ft-name">Tim Gutowski</p><p>Technology solutions for organizations big and small — with deep roots in unions, nonprofits, government, and campaigns. Based in Chicago, working everywhere.</p></div>
+<nav aria-label="Footer"><p class="ft-h">Site</p><ul><li><a href="consulting.html">Services</a></li><li><a href="portfolio.html">Work</a></li><li><a href="about.html">About</a></li><li><a href="resume.html">Resume</a></li></ul></nav>
+<div><p class="ft-h">Contact</p><ul>
+<li><a href="mailto:timgut@gmail.com"><i class="fas fa-envelope" aria-hidden="true"></i>timgut@gmail.com</a></li>
+<li><a href="https://www.linkedin.com/in/timgutowski/"><i class="fab fa-linkedin" aria-hidden="true"></i>linkedin.com/in/timgutowski</a></li>
+<li><a href="https://github.com/timgut"><i class="fab fa-github" aria-hidden="true"></i>github.com/timgut</a></li>
+<li><span><i class="fas fa-location-dot" aria-hidden="true"></i>Chicago, IL</span></li></ul></div>
+</div><div class="ft-bar"><div class="wrap"><p>&copy; 2026 Tim Gutowski. All rights reserved.</p><p class="ft-small ft-credit">Code photo: <a href="https://unsplash.com/@juanjodev02">Juanjo Jaramillo</a> on Unsplash.</p></div></div></footer>
 </body>
 </html>

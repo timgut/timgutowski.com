@@ -8,14 +8,14 @@
     var status = document.getElementById('form-status');
     var button = form.querySelector('button[type="submit"]');
     var label = button.querySelector('span');
-    var FALLBACK = 'Please email <a class="font-semibold underline" href="mailto:timgut@gmail.com?subject=Project%20inquiry">timgut@gmail.com</a> instead.';
+    var FALLBACK = 'Please email <a href="mailto:timgut@gmail.com?subject=Project%20inquiry">timgut@gmail.com</a> instead.';
 
     form.elements.started.value = String(Date.now());
     form.elements.page.value = document.referrer || window.location.href;
 
     function say(html, isError) {
         status.innerHTML = html;
-        status.className = 'text-sm ' + (isError ? 'text-red-700' : 'text-gray-600');
+        status.className = 'f-status' + (isError ? ' err' : '');
     }
 
     form.addEventListener('submit', function (event) {
