@@ -182,7 +182,7 @@ def icon(k, size=28):
 
 
 def img(p, cls=""):
-    return f'<img src="../../img/{p["img"]}" alt="{e(p["alt"])}" width="1571" height="1206" loading="lazy"{f" class={cls!r}" if cls else ""}>'
+    return f'<img src="../../img/{p["img"]}" alt="{e(p["alt"])}" width="{p.get("w", 1571)}" height="{p.get("h", 1206)}" loading="lazy"{f" class={cls!r}" if cls else ""}>'
 
 
 PANEL_ICONS = {
