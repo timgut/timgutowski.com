@@ -109,16 +109,27 @@ PROJECTS = [
          short="Tracks every U.S. House and Senate vote that matters to one of the nation's largest public-service unions, and lands visitors on their own state's delegation.",
          long="A scorecard that tracks the voting record of every member of the U.S. House and Senate and grades each legislator on alignment with the union's priorities, backed by a legislator data feed, with IP geolocation landing visitors on their own state's delegation. Rebuilt for the 2025–2026 edition, launched July 2026.",
          tags="JavaScript · HTML/CSS · REST APIs · geolocation"),
+    dict(client="Violence Policy Center", url="gunindustryaccountability.org/map", title="Gun dealer map",
+         img="vpc-gun-dealer-map.jpg",
+         alt="Gun dealer map searched for Illinois: a search form above a map covered in numbered dealer and manufacturer pins",
+         short="An interactive map of more than 65,000 federally licensed gun dealers and manufacturers, searchable by address, ZIP code, or state.",
+         long="An interactive map of more than 65,000 federally licensed gun dealers and manufacturers in the U.S., built from the ATF's public license files and refreshed every quarter. Visitors search by address, ZIP code, or state, click any pin for the license holder's details, and can open the location in Google Street View.",
+         tags="Interactive mapping · geocoding · search by address · quarterly ATF data imports"),
     dict(client="Dave Thomas Foundation for Adoption · Child Trends", url="", title="Wendy's Wonderful Kids database",
          img="", alt="",
          short="The secure database behind a national program that finds permanent families for children in foster care.",
          long="As lead developer, I built and supported the secure web application and database behind Wendy's Wonderful Kids. Recruiters around the country used it to track their work with each child, and evaluators at Child Trends relied on its reporting to measure what worked.",
          tags="Custom web application · database · reporting · role-based access"),
+    dict(client="Trilogy Interactive", url="", title="Multi-site Rails CMS",
+         img="", alt="", panel="One Rails platform behind 300+ websites.", panel_icon="layers",
+         short="The content management system I designed at Trilogy Interactive, which ran more than 300 websites for campaigns, unions, and nonprofits.",
+         long="As Director of Development at Trilogy Interactive, I designed and led development of AMPS, the Ruby on Rails content management system behind more than 300 websites for campaigns, unions, and nonprofits. It gave 1,500+ editors one place to publish pages, news, and calls to action, held roughly 250,000 pieces of content, and ran on AWS for more than a decade.",
+         tags="Ruby on Rails · MySQL · AWS · multi-site CMS"),
 ]
 
 # Empty "Project 4, 5, 6" slots in the carousel until more projects are added above.
 # Lower this by one for each project you add; 0 hides them.
-PLACEHOLDER_SLOTS = 3
+PLACEHOLDER_SLOTS = 1
 
 CAPABILITIES_EYEBROW = "Capabilities"
 CAPABILITIES_H2 = "More of what I build"

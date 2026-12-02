@@ -185,8 +185,20 @@ def img(p, cls=""):
     return f'<img src="../../img/{p["img"]}" alt="{e(p["alt"])}" width="1571" height="1206" loading="lazy"{f" class={cls!r}" if cls else ""}>'
 
 
-def wwk_panel(cls="wwk"):
-    return f'<div class="{cls}" role="img" aria-label="Illustration: Wendy\'s Wonderful Kids"><svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><p>Helping children in foster care find permanent families.</p></div>'
+PANEL_ICONS = {
+    "home": '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+    "pin": '<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+    "layers": '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+}
+
+
+def wwk_panel(cls="wwk", p=None):
+    """Text panel for a project without a screenshot (p["panel"] text, p["panel_icon"] key)."""
+    text = (p or {}).get("panel", "Helping children in foster care find permanent families.")
+    label = (p or {}).get("title", "Wendy's Wonderful Kids")
+    icon_svg = PANEL_ICONS[(p or {}).get("panel_icon", "home")]
+    return (f'<div class="{cls}" role="img" aria-label="Illustration: {H.escape(label)}"><svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" '
+            f'fill="none" stroke="currentColor" stroke-width="1.6">{icon_svg}</svg><p>{H.escape(text)}</p></div>')
 
 
 def clients_html(hcls="cg"):

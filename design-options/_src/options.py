@@ -141,7 +141,7 @@ footer.ed{border-top:1px solid var(--line);padding:40px 0 120px;font-size:15px;c
     svc = "".join(f"<li><div></div><div><h3>{e(t)}</h3><p>{e(d)}</p></div></li>" for t, d, _ in SERVICES).replace("<div></div>", "", 0)
     svc = "".join(f"<li><div><h3>{e(t)}</h3><p>{e(d)}</p></div></li>" for t, d, _ in SERVICES)
     def spread(p, long=False):
-        fig = img(p) if p["img"] else wwk_panel()
+        fig = img(p) if p["img"] else wwk_panel(p=p)
         return f'''<article class="spread"><div class="fig">{fig}</div><div><p class="mono">{e(p["client"])}{" · " + p["url"] if p["url"] else ""}</p>
 <h3>{e(p["title"])}</h3><p>{e(p["long"] if long else p["short"])}</p><p class="tags">{e(p["tags"])}</p></div></article>'''
     home = header("ed", "Home", brand) + f'''
@@ -255,7 +255,7 @@ footer.st :focus-visible{outline-color:var(--accent)}
     brand = '<i>TG</i>Tim Gutowski'
     tiles = "".join(f'<li><div class="ic">{icon(k)}</div><h3>{e(t)}</h3><p>{e(d)}</p></li>' for t, d, k in SERVICES)
     def card(p, long=False):
-        fig = ph_panel(p) if p.get("placeholder") else (img(p) if p["img"] else wwk_panel())
+        fig = ph_panel(p) if p.get("placeholder") else (img(p) if p["img"] else wwk_panel(p=p))
         return f'<article class="card"><div class="fig">{fig}</div><div class="tx"><p class="cl">{e(p["client"])}</p><h3>{e(p["title"])}</h3><p>{e(p["long"] if long else p["short"])}</p><p class="tags">{e(p["tags"])}</p></div></article>'
     home = header("st", "Home", brand) + f'''
 <main id="main">
@@ -373,7 +373,7 @@ footer.sw{padding:40px 0 120px;font:400 14px/1.6 'IBM Plex Mono',monospace;color
     brand = '<b>TG/</b>Tim Gutowski'
     rows = "".join(f"<li><h3>{e(t)}</h3><p>{e(d)}</p></li>" for t, d, _ in SERVICES)
     def spec(p, long=False):
-        fig = img(p) if p["img"] else wwk_panel()
+        fig = img(p) if p["img"] else wwk_panel(p=p)
         return f'''<article class="spec">{fig}<p class="lbl">{e(p["client"])}</p><h3>{e(p["title"])}</h3><p>{e(p["long"] if long else p["short"])}</p>
 <dl>{f"<div><dt>URL</dt><dd>{p['url']}</dd></div>" if p["url"] else ""}<div><dt>Stack</dt><dd>{e(p["tags"])}</dd></div></dl></article>'''
     home = header("sw", "Home", brand) + f'''
@@ -490,7 +490,7 @@ header.wm{position:relative;z-index:10}
     brand = '<i>TG</i>Tim Gutowski'
     cards = "".join(f'<li><div class="ic">{icon(k, 24)}</div><h3>{e(t)}</h3><p>{e(d)}</p></li>' for t, d, k in SERVICES)
     def story(p, long=False):
-        fig = img(p) if p["img"] else wwk_panel()
+        fig = img(p) if p["img"] else wwk_panel(p=p)
         return f'<article class="story"><div>{fig}</div><div><p class="cl">{e(p["client"])}</p><h3>{e(p["title"])}</h3><p>{e(p["long"] if long else p["short"])}</p><p class="tags">{e(p["tags"])}</p></div></article>'
     home = header("wm", "Home", brand) + f'''
 <main id="main">
@@ -599,7 +599,7 @@ footer.cs :focus-visible{outline-color:var(--accent)}
 """
     brand = '<i>TG</i>Tim Gutowski'
     svc = "".join(f"<div><h3>{e(t)}</h3><p>{e(d)}</p></div>" for t, d, _ in SERVICES)
-    p0, p1, p2 = PROJECTS
+    p0, p1, p2 = PROJECTS[:3]
     # "How it works" is commented out of the home page (11/25). To restore it, put {how} back
     # in the home markup between the intro and the services section.
     how = f'''<section class="how" aria-labelledby="s2"><div class="wrap"><p class="eb">{e(HOW_EYEBROW)}</p><h2 id="s2">{e(HOW_H2)}</h2>
@@ -619,7 +619,7 @@ footer.cs :focus-visible{outline-color:var(--accent)}
 <section class="final on-deep" aria-labelledby="s5"><div class="wrap"><h2 id="s5">{e(HOME_FINAL_H2)}</h2><p>{e(CTA_P)}</p><a class="btn" href="contact.html">{e(BUTTON)}</a></div></section>
 </main>''' + footer_cs(credits(CREDIT_CODE))
     def case(p):
-        fig = ph_panel(p) if p.get("placeholder") else (img(p) if p["img"] else wwk_panel())
+        fig = ph_panel(p) if p.get("placeholder") else (img(p) if p["img"] else wwk_panel(p=p))
         return f'<article class="cs-slide"><div>{fig}</div><div><p class="eb">{e(p["client"])}</p><h3>{e(p["title"])}</h3><p>{e(p["long"])}</p><p class="tags">{e(p["tags"])}</p></div></article>'
     work = header("cs", "Work", brand) + f'''
 <main id="main">
