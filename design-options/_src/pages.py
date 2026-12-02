@@ -1,6 +1,6 @@
 """Inner pages (Services, About, Contact, Resume, 404) for the two remaining design options.
 Content comes from the live site's consulting/about/contact/resume/404 pages (11/25)."""
-from options import header, footer, footer_cs, credits, CREDIT_CODE
+from options import header, footer, footer_cs, credits, CREDIT_CODE, CREDIT_MKE
 from shared import e, EMAIL, LINKEDIN
 
 BRAND = '<i>TG</i>Tim Gutowski'
@@ -220,12 +220,12 @@ def consult_pages():
 <div class="how" style="background:none;border:0;padding:0"><ol>{"".join(f"<li><span class='n'>0{i+1}</span><h3>{e(t)}</h3><p>{e(d)}</p></li>" for i, (t, d) in enumerate(ENGAGE))}</ol></div><p class="fit">{e(FIT)}</p></div></section>
 {final(e(SVC_FINAL_H2), "sv4")}</main>''' + F
     about = H("About") + f'''
-<main id="main">{head(e(ABOUT_EYEBROW), e(ABOUT_H1), e(ABOUT_SUBHEAD), "portfolio-hero.jpg", 1788, 775)}
+<main id="main">{head(e(ABOUT_EYEBROW), e(ABOUT_H1), e(ABOUT_SUBHEAD), "milwaukee-skyline.jpg", 2000, 925)}
 <div class="wrap"><section class="about-g" aria-label="About Tim"><div class="tx">{"".join(f"<p>{e(p)}</p>" for p in ABOUT)}</div>
 <aside class="side" aria-label="Quick facts"><div class="avatar"><img src="../../img/headshot.jpeg" alt="Tim Gutowski" width="76" height="82"><div><b>Tim Gutowski</b><p>{e(LOCATION)}</p></div></div>
 <div><h2>{e(ABOUT_EDUCATION_H2)}</h2><ul>{"".join(f"<li><b>{e(d)}</b>{e(s)}</li>" for d, s in EDUCATION)}</ul></div>
 <div><h2>{e(ABOUT_RESUME_H2)}</h2><p>{e(ABOUT_RESUME_P)}</p><p style="margin-top:14px"><a class="tl" href="resume.html">{e(ABOUT_RESUME_LINK)}</a></p></div></aside></section></div>
-{final(e(ABOUT_FINAL_H2), "ab2")}</main>''' + F
+{final(e(ABOUT_FINAL_H2), "ab2")}</main>''' + footer_cs(credits(CREDIT_MKE))
     contact = H("") + f'''
 <main id="main">{head(e(CONTACT_EYEBROW), e(CONTACT_H1), e(CONTACT_INTRO))}
 <div class="wrap"><section class="contact-g" aria-label="Contact"><div><h2 class="sr-only">{e(CONTACT_DIRECT_H2)}</h2><div class="avatar who"><img src="../../img/headshot.jpeg" alt="" width="76" height="82"><div><b>Tim Gutowski</b><p>{e(CONTACT_WHO)}</p></div></div><dl class="direct">{direct_html()}</dl></div>

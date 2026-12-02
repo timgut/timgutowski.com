@@ -21,6 +21,8 @@ UNION_ALT = "Workers on a picket line in 1941, holding signs that read Unionism 
 CREDIT_CODE = 'Code photo: <a href="https://unsplash.com/@juanjodev02">Juanjo Jaramillo</a> on Unsplash.'
 CREDIT_UNION = 'Picket line photo: <a href="https://unsplash.com/@nypl">The New York Public Library</a> on Unsplash.'
 CREDIT_DESK = ''
+CREDIT_MKE = ('Milwaukee photo: <a href="https://unsplash.com/@william_hadley_us?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">William Hadley</a> '
+              'on <a href="https://unsplash.com/photos/milwaukee-skyline-along-lake-michigan-wOHFne9H7TM?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Unsplash</a>.')
 
 
 def credits(*c):
