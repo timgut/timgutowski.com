@@ -23,7 +23,7 @@ META = {
     "portfolio": ("Work — Tim Gutowski",
                   "Selected work by Tim Gutowski: custom applications, planning tools, and web platforms for unions, nonprofits, foundations, campaigns, and sports properties, including the Silica-Safe planning tool for CPWR, the Wendy’s Wonderful Kids database, and an enterprise Rails CMS serving 300+ sites.", "portfolio.html"),
     "consulting": ("Services — Tim Gutowski",
-                   "Consulting services from Tim Gutowski: WordPress builds, migrations and rescues; advocacy and data tools; custom Rails/React applications; hosting and infrastructure; API and AI integrations. Project, ongoing, and team-extension engagements.", "consulting.html"),
+                   "Consulting services from Tim Gutowski: WordPress builds, migrations and rescues; advocacy and data tools; custom Rails/React applications; CMS and publishing help, including SEO, GEO and accessibility; integrations, automation and AI support; hosting and infrastructure. Project, ongoing, and extra-capacity engagements.", "consulting.html"),
     "about": ("About — Tim Gutowski",
               "Tim Gutowski is a Chicago-based software and technology consultant with a Masters in Computer Science from the University of Chicago and a writer’s sensibility for explaining why software works — not just how.", "about.html"),
     "contact": ("Contact — Tim Gutowski",

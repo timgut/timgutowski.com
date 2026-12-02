@@ -65,7 +65,7 @@ SERVICES = [
     ("Hosting solutions", "Infrastructure setup, security, and reviews that cut cost, on AWS, managed WordPress hosts, and more.", "cloud"),
     ("AI support", "Helping you implement AI-based solutions to everyday problems with your business or project.", "api"),
     ("SEO & GEO", "Help people find you in search and in AI answers: clear page structure, schema markup, and fast, accessible pages.", "data"),
-    ("Agency capacity", "Extra capacity to help with development, strategy or implementation within your agency, office, or upcoming project.", "app"),
+    ("Extra capacity", "Extra capacity to help with development, strategy or implementation within your agency, office, or upcoming project.", "app"),
 ]
 
 RESULT_EYEBROW = "The result"
@@ -168,7 +168,7 @@ SVC_INTRO = ("I take on a limited number of engagements at a time and work with 
              "needs to scale up. Here's what it usually looks like.")
 
 SVC_LIST_EYEBROW = "What I build"
-SVC_LIST_H2 = "Five kinds of work"
+SVC_LIST_H2 = "Solutions for your business or project"
 # (title, description, [bullets])
 SVC = [
     ("WordPress builds, migrations & rescues",
@@ -187,20 +187,27 @@ SVC = [
      "Rails and React applications built to client specification and documented so your team can maintain them.",
      ["Ruby on Rails back ends with React front ends, MySQL/Postgres, Docker",
       "Internal tools: project-request systems, tracking databases, admin dashboards",
-      "E-learning and certification modules, including for federal agency compliance",
+      "E-learning and certification modules, including for federal agency compliance"]),
+    ("CMS & publishing help",
+     "Whatever you publish with, I can help you choose it, set it up, and make it easier for staff to keep current.",
+     ["Platform choice and planning: WordPress, Shopify, a static site, or a custom CMS, matched to your staff and budget",
+      "Editorial roles, workflows, and page templates so staff can publish without a developer",
+      "SEO & GEO: clear page structure, schema markup, redirects, and fast pages, so people find you in search and in AI answers",
+      "Accessibility: WCAG 2.2 AA audits and remediation, tested by hand, plus guidance that keeps new content accessible",
       "Enterprise experience: I designed a Rails CMS that has served 300+ sites and 1,500+ editors"]),
-    ("AWS infrastructure & cost optimization",
-     "More than a decade running production AWS for a portfolio of client sites. I can set yours up right or make it cheaper.",
-     ["EC2, RDS, S3, CloudFront, ELB, Route 53, IAM, CloudWatch",
-      "Architecture review and security hardening",
-      "Cost optimization, including reserved-instance planning for compute and database",
-      "SSL management and deployment pipelines"]),
-    ("API integrations, automation & AI",
-     "Connecting the tools you already use so staff stop doing machine work by hand.",
+    ("Integrations, automation & AI support",
+     "Connecting the tools you already use so staff stop doing machine work by hand, and putting AI to work on everyday problems.",
      ["eCRM sync: Action Network, EveryAction, Mailchimp, supporter data and campaign actions",
       "Workflow automation with the Asana and Harvest APIs; OAuth flows and webhooks",
       "Social media integrations and content syndication",
-      "Well-scoped AI/LLM features: drafting, classification, and process automation"]),
+      "AI-based solutions to everyday problems: drafting, sorting, and summarizing, with people checking the results"]),
+    ("Hosting & infrastructure",
+     "More than a decade running production AWS for a portfolio of client sites. I can set yours up right, move it, or make it cheaper.",
+     ["AWS: EC2, RDS, S3, CloudFront, ELB, Route 53, IAM, CloudWatch",
+      "Managed WordPress hosting and moves between hosts",
+      "Architecture review and security hardening",
+      "Cost optimization, including reserved-instance planning for compute and database",
+      "SSL management and deployment pipelines"]),
 ]
 
 TOOLS_EYEBROW = "The toolbox"
@@ -221,7 +228,7 @@ ENGAGE_H2 = "Three ways to work together"
 ENGAGE = [
     ("Project", "A discrete build with a written scope, typically 1–3 months. Best for a defined tool, site, or migration."),
     ("Ongoing", "A standing monthly engagement for organizations that need an experienced developer in their corner without a full-time hire."),
-    ("Team extension", "Extra capacity for agencies: your brand, your PM process, my code. I do this today for several agency partners: scope it, hand it off, get it back."),
+    ("Extra capacity", "Development, strategy, or implementation help inside your agency, office, or project, working in your process. I do this today for several agency partners."),
 ]
 FIT = ("A good fit: small development and design teams (I can recommend trusted partners when you need more hands), clear stakeholders, "
        "and work in the WordPress, Rails/React, or AWS worlds. If your project isn't a fit, I'll say so and point you to someone better.")
