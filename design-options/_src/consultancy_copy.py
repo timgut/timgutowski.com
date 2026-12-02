@@ -103,6 +103,12 @@ PROJECTS = [
          short="A WordPress site built around a custom multi-step planning tool that generates job-specific safety plans contractors can save, export to PDF, or email.",
          long="Built from the ground up: a WordPress site that helps contractors plan for working safely with silica-producing materials. Its centerpiece is a fully custom planning tool that walks users through a multi-step form and generates a detailed safety plan for their specific circumstances, with links to official guidance. Users can save plans to an account, export them to PDF, or email them.",
          tags="WordPress · custom plugin · PHP · JavaScript · MySQL"),
+    dict(client="AFSCME", url="", title="Organizing toolkit",
+         img="afscme-organizing-toolkit.png", w=1631, h=1162,
+         alt="AFSCME organizing toolkit editor: a flyer preview with numbered sections beside fields for choosing branding, a headline, and member testimonials",
+         short="A members' organizing toolkit where approved union users customize more than three dozen print and digital templates.",
+         long="Built and maintain a labor union members' organizing toolkit for AFSCME. Approved union users have the ability to customize more than three dozen templates to create print materials (flyers, posters, newsletters, share graphics, surveys, etc.) using personalized imagery and text (or selecting from default options).",
+         tags="Rails · Docker · AWS · JavaScript · PDF generation (Grover)"),
     dict(client="AFSCME", url="scorecard.afscme.org", title="Legislative scorecard",
          img="scorecard-afscme-org-thumbnail.png",
          alt="AFSCME legislative scorecard, showing a state delegation with grades",
@@ -126,12 +132,6 @@ PROJECTS = [
          short="The content management system I designed at Trilogy Interactive, which ran more than 300 websites for campaigns, unions, and nonprofits.",
          long="As Director of Development at Trilogy Interactive, I designed and led development of AMPS, the Ruby on Rails content management system behind more than 300 websites for campaigns, unions, and nonprofits. It gave 1,500+ editors one place to publish pages, news, and calls to action, held roughly 250,000 pieces of content, and ran on AWS for more than a decade.",
          tags="Ruby on Rails · MySQL · AWS · multi-site CMS"),
-    dict(client="AFSCME", url="", title="Organizing toolkit",
-         img="afscme-organizing-toolkit.png", w=1631, h=1162,
-         alt="AFSCME organizing toolkit editor: a flyer preview with numbered sections beside fields for choosing branding, a headline, and member testimonials",
-         short="A members' organizing toolkit where approved union users customize more than three dozen print and digital templates.",
-         long="Built and maintain a labor union members' organizing toolkit for AFSCME. Approved union users have the ability to customize more than three dozen templates to create print materials (flyers, posters, newsletters, share graphics, surveys, etc.) using personalized imagery and text (or selecting from default options).",
-         tags="Rails · Docker · AWS · JavaScript · PDF generation (Grover)"),
 ]
 
 # Empty "Project 4, 5, 6" slots in the carousel until more projects are added above.
