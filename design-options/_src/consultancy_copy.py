@@ -111,7 +111,7 @@ PROJECTS = [
          tags="JavaScript · HTML/CSS · REST APIs · geolocation"),
     dict(client="Violence Policy Center", url="gunindustryaccountability.org/map", title="Gun dealer map",
          img="vpc-gun-dealer-map.jpg",
-         alt="Gun dealer map searched for Illinois: a search form above a map covered in numbered dealer and manufacturer pins",
+         alt="Gun dealer map searched by a Wisconsin ZIP code, with one manufacturer's pin open to show its license name, license type, and address",
          short="An interactive map of more than 65,000 federally licensed gun dealers and manufacturers, searchable by address, ZIP code, or state.",
          long="An interactive map of more than 65,000 federally licensed gun dealers and manufacturers in the U.S., built from the ATF's public license files and refreshed every quarter. Visitors search by address, ZIP code, or state, click any pin for the license holder's details, and can open the location in Google Street View.",
          tags="Interactive mapping · geocoding · search by address · quarterly ATF data imports"),
