@@ -19,15 +19,15 @@ OG_ALT = "Tim Gutowski — software and technology consulting for organizations 
 # file -> (title, description, canonical path or None)
 META = {
     "index": ("Tim Gutowski — Software & Technology Consulting",
-              "Tim Gutowski plans, builds, and implements right-sized technology solutions for organizations big and small — unions and nonprofits, pro sports leagues, campaigns, and federal agencies. Custom applications, WordPress, integrations, and hosting. Based in Chicago.", ""),
+              "Tim Gutowski plans, builds, and implements right-sized technology solutions for organizations big and small — unions and nonprofits, pro sports leagues, campaigns, and federal agencies. Custom applications, WordPress, integrations, and hosting. Based in Evanston, Illinois.", ""),
     "portfolio": ("Work — Tim Gutowski",
                   "Selected work by Tim Gutowski: custom applications, planning tools, and web platforms for unions, nonprofits, foundations, campaigns, and sports properties, including the Silica-Safe planning tool for CPWR, the Wendy’s Wonderful Kids database, and an enterprise Rails CMS serving 300+ sites.", "portfolio.html"),
     "consulting": ("Services — Tim Gutowski",
                    "Consulting services from Tim Gutowski: WordPress builds, migrations and rescues; advocacy and data tools; custom Rails/React applications; CMS and publishing help, including SEO, GEO and accessibility; integrations, automation and AI support; hosting and infrastructure. Project, ongoing, and extra-capacity engagements.", "consulting.html"),
     "about": ("About — Tim Gutowski",
-              "Tim Gutowski is a Chicago-based software and technology consultant with a Masters in Computer Science from the University of Chicago and a writer’s sensibility for explaining why software works — not just how.", "about.html"),
+              "Tim Gutowski is a software and technology consultant based in Evanston, Illinois, with a Masters in Computer Science from the University of Chicago and a writer’s sensibility for explaining why software works — not just how.", "about.html"),
     "contact": ("Contact — Tim Gutowski",
-                "Tell Tim Gutowski what you’re working on: custom applications, WordPress builds and rescues, integrations, and hosting for organizations big and small. Based in Chicago.", "contact.html"),
+                "Tell Tim Gutowski what you’re working on: custom applications, WordPress builds and rescues, integrations, and hosting for organizations big and small. Based in Evanston, Illinois.", "contact.html"),
     "resume": ("Resume — Tim Gutowski",
                "Resume of Tim Gutowski: Director of Development at a Chicago agency, full-stack engineer (Ruby on Rails, React, AWS, WordPress), with prior roles at the University of Chicago, Classified Ventures (cars.com), and Ignite Sports Media.", "resume.html"),
     "404": ("Page not found — Tim Gutowski", "That page isn’t here. Try the home page, services, or recent work.", None),

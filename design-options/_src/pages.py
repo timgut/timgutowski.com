@@ -138,7 +138,7 @@ def studio_pages():
     about = H("About") + f'''
 <main id="main">{head("About Tim.", "Developer, former editor, and the person you'll actually work with.", "portfolio-hero.jpg", 1788, 775)}
 <section class="sec"><div class="wrap about-g"><div class="tx">{"".join(f"<p>{e(p)}</p>" for p in ABOUT)}</div>
-<aside class="side" aria-label="Quick facts"><div class="avatar"><img src="../../img/headshot.jpeg" alt="Tim Gutowski" width="76" height="82"><div><b>Tim Gutowski</b><p>Chicago, IL</p></div></div>
+<aside class="side" aria-label="Quick facts"><div class="avatar"><img src="../../img/headshot.jpeg" alt="Tim Gutowski" width="76" height="82"><div><b>Tim Gutowski</b><p>{e(LOCATION)}</p></div></div>
 <div><h2>Education</h2><ul>{"".join(f"<li><b>{e(d)}</b>{e(s)}</li>" for d, s in EDUCATION)}</ul></div>
 <div><h2>The formal version</h2><p>Full work history, skills, and qualifications, in resume form.</p><p style="margin-top:14px"><a class="more" href="resume.html">View resume</a></p></div></aside></div></section>
 {cta("Get in touch.", "ab2")}</main>''' + F

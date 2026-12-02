@@ -18,21 +18,21 @@ LINKEDIN = "https://www.linkedin.com/in/timgutowski/"
 GITHUB = "https://github.com/timgut"
 GITHUB_LABEL = "github.com/timgut"
 LINKEDIN_LABEL = "linkedin.com/in/timgutowski"
-LOCATION = "Chicago, IL"
+LOCATION = "Evanston, IL"
 HEADER_BUTTON = "Start a project"
 BUTTON = "Get started"
 CTA_H = "Have a project in mind?"
 CTA_P = ("Tell me what you're trying to build, fix, or replace. I'll tell you honestly whether I'm the right person "
          "for it, and if I'm not, I'll point you to someone in my network who is.")
 FOOTER_BLURB = ("Technology solutions for organizations big and small — with deep roots in unions, "
-                "nonprofits, government, and campaigns. Based in Chicago, working everywhere.")
+                "nonprofits, government, and campaigns. Based in Evanston, IL, working everywhere.")
 FOOTER_SITE_HEADING = "Site"
 FOOTER_CONTACT_HEADING = "Contact"
 
 # =====================================================================
 # HOME (index.html), top to bottom
 # =====================================================================
-HOME_EYEBROW = "Software & technology consulting · Chicago"
+HOME_EYEBROW = "Software & technology consulting · Evanston, IL"
 HOME_H1 = "Right-sized technology for organizations big and small."
 LEDE = ("I start by understanding the challenge you're facing, the systems you already have, and what success "
         "looks like. Then I plan, build, and implement a solution that fits and grows with you.")
@@ -77,7 +77,7 @@ CASE_LINK = "See more work"
 HOME_FINAL_H2 = "Ready to build something that fits?"
 
 # Bold Studio's home page only
-EYEBROW = "Chicago · independent consultant · software, web & data"
+EYEBROW = "Evanston, IL · independent consultant · software, web & data"
 H1 = "Right-sized technology solutions for organizations big and small."
 BUILT_FOR = ["AFSCME", "CPWR", "Robert Wood Johnson Foundation", "NFL, MLB & NHL properties",
              "Presidential campaigns", "Federal agencies"]
@@ -316,7 +316,7 @@ RESUME_JOBS_EYEBROW = "Experience"
 RESUME_JOBS_H2 = "Work history"
 # (title, dates, where, [bullets]), newest first
 JOBS = [
-    ("Independent Consultant", "2025 – present", "Software & Technology Consulting · Chicago, IL · full-time since October 2026", [
+    ("Independent Consultant", "2025 – present", "Software & Technology Consulting · Evanston, IL · full-time since October 2026", [
         "Rebuilt AFSCME's legislative scorecard for the 2025–2026 edition (launched July 2026), and migrated and maintain the union's member organizing Toolkit on new AWS infrastructure.",
         "Technical partner to Crysp, a Chicago design studio: I lead development, hosting, and content migration on its WordPress projects for nonprofits, unions, research organizations, and public agencies.",
         "Built Silica-Safe.org for CPWR with Crysp: a WordPress site with user registration and a custom multi-step planning tool that generates job-specific safety plans users save, export to PDF, or email.",
