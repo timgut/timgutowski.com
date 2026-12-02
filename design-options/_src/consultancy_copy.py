@@ -62,7 +62,10 @@ SERVICES = [
     ("Custom applications", "Ruby on Rails and React applications, from internal tools to public products, built to be maintained by your team.", "app"),
     ("Accessibility", "WCAG 2.2 AA audits and remediation, and accessible design and code from the start, tested by hand.", "a11y"),
     ("Integrations & automation", "Action Network, EveryAction, Mailchimp, Asana, and custom REST integrations that remove manual work.", "api"),
-    ("Hosting solutions", "Infrastructure setup, review, and cost savings, plus practical, well-scoped features inside the tools you use.", "cloud"),
+    ("Hosting solutions", "Infrastructure setup, security, and reviews that cut cost, on AWS, managed WordPress hosts, and more.", "cloud"),
+    ("AI features", "Practical, well-scoped AI inside the tools you already use: drafting, sorting, and summarizing, with people checking the results.", "api"),
+    ("Search & AI visibility", "Help people find you in search and in AI answers: clear page structure, schema markup, and fast, accessible pages.", "data"),
+    ("Agency capacity", "Extra development capacity for agencies: your brand and process, my code. Scoped, built, and handed back.", "app"),
 ]
 
 RESULT_EYEBROW = "The result"
