@@ -52,9 +52,8 @@ def form_html():
 def offsite(text):
     """Escape text, then turn [label](https://...) into offsite links that open in a new tab."""
     import re as _r
-    return _r.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)",
-                  lambda m: f'<a href="{m.group(2)}" target="_blank" rel="noopener">{m.group(1)}<i class="fas fa-external-link-alt ext" aria-hidden="true"></i><span class="sr-only"> (opens in a new tab)</span></a>',
-                  e(text))
+    from shared import ext_link
+    return _r.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", lambda m: ext_link(m.group(2), m.group(1)), e(text))
 
 
 def direct_html():
@@ -183,7 +182,7 @@ CONSULT_CSS = """
 .about-g .tx p{margin:0 0 20px;color:var(--muted)}.about-g .tx p:first-child{font:var(--head-weight) 30px/1.3 var(--font-head);letter-spacing:var(--head-tracking);color:var(--ink)}
 .side{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:36px;display:grid;gap:28px}
 .side h2{font-size:24px;margin:0 0 10px}.side ul{list-style:none;margin:0;padding:0}.side li{padding:10px 0;border-bottom:1px solid var(--line);color:var(--muted)}
-.side li b{display:block;color:var(--ink)}.side p{margin:0;color:var(--muted)}.side p a{color:var(--primary);white-space:nowrap}.side .ext{font-size:.7em;margin-left:4px;vertical-align:1px}
+.side li b{display:block;color:var(--ink)}.side p{margin:0;color:var(--muted)}.side p a{color:var(--primary)}
 .avatar{display:flex;align-items:center;gap:16px}.avatar img{width:76px;height:76px;border-radius:50%;object-fit:cover}.avatar b{color:var(--ink)}
 .contact-g{display:grid;grid-template-columns:1fr 1.25fr;gap:80px;align-items:start;padding:104px 0}
 .who{margin:8px 0 28px}.who b{font:var(--head-weight) 22px var(--font-head);letter-spacing:var(--head-tracking)}.who p{margin:2px 0 0;color:var(--muted)}

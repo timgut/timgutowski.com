@@ -192,6 +192,11 @@ PANEL_ICONS = {
 }
 
 
+def ext_link(href, label):
+    """Offsite link: opens in a new tab; screen readers hear that, sighted users see no icon."""
+    return f'<a href="{H.escape(href)}" target="_blank" rel="noopener">{H.escape(label)}<span class="sr-only"> (opens in a new tab)</span></a>'
+
+
 def wwk_panel(cls="wwk", p=None):
     """Text panel for a project without a screenshot (p["panel"] text, p["panel_icon"] key)."""
     text = (p or {}).get("panel", "Helping children in foster care find permanent families.")

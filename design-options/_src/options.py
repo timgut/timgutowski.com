@@ -624,7 +624,7 @@ footer.cs :focus-visible{outline-color:var(--accent)}
 </main>''' + footer_cs(credits(CREDIT_CODE))
     def case(p):
         fig = ph_panel(p) if p.get("placeholder") else (img(p) if p["img"] else wwk_panel(p=p))
-        return f'<article class="cs-slide"><div>{fig}</div><div><p class="eb">{e(p["client"])}</p><h3>{e(p["title"])}</h3><p>{e(p["long"])}</p><p class="tags">{e(p["tags"])}</p></div></article>'
+        return f'<article class="cs-slide"><div>{fig}</div><div><p class="eb">{e(p["client"])}</p><h3>{e(p["title"])}</h3><p>{e(p["long"])}{(" (" + ext_link("https://" + p["url"], p["url"]) + ")") if p["url"] else ""}</p><p class="tags">{e(p["tags"])}</p></div></article>'
     work = header("cs", "Work", brand) + f'''
 <main id="main">
 <section class="pagehead on-deep ph-light"><img src="../../img/letterpress-type.jpg" alt="" width="2000" height="1333"><div class="wrap"><p class="eb">{e(WORK_EYEBROW)}</p><h1>{e(WORK_H1)}</h1><p>{e(WORK_INTRO)}</p></div></section>
@@ -638,7 +638,7 @@ footer.cs :focus-visible{outline-color:var(--accent)}
             ".cs-rail{--rail-w:min(84vw,1040px);--rail-gap:28px;--rail-pad:max(20px,calc((100vw - 1180px)/2 + 32px))}"
             ".cases .cs-slide{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;background:var(--surface);border:1px solid var(--line);padding:40px}"
             ".cs-slide h3{font-size:clamp(28px,3vw,40px);margin-bottom:14px}.cs-slide p{color:var(--muted);margin:0 0 14px}"
-            ".cs-slide img{box-shadow:0 24px 48px -28px rgba(0,0,0,.35)}.cs-slide .wwk{aspect-ratio:4/3}"
+            ".cs-slide p a{color:var(--primary)}.cs-slide img{box-shadow:0 24px 48px -28px rgba(0,0,0,.35)}.cs-slide .wwk{aspect-ratio:4/3}"
             ".cs-rail .rail-btn{border-radius:2px;color:var(--primary)}"
             "@media (min-width:861px){.cs-rail{max-width:1180px;margin:0 auto;padding:0 32px;--rail-pad:0px;--rail-w:100%}}"
             "@media (max-width:860px){.cases .cs-slide{grid-template-columns:1fr;gap:24px;padding:24px}.cases{padding:72px 0}}")
