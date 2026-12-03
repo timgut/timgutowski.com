@@ -554,7 +554,7 @@ header.cs{position:absolute;left:0;right:0;top:0;z-index:5}
 .how ol{display:grid;grid-template-columns:repeat(3,1fr);gap:56px;list-style:none;margin:0;padding:0}
 .how li{border-top:1px solid var(--ink);padding-top:22px}
 .how .n{font:700 14px 'Plus Jakarta Sans',sans-serif;letter-spacing:.12em;color:var(--primary)}
-.how h3{font-size:30px;margin:12px 0 12px}.how p{color:var(--muted);margin:0}
+.how h3{font-size:30px;margin:12px 0 12px}.how p{color:var(--muted);margin:0}.how .eb,.cases>.wrap>.eb{color:var(--primary);margin:0 0 16px}
 .svc{padding:104px 0;background:var(--tint)}
 .svc-g{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);margin-top:40px}
 .svc-g div{padding:32px 32px 32px 0;border-bottom:1px solid var(--line)}
