@@ -37,7 +37,7 @@ HOME_H1 = "Right-sized technology for organizations big and small."
 LEDE = ("I start by understanding the challenge you're facing, the systems you already have, and what success "
         "looks like. Then I plan, build, and implement a solution that fits and grows with you.")
 
-HOME_INTRO_H2 = "Built for the people who rely on it … and keep it running."
+HOME_INTRO_H2 = "Built for the people who rely on it — and keep it running."
 LEDE2 = ("I've done this for unions and nonprofits, pro sports leagues, presidential campaigns, and federal agencies, "
          "and I communicate clearly with technical and non-technical people alike.")
 HOME_INTRO_P2 = ("Clients work with me directly, from the first call through launch and support. "
@@ -166,7 +166,7 @@ CLIENTS = [
                "National Postal Mail Handlers Union", "SEIU Local 221", "UNITE HERE", "United Steelworkers"]),
     ("Nonprofits & foundations", ["Center for the Study of Social Policy", "Child Trends", "CLASP", "Community Catalyst",
                "Dave Thomas Foundation for Adoption", "Evergreen Action", "League of Conservation Voters", "Malala Fund",
-               "National Skills Coalition", "Robert Wood Johnson Foundation", "Trust for Public Land", "Violence Policy Center"]),
+               "National Skills Coalition", "NO MORE", "Robert Wood Johnson Foundation", "Trust for Public Land", "Violence Policy Center"]),
     ("Campaigns & political", ["Elizabeth Warren for President", "Jay Inslee for President", "DCCC",
                "Democratic Governors Association", "Senate Majority PAC", "Emily Sirota for Colorado"]),
     ("Sports, arts & media", ["NFL, MLB, NHL & MLS team sites", "Madison Square Garden Network", "Atlanta Falcons",
