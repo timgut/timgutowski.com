@@ -32,12 +32,12 @@ FOOTER_CONTACT_HEADING = "Contact"
 # =====================================================================
 # HOME (index.html), top to bottom
 # =====================================================================
-HOME_EYEBROW = "Software & technology consulting · Evanston, IL"
+HOME_EYEBROW = "Software Development & Technology Consulting"
 HOME_H1 = "Right-sized technology for organizations big and small."
 LEDE = ("I start by understanding the challenge you're facing, the systems you already have, and what success "
         "looks like. Then I plan, build, and implement a solution that fits and grows with you.")
 
-HOME_INTRO_H2 = "Built for the people who rely on it, and the staff who keep it running."
+HOME_INTRO_H2 = "Built for the people who rely on it … and keep it running."
 LEDE2 = ("I've done this for unions and nonprofits, pro sports leagues, presidential campaigns, and federal agencies, "
          "and I communicate clearly with technical and non-technical people alike.")
 HOME_INTRO_P2 = ("Clients work with me directly, from the first call through launch and support. "
@@ -69,10 +69,11 @@ SERVICES = [
 ]
 
 RESULT_EYEBROW = "The result"
-RESULT = ("Technology that helps you **reach the people you serve**, **save staff time**, and "
+RESULT = ("Technology that helps you **reach the people you serve**, **save time**, and "
           "**make better decisions**, without paying for more than you need.")
 
-CASE_EYEBROW = "Case study"
+CASE_EYEBROW = "Case study"  # Bold Studio only
+HOME_CASES_LABEL = "Recent case studies"
 CASE_LINK = "See more work"
 HOME_FINAL_H2 = "Ready to build something that fits?"
 

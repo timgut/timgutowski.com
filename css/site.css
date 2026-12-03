@@ -81,7 +81,9 @@ header.cs{position:absolute;left:0;right:0;top:0;z-index:5}
 .case{padding:112px 0}
 .case-g{display:grid;grid-template-columns:1.15fr 1fr;gap:72px;align-items:center}
 .case img{box-shadow:0 30px 60px -30px rgba(0,0,0,.35)}
-.case h2{font-size:clamp(34px,4vw,50px);margin-bottom:20px}.case p{color:var(--muted);margin:0 0 18px}
+.case h3{font-size:clamp(34px,4vw,50px);margin-bottom:20px}.case p{color:var(--muted);margin:0 0 18px}
+.case .case-label{margin:0 0 48px}
+@media (min-width:861px){.hero .eb{white-space:nowrap}}
 .second{display:grid;grid-template-columns:1fr 1.15fr;gap:72px;align-items:center;margin-top:96px}
 .final{background:var(--deep);background:color-mix(in srgb,var(--deep) 62%,var(--primary));color:var(--ondeep);padding:112px 0;text-align:center}
 .final h2{color:var(--ondeep);font-size:clamp(38px,5vw,64px);margin-bottom:22px}
