@@ -99,7 +99,7 @@ pages.form_html = form_html  # consult_pages() looks this up at call time
 def fix(html, base=""):
     html = html.replace("<blockquote>", '<p class="bq">').replace("</blockquote>", "</p>")
     html = html.replace("../../img/", base + "img/").replace(" data-keep", "")
-    html = re.sub(r'href="work\.html"', 'href="portfolio.html"', html)
+    html = re.sub(r'href="work\.html(#[^"]*)?"', lambda m: f'href="portfolio.html{m.group(1) or ""}"', html)
     html = re.sub(r'href="services\.html"', 'href="consulting.html"', html)
     if base:  # 404 is served at any depth: make site links root-relative
         html = re.sub(r'(href|src)="(?!https?:|mailto:|#|/)([^"]+)"', lambda m: f'{m.group(1)}="/{m.group(2)}"', html)

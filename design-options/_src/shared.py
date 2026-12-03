@@ -192,6 +192,11 @@ PANEL_ICONS = {
 }
 
 
+def subnav(items):
+    """Plain in-page links under a page hero."""
+    return '<nav class="subnav" aria-label="On this page"><ul>' + "".join(f'<li><a href="#{i}">{H.escape(t)}</a></li>' for t, i in items) + '</ul></nav>'
+
+
 def ext_link(href, label):
     """Offsite link: opens in a new tab; screen readers hear that, sighted users see no icon."""
     return f'<a href="{H.escape(href)}" target="_blank" rel="noopener">{H.escape(label)}<span class="sr-only"> (opens in a new tab)</span></a>'

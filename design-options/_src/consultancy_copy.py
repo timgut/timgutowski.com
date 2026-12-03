@@ -42,7 +42,7 @@ LEDE2 = ("I've done this for unions and nonprofits, pro sports leagues, presiden
          "and I communicate clearly with technical and non-technical people alike.")
 HOME_INTRO_P2 = ("Clients work with me directly, from the first call through launch and support. "
                  "When a project needs a designer or writer, I bring in partners I've worked with for years.")
-HOME_INTRO_LINKS = ("Contact me", "See the work")
+HOME_INTRO_LINKS = ("Contact me", "See the work", "See the client list")
 
 # Home "How it works" section: commented out of the page 11/25 (see consult() in options.py).
 HOW_EYEBROW = "How it works"
@@ -158,7 +158,7 @@ UNION_H2 = "Built for the people who do the work."
 UNION_P = ("Labor unions, worker-safety researchers, advocacy groups, and public agencies: most of my clients exist "
            "to serve working people, and their websites have to work for them.")
 
-CLIENTS_EYEBROW = "Clients & partners"
+CLIENTS_EYEBROW = "Client roster"
 CLIENTS_H2 = "Organizations I've built for"
 CLIENTS = [
     ("Labor", ["AFSCME", "Amalgamated Transit Union", "California Professional Firefighters", "Chicago Federation of Labor",
@@ -229,7 +229,7 @@ SVC = [
       "SSL management and deployment pipelines"]),
 ]
 
-TOOLS_EYEBROW = "The toolbox"
+TOOLS_EYEBROW = "Tech stack"
 TOOLS_H2 = "Tools I work with"
 TOOLS_KEY = ("Filled", "tools I work with most often;", "outlined", "ones I know well enough to ship with.")  # Bold Studio only
 # (group, [(tool, 1 = use most often, 0 = know well)]). The Services page lists each group as plain text, most-used first.
@@ -244,6 +244,9 @@ TOOLS = [  # (group, [(tool, used_most_often)])
 
 ENGAGE_EYEBROW = "Ways to engage"
 ENGAGE_H2 = "Three ways to work together"
+# In-page links under the hero: (label, section id)
+WORK_SUBNAV = [("Case studies", "case-studies"), ("Capabilities", "capabilities"), ("Client roster", "clients")]
+SVC_SUBNAV = [("Solutions", "solutions"), ("Tech stack", "tech-stack"), ("Ways to work together", "ways-to-work")]
 ENGAGE = [
     ("Project", "A discrete build with a written scope, typically 1–3 months. Best for a defined tool, site, or migration."),
     ("Ongoing", "A standing monthly engagement for organizations that need an experienced developer in their corner without a full-time hire."),

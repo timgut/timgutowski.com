@@ -1,7 +1,7 @@
 """Inner pages (Services, About, Contact, Resume, 404) for the two remaining design options.
 Content comes from the live site's consulting/about/contact/resume/404 pages (11/25)."""
 from options import header, footer, footer_cs, credits, CREDIT_CODE, CREDIT_MKE
-from shared import e, EMAIL, LINKEDIN
+from shared import e, EMAIL, LINKEDIN, subnav
 
 BRAND = '<i>TG</i>Tim Gutowski'
 
@@ -202,6 +202,10 @@ CONSULT_CSS = """
 .job h3{font-size:30px}.job .where{color:var(--muted);margin:6px 0 14px}.job ul{margin:0;padding-left:20px}.job li{margin:6px 0}
 .edu{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .edu li{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:28px}.edu b{display:block;font:var(--head-weight) 26px var(--font-head);letter-spacing:var(--head-tracking);margin-bottom:6px}.edu span{color:var(--muted)}
+.subnav{margin-top:32px}.subnav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 28px}
+.subnav a{color:var(--ondeep);font-weight:600;font-size:17px;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:5px}
+.subnav a:hover{color:var(--accent)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 .ph-light img{opacity:.55}.ph-light::after{opacity:1;background:linear-gradient(90deg,rgba(30,46,87,.94) 0%,rgba(30,46,87,.86) 50%,rgba(30,46,87,.2) 85%),linear-gradient(180deg,transparent 55%,var(--deep) 100%)}
 @media (max-width:860px){.ph-light::after{background:rgba(30,46,87,.86)}}
 .nf{min-height:100vh;display:flex;align-items:center;background:var(--deep);color:var(--ondeep);position:relative;overflow:hidden}
@@ -216,16 +220,16 @@ CONSULT_CSS = """
 def consult_pages():
     H = lambda active: header("cs", active, BRAND)
     F = footer_cs(credits(CREDIT_CODE))
-    def head(eb, h1, p, img="code-editor.jpg", w=2000, h=1333):
+    def head(eb, h1, p, img="code-editor.jpg", w=2000, h=1333, nav=""):
         ebh = f'<p class="eb">{eb}</p>' if eb else ""
-        return f'<section class="pagehead on-deep"><img src="../../img/{img}" alt="" width="{w}" height="{h}"><div class="wrap">{ebh}<h1>{h1}</h1><p>{p}</p></div></section>'
+        return f'<section class="pagehead on-deep"><img src="../../img/{img}" alt="" width="{w}" height="{h}"><div class="wrap">{ebh}<h1>{h1}</h1><p>{p}</p>{nav}</div></section>'
     def final(h2, id_):
         return f'<section class="final on-deep" aria-labelledby="{id_}"><div class="wrap"><h2 id="{id_}">{h2}</h2><p>{e(CTA_P)}</p><a class="btn" href="contact.html">{e(BUTTON)}</a></div></section>'
     services = H("Services") + f'''
-<main id="main">{head(e(SVC_PAGE_EYEBROW), e(SVC_PAGE_H1), e(SVC_INTRO)).replace('class="pagehead on-deep"', 'class="pagehead on-deep ph-light"', 1)}
-<section class="sec2" aria-labelledby="sv1"><div class="wrap"><p class="eb">{e(SVC_LIST_EYEBROW)}</p><h2 id="sv1">{e(SVC_LIST_H2)}</h2><div class="svc-items">{svc_items()}</div></div></section>
-<section class="how" aria-labelledby="sv2"><div class="wrap"><p class="eb">{e(TOOLS_EYEBROW)}</p><h2 id="sv2" style="margin-bottom:0">{e(TOOLS_H2)}</h2>{tools_rows()}</div></section>
-<section class="sec2" aria-labelledby="sv3"><div class="wrap"><p class="eb">{e(ENGAGE_EYEBROW)}</p><h2 id="sv3" style="margin-bottom:48px">{e(ENGAGE_H2)}</h2>
+<main id="main">{head(e(SVC_PAGE_EYEBROW), e(SVC_PAGE_H1), e(SVC_INTRO), nav=subnav(SVC_SUBNAV)).replace('class="pagehead on-deep"', 'class="pagehead on-deep ph-light"', 1)}
+<section class="sec2" id="solutions" aria-labelledby="sv1"><div class="wrap"><p class="eb">{e(SVC_LIST_EYEBROW)}</p><h2 id="sv1">{e(SVC_LIST_H2)}</h2><div class="svc-items">{svc_items()}</div></div></section>
+<section class="how" id="tech-stack" aria-labelledby="sv2"><div class="wrap"><p class="eb">{e(TOOLS_EYEBROW)}</p><h2 id="sv2" style="margin-bottom:0">{e(TOOLS_H2)}</h2>{tools_rows()}</div></section>
+<section class="sec2" id="ways-to-work" aria-labelledby="sv3"><div class="wrap"><p class="eb">{e(ENGAGE_EYEBROW)}</p><h2 id="sv3" style="margin-bottom:48px">{e(ENGAGE_H2)}</h2>
 <div class="how" style="background:none;border:0;padding:0"><ol>{"".join(f"<li><span class='n'>0{i+1}</span><h3>{e(t)}</h3><p>{e(d)}</p></li>" for i, (t, d) in enumerate(ENGAGE))}</ol></div><p class="fit">{e(FIT)}</p></div></section>
 {final(e(SVC_FINAL_H2), "sv4")}</main>''' + F
     about = H("About") + f'''
