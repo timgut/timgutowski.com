@@ -86,8 +86,9 @@ header.cs{position:absolute;left:0;right:0;top:0;z-index:5}
 .hc+.hc{margin-top:64px;padding-top:64px;border-top:1px solid var(--line)}.case .hc h3{margin-bottom:24px}
 .hc-g{display:grid;grid-template-columns:1.15fr 1fr;gap:56px;align-items:start}.case .hc-g p{margin:0}
 .case .hc-more{margin:40px 0 0}
+.hc+.hc .hc-g{grid-template-columns:1fr 1.15fr}.hc+.hc .hc-g>:first-child{order:2}
 .case{padding:80px 0}
-@media (max-width:860px){.case{padding:48px 0}.case .case-label{margin-bottom:16px}.hc-g{grid-template-columns:1fr;gap:20px}.hc+.hc{margin-top:40px;padding-top:40px}.case .hc h3{margin-bottom:16px}.case .hc-more{margin-top:28px}}
+@media (max-width:860px){.case{padding:48px 0}.case .case-label{margin-bottom:16px}.hc-g,.hc+.hc .hc-g{grid-template-columns:1fr;gap:20px}.hc+.hc .hc-g>:first-child{order:0}.hc+.hc{margin-top:40px;padding-top:40px}.case .hc h3{margin-bottom:16px}.case .hc-more{margin-top:28px}}
 @media (min-width:861px){.hero .eb{white-space:nowrap}}
 .second{display:grid;grid-template-columns:1fr 1.15fr;gap:72px;align-items:center;margin-top:96px}
 .final{background:var(--deep);background:color-mix(in srgb,var(--deep) 62%,var(--primary));color:var(--ondeep);padding:112px 0;text-align:center}
