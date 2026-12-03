@@ -569,6 +569,10 @@ header.cs{position:absolute;left:0;right:0;top:0;z-index:5}
 .case img{box-shadow:0 30px 60px -30px rgba(0,0,0,.35)}
 .case h3{font-size:clamp(34px,4vw,50px);margin-bottom:20px}.case p{color:var(--muted);margin:0 0 18px}
 .case .case-label{margin:0 0 48px}
+.hc+.hc{margin-top:96px;padding-top:96px;border-top:1px solid var(--line)}.case .hc h3{margin-bottom:32px}
+.hc-g{display:grid;grid-template-columns:1.15fr 1fr;gap:64px;align-items:start}.case .hc-g p{margin:0}
+.case .hc-more{margin:64px 0 0}
+@media (max-width:860px){.hc-g{grid-template-columns:1fr;gap:24px}.hc+.hc{margin-top:64px;padding-top:64px}.case .hc h3{margin-bottom:24px}.case .hc-more{margin-top:48px}}
 @media (min-width:861px){.hero .eb{white-space:nowrap}}
 .second{display:grid;grid-template-columns:1fr 1.15fr;gap:72px;align-items:center;margin-top:96px}
 .final{background:var(--deep);background:color-mix(in srgb,var(--deep) 62%,var(--primary));color:var(--ondeep);padding:112px 0;text-align:center}
@@ -620,8 +624,10 @@ footer.cs :focus-visible{outline-color:var(--accent)}
 <div class="links"><a class="tl" href="contact.html">{e(HOME_INTRO_LINKS[0])}</a><a class="tl" href="work.html" data-keep>{e(HOME_INTRO_LINKS[1])}</a></div></div></section></div>
 <section class="svc" aria-labelledby="s3"><div class="wrap"><p class="eb">{e(SERVICES_EYEBROW)}</p><h2 id="s3" style="font-size:clamp(34px,4vw,52px)">{e(SERVICES_H2)}</h2><div class="svc-g">{svc}</div></div></section>
 <section class="outcome on-deep" aria-label="Outcomes"><div class="wrap"><p class="eb">{e(RESULT_EYEBROW)}</p><blockquote>{strong(RESULT)}</blockquote></div></section>
-<section class="case" aria-labelledby="s4"><div class="wrap"><h2 class="eb case-label" id="s4">{e(HOME_CASES_LABEL)}</h2><div class="case-g"><div>{img(p0)}</div><div><h3>{e(p0["title"])} for {e(p0["client"])}</h3><p>{e(p0["long"])}</p><a class="tl" href="work.html" data-keep>{e(CASE_LINK)}</a></div></div>
-<div class="second"><div><h3>{e(p1["title"])} for {e(p1["client"])}</h3><p>{e(p1["short"])}</p></div><div>{img(p1)}</div></div></div></section>
+<section class="case" aria-labelledby="s4"><div class="wrap"><h2 class="eb case-label" id="s4">{e(HOME_CASES_LABEL)}</h2>
+<article class="hc"><h3>{e(p0["title"])} for {e(p0["client"])}</h3><div class="hc-g"><div>{img(p0)}</div><div><p>{e(p0["long"])}</p></div></div></article>
+<article class="hc"><h3>{e(p1["title"])} for {e(p1["client"])}</h3><div class="hc-g"><div>{img(p1)}</div><div><p>{e(p1["short"])}</p></div></div></article>
+<p class="hc-more"><a class="tl" href="work.html" data-keep>{e(CASE_LINK)}</a></p></div></section>
 <section class="final on-deep" aria-labelledby="s5"><div class="wrap"><h2 id="s5">{e(HOME_FINAL_H2)}</h2><p>{e(CTA_P)}</p><a class="btn" href="contact.html">{e(BUTTON)}</a></div></section>
 </main>''' + footer_cs(credits(CREDIT_CODE))
     def case(p):
