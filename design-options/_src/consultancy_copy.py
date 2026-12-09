@@ -13,7 +13,7 @@ Tips
 # =====================================================================
 # SHARED: contact details, buttons, closing call to action, footer
 # =====================================================================
-EMAIL = "timgut@gmail.com"
+EMAIL = "tim@tgsoftware.io"
 LINKEDIN = "https://www.linkedin.com/in/timgutowski/"
 GITHUB = "https://github.com/timgut"
 GITHUB_LABEL = "github.com/timgut"

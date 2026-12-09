@@ -8,7 +8,7 @@
     var status = document.getElementById('form-status');
     var button = form.querySelector('button[type="submit"]');
     var label = button.querySelector('span');
-    var FALLBACK = 'Please email <a href="mailto:timgut@gmail.com?subject=Project%20inquiry">timgut@gmail.com</a> instead.';
+    var FALLBACK = 'Please email <a href="mailto:tim@tgsoftware.io?subject=Project%20inquiry">tim@tgsoftware.io</a> instead.';
 
     form.elements.started.value = String(Date.now());
     form.elements.page.value = document.referrer || window.location.href;
