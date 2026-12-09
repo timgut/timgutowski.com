@@ -1,6 +1,6 @@
 """Build the production site (repo root) from the Consultancy design.
 Run from the repo root:  python3 design-options/_src/build_site.py .
-Writes index/portfolio/consulting/about/contact/resume/404.html, css/site.css and js/rail.js.
+Writes index/portfolio/consulting/about/contact/resume/tg-software/404.html, css/site.css and js/rail.js.
 Old URLs are kept: Work = portfolio.html, Services = consulting.html."""
 import os, re, sys
 import shared
@@ -30,6 +30,8 @@ META = {
                 "Tell Tim Gutowski what you’re working on: custom applications, WordPress builds and rescues, integrations, and hosting for organizations big and small. Based in Evanston, Illinois.", "contact.html"),
     "resume": ("Resume — Tim Gutowski",
                "Resume of Tim Gutowski: Director of Development at a Chicago agency, full-stack engineer (Ruby on Rails, React, AWS, WordPress), with prior roles at the University of Chicago, Classified Ventures (cars.com), and Ignite Sports Media.", "resume.html"),
+    "tg-software": ("TG Software and Technology, LLC — Tim Gutowski",
+                    "TG Software and Technology, LLC is the Evanston, Illinois company through which Tim Gutowski provides software development and technology consulting: custom applications, WordPress, accessibility, integrations, and hosting.", "tg-software.html"),
     "404": ("Page not found — Tim Gutowski", "That page isn’t here. Try the home page, services, or recent work.", None),
 }
 
@@ -144,5 +146,5 @@ w("css/site.css", site_css(css, inner_css))
 w("js/rail.js", RAIL_JS)
 w("index.html", page("index", home))
 w("portfolio.html", page("portfolio", work))
-for src, dst in [("services", "consulting"), ("about", "about"), ("contact", "contact"), ("resume", "resume"), ("404", "404")]:
+for src, dst in [("services", "consulting"), ("about", "about"), ("contact", "contact"), ("resume", "resume"), ("company", "tg-software"), ("404", "404")]:
     w(f"{dst}.html", page(dst, inner[src][1]))

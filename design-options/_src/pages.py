@@ -1,6 +1,6 @@
 """Inner pages (Services, About, Contact, Resume, 404) for the two remaining design options.
 Content comes from the live site's consulting/about/contact/resume/404 pages (11/25)."""
-from options import header, footer, footer_cs, credits, CREDIT_CODE, CREDIT_MKE
+from options import header, footer, footer_cs, credits, CREDIT_CODE, CREDIT_MKE, CREDIT_TYPE
 from shared import e, EMAIL, LINKEDIN, subnav
 
 BRAND = '<i>TG</i>Tim Gutowski'
@@ -61,6 +61,14 @@ def direct_html():
     for label, text, href in CONTACT_DIRECT:
         val = f'<a href="{e(href)}">{e(text)}</a>' if href else e(text)
         out += f"<div><dt>{e(label)}</dt><dd>{val}</dd></div>"
+    return out
+
+
+def company_details_html():
+    out = ""
+    for label, text, href in COMPANY_DETAILS:
+        val = f'<a href="{e(href)}">{e(text)}</a>' if href else e(text)
+        out += f'<div class="spec-row"><dt>{e(label)}</dt><dd>{val}</dd></div>'
     return out
 
 
@@ -205,6 +213,9 @@ CONSULT_CSS = """
 .subnav{margin-top:32px}.subnav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 28px}
 .subnav a{color:var(--ondeep);font-weight:600;font-size:17px;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:5px}
 .subnav a:hover{color:var(--accent)}
+.spec dd a{color:var(--primary)}
+.co-g h2{font-size:clamp(30px,3vw,40px);margin-bottom:0}.co-g .spec{margin-top:24px}.co-g .partner{margin:28px 0 0;color:var(--muted)}.co-g .partner a{color:var(--primary);font-weight:600}
+.side .co-list li{color:var(--ink)}.side .more{margin-top:14px}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 .ph-light img{opacity:.55}.ph-light::after{opacity:1;background:linear-gradient(90deg,rgba(30,46,87,.94) 0%,rgba(30,46,87,.86) 50%,rgba(30,46,87,.2) 85%),linear-gradient(180deg,transparent 55%,var(--deep) 100%)}
 @media (max-width:860px){.ph-light::after{background:rgba(30,46,87,.86)}}
@@ -252,8 +263,17 @@ def consult_pages():
 <main id="main"><section class="nf on-deep"><img src="../../img/code-editor.jpg" alt="" width="2000" height="1333"><div class="wrap"><p class="eb">{e(NOT_FOUND_EYEBROW)}</p>
 <h1>{e(NOT_FOUND_H1)}</h1><p>{e(NOT_FOUND_P)}</p>
 <div class="nf-links"><a class="btn" href="index.html">Home</a><a class="tl" href="services.html">Services</a><a class="tl" href="work.html">Work</a><a class="tl" href="mailto:{EMAIL}">Email Tim</a></div></div></section></main>'''
+    company = H("") + f'''
+<main id="main">{head(e(COMPANY_EYEBROW), e(COMPANY_H1), e(COMPANY_INTRO), "letterpress-type.jpg", 2000, 1333).replace('class="pagehead on-deep"', 'class="pagehead on-deep ph-light"', 1)}
+<div class="wrap"><section class="about-g co-g" aria-labelledby="co1"><div><h2 id="co1">{e(COMPANY_DETAILS_H2)}</h2>
+<dl class="spec">{company_details_html()}</dl>
+<p class="partner">{offsite(COMPANY_PARTNER)}</p></div>
+<aside class="side" aria-label="Services and work"><div><h2>{e(COMPANY_SERVICES_H2)}</h2><ul class="co-list">{"".join(f"<li>{e(x)}</li>" for x in COMPANY_SERVICES)}</ul><p class="more"><a class="tl" href="services.html">{e(COMPANY_SERVICES_LINK)}</a></p></div>
+<div><h2>{e(COMPANY_WORK_H2)}</h2><p>{e(COMPANY_WORK)}</p><p class="more"><a class="tl" href="work.html#case-studies">{e(COMPANY_WORK_LINK)}</a></p></div></aside></section></div>
+{final(e(COMPANY_FINAL_H2), "co2")}</main>''' + footer_cs(credits(CREDIT_TYPE))
     return CONSULT_CSS, {"services": ("Services", services), "about": ("About", about), "contact": ("Contact", contact),
-                         "resume": ("Resume", resume), "404": ("Page not found", notfound)}
+                         "resume": ("Resume", resume), "404": ("Page not found", notfound),
+                         "company": ("TG Software and Technology, LLC", company)}
 
 
 from content import CTA_P  # noqa: E402

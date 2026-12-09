@@ -360,3 +360,38 @@ RESUME_EDU = [("Master's in Computer Science", "University of Chicago", "2007–
 NOT_FOUND_EYEBROW = "404 · Page not found"
 NOT_FOUND_H1 = "That page doesn't exist (anymore)."
 NOT_FOUND_P = "The site was recently reorganized, so an old link may have brought you here. Try one of these instead:"
+
+
+# =====================================================================
+# COMPANY (tg-software.html): unlisted page for the LLC; tgsoftware.io redirects here
+# =====================================================================
+COMPANY_EYEBROW = ""  # none: the H1 says it
+COMPANY_H1 = "TG Software and Technology, LLC"
+COMPANY_INTRO = "The company through which Tim Gutowski provides software development and technology consulting."
+COMPANY_DETAILS_H2 = "Company details"
+COMPANY_PHONE = "773.547.3102"
+# (label, text shown, link or None)
+COMPANY_DETAILS = [
+    ("Legal name", "TG Software and Technology, LLC", None),
+    ("Entity", "Illinois limited liability company, formed in 2026", None),
+    ("Principal", "Tim Gutowski", None),
+    ("Location", "Evanston, Illinois", None),
+    ("Email", EMAIL, "mailto:" + EMAIL),
+    ("Phone", COMPANY_PHONE, "tel:+17735473102"),
+    ("Paperwork", "W-9 available on request", None),
+]
+COMPANY_PARTNER = ("Larger projects are delivered in partnership with [Crysp Labs, LLC](https://crysp.io), "
+                   "a Chicago design studio.")
+COMPANY_SERVICES_H2 = "Services"
+COMPANY_SERVICES = [
+    "Custom applications and advocacy and data tools",
+    "WordPress builds, migrations, and rescues",
+    "Accessibility, SEO, and integrations",
+    "Hosting, security, and ongoing support",
+]
+COMPANY_SERVICES_LINK = "All services"
+COMPANY_WORK_H2 = "Selected work"
+COMPANY_WORK = ("Clients include AFSCME, CPWR, California Professional Firefighters, the Violence Policy Center, "
+                "the Robert Wood Johnson Foundation, and the University of Chicago.")
+COMPANY_WORK_LINK = "Case studies"
+COMPANY_FINAL_H2 = CTA_H
